@@ -136,6 +136,65 @@ export function HomeView() {
 
   return (
     <main id="main-content" className="flex-1 flex flex-col gap-section-mobile lg:gap-0 pb-section-mobile lg:pb-0">
+      {/* Guided Citizen Experience */}
+      <section
+        id="guided-citizen"
+        aria-labelledby="guided-citizen-heading"
+        className="px-page-margin-mobile lg:px-0 lg:py-section lg:bg-primary-light lg:border-b lg:border-border"
+      >
+        <div className="bg-primary-light lg:bg-transparent border border-primary lg:border-0 rounded-lg lg:rounded-none p-gutter-md lg:p-0 lg:max-w-7xl lg:mx-auto lg:px-gutter-lg flex flex-col gap-gutter-sm lg:gap-gutter-lg">
+          <div className="flex items-center justify-between gap-gutter-md">
+            <div>
+            <h2
+              id="guided-citizen-heading"
+              data-design-text-token="headline-lg"
+              className="font-headline text-headline-md lg:text-headline-lg text-on-surface lg:mt-1"
+            >
+              <span className="hidden lg:inline">আপনি কী করতে চান? • What would you like to do?</span>
+              <span className="lg:hidden">আপনি কী করতে চান?</span>
+            </h2>
+            <p className="lg:hidden font-label text-label-sm text-primary-dark font-medium mt-0.5">
+              What would you like to do?
+            </p>
+
+
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={() => startWalkthrough('bill')}
+                className="inline-flex items-center gap-1 min-h-11 px-3 py-1.5 rounded bg-primary-light text-primary-dark border border-primary/30 hover:bg-primary hover:text-on-primary font-label text-label-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap"
+              >
+                <span>আরও জানুন • Learn More</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 lg:gap-gutter-md items-stretch">
+            {GUIDED_ACTIONS.map((action) => (
+              <motion.button
+                key={action.id}
+                type="button"
+                whileTap={{ scale: 0.98 }}
+                onClick={() => handleGuidedActionClick(action)}
+                className="h-full text-left bg-surface border lg:border-2 border-border rounded-lg px-3 py-2.5 lg:p-gutter-md flex flex-row lg:flex-col lg:justify-between items-center lg:items-start gap-3 lg:gap-gutter-sm min-h-12 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 lg:w-11 lg:h-11 rounded bg-primary text-on-primary shrink-0">
+                  {renderGuidedIcon(action.iconName, 'w-5 h-5 lg:w-6 lg:h-6')}
+                </span>
+                <div className="flex flex-col gap-0.5 lg:gap-1">
+                  <span className="font-title text-label-lg lg:text-title-md text-on-surface leading-snug">
+                    {action.titleBn}
+                  </span>
+                  <span className="font-label text-label-sm text-on-surface-muted">
+                    {action.titleEn}
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </section>
       {/* C. Citizen-First Hero Section */}
       <section className="bg-surface border-b border-border py-gutter-lg lg:py-section">
         <div className="max-w-7xl mx-auto px-page-margin-mobile lg:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center">
@@ -297,30 +356,40 @@ export function HomeView() {
           aria-label="New feature announcement"
           className="px-page-margin-mobile lg:px-0 lg:bg-surface lg:border-b lg:border-border"
         >
-          <div className="bg-surface border border-primary/40 lg:border-0 rounded-lg lg:rounded-none p-gutter-md lg:p-0 lg:max-w-7xl lg:mx-auto lg:px-gutter-lg lg:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-gutter-md">
+          <div className="bg-surface border border-primary/40 lg:border-0 rounded-lg lg:rounded-none p-gutter-md lg:p-0 lg:max-w-7xl lg:px-gutter-lg lg:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-gutter-md">
             <div className="flex items-start lg:items-center justify-between lg:justify-start gap-2 lg:gap-gutter-sm">
               <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-gutter-sm">
                 <span className="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-primary-light text-primary-dark border border-primary/20 font-label text-label-sm font-semibold whitespace-nowrap shrink-0">
                   <BadgeAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>নতুন • New</span>
                 </span>
-                <p className="font-body text-label-md lg:text-body-md text-on-surface">
-                  <strong>বিটিসিএলে নতুন যুক্ত হয়েছে! • Something new at BTCL!</strong>{' '}
-                  <span className="text-on-surface-muted">
-                    অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে। • Online bill payment guidance is now available.
-                  </span>
-                </p>
+                <div className="overflow-hidden min-w-0">
+                  <div className="flex w-max gap-8 animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none">
+                    <p className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap">
+                      <strong>বিটিসিএলে নতুন যুক্ত হয়েছে! • Something new at BTCL!</strong>{' '}
+                      <span className="text-on-surface-muted">
+                        অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে। • Online bill payment guidance is now available.
+                      </span>
+                    </p>
+                    <p aria-hidden="true" className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap">
+                      <strong>বিটিসিএলে নতুন যুক্ত হয়েছে! • Something new at BTCL!</strong>{' '}
+                      <span className="text-on-surface-muted">
+                        অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে। • Online bill payment guidance is now available.
+                      </span>
+                    </p>
+                  </div>
+                </div>
               </div>
-              <button
+              {/* <button
                 type="button"
                 onClick={dismissHomeAnnouncement}
                 aria-label="Dismiss announcement"
                 className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface-muted hover:text-on-surface shrink-0"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </button> */}
             </div>
-            <div className="flex items-center gap-gutter-xs shrink-0">
+            {/* <div className="flex items-center gap-gutter-xs shrink-0">
               <button
                 type="button"
                 onClick={() => startWalkthrough('bill')}
@@ -336,63 +405,12 @@ export function HomeView() {
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
-            </div>
+            </div> */}
           </div>
         </section>
       )}
 
-      {/* Guided Citizen Experience */}
-      <section
-        id="guided-citizen"
-        aria-labelledby="guided-citizen-heading"
-        className="px-page-margin-mobile lg:px-0 lg:py-section lg:bg-primary-light lg:border-b lg:border-border"
-      >
-        <div className="bg-primary-light lg:bg-transparent border border-primary lg:border-0 rounded-lg lg:rounded-none p-gutter-md lg:p-0 lg:max-w-7xl lg:mx-auto lg:px-gutter-lg flex flex-col gap-gutter-sm lg:gap-gutter-lg">
-          <div>
-            <span
-              data-design-text-token="label-md"
-              className="hidden lg:inline font-label text-label-md text-primary-dark font-semibold"
-            >
-              সহজ নির্দেশনা • Guided Citizen Experience
-            </span>
-            <h2
-              id="guided-citizen-heading"
-              data-design-text-token="headline-lg"
-              className="font-headline text-headline-md lg:text-headline-lg text-on-surface lg:mt-1"
-            >
-              <span className="hidden lg:inline">আপনি কী করতে চান? • What would you like to do?</span>
-              <span className="lg:hidden">আপনি কী করতে চান?</span>
-            </h2>
-            <p className="lg:hidden font-label text-label-sm text-primary-dark font-medium mt-0.5">
-              What would you like to do?
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 lg:gap-gutter-md items-stretch">
-            {GUIDED_ACTIONS.map((action) => (
-              <motion.button
-                key={action.id}
-                type="button"
-                whileTap={{ scale: 0.98 }}
-                onClick={() => handleGuidedActionClick(action)}
-                className="h-full text-left bg-surface border lg:border-2 border-border rounded-lg px-3 py-2.5 lg:p-gutter-md flex flex-row lg:flex-col lg:justify-between items-center lg:items-start gap-3 lg:gap-gutter-sm min-h-12 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150"
-              >
-                <span className="inline-flex items-center justify-center w-9 h-9 lg:w-11 lg:h-11 rounded bg-primary text-on-primary shrink-0">
-                  {renderGuidedIcon(action.iconName, 'w-5 h-5 lg:w-6 lg:h-6')}
-                </span>
-                <div className="flex flex-col gap-0.5 lg:gap-1">
-                  <span className="font-title text-label-lg lg:text-title-md text-on-surface leading-snug">
-                    {action.titleBn}
-                  </span>
-                  <span className="font-label text-label-sm text-on-surface-muted">
-                    {action.titleEn}
-                  </span>
-                </div>
-              </motion.button>
-            ))}
-          </div>
-        </div>
-      </section>
+      
 
       {/* D. Quick Access Services (4 Cards) */}
       <section id="quick-services" className="px-page-margin-mobile lg:px-0 lg:py-section">
@@ -683,9 +701,9 @@ export function HomeView() {
             className="hidden lg:flex lg:col-span-6 bg-background border border-border rounded-lg p-gutter-xl flex-col justify-between gap-gutter-md"
           >
             <div className="flex flex-col gap-gutter-sm">
-              <span data-design-text-token="label-md" className="font-label text-label-md text-primary-dark font-semibold">
+              {/* <span data-design-text-token="label-md" className="font-label text-label-md text-primary-dark font-semibold">
                 প্রতিষ্ঠান পরিচিতি • About BTCL
-              </span>
+              </span> */}
               <h2 data-design-text-token="headline-md" className="font-headline text-headline-md text-on-surface">
                 বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড
               </h2>
@@ -714,12 +732,12 @@ export function HomeView() {
             className="lg:col-span-6 bg-surface lg:bg-background border border-border rounded-lg p-gutter-md lg:p-gutter-xl flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md"
           >
             <div className="flex flex-col gap-gutter-sm">
-              <span
+              {/* <span
                 data-design-text-token="label-md"
                 className="hidden lg:inline font-label text-label-md text-primary-dark font-semibold"
               >
                 নাগরিক সহায়তা • Citizen Assistance
-              </span>
+              </span> */}
               <h2
                 data-design-text-token="headline-md"
                 className="font-headline text-title-md lg:text-headline-md text-on-surface"
@@ -793,6 +811,33 @@ export function HomeView() {
           </article>
         </div>
       </section>
+      {/* Sticky right-edge emergency helpline rail (desktop only) */}
+      <aside
+        aria-label="Emergency helplines"
+        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 flex-col gap-1.5 no-print"
+      >
+        <a
+          href="tel:333"
+          className="rounded-l-lg border border-r-0 border-border bg-surface shadow-md min-h-11 pl-3 pr-2 py-1.5 flex flex-col justify-center hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+        >
+          <span className="font-label text-label-sm text-on-surface-muted">সরকারি তথ্য ও সেবা</span>
+          <span className="font-title text-title-md text-status-urgent tabular-nums">৩৩৩ (333)</span>
+        </a>
+        <a
+          href="tel:999"
+          className="rounded-l-lg border border-r-0 border-border bg-surface shadow-md min-h-11 pl-3 pr-2 py-1.5 flex flex-col justify-center hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+        >
+          <span className="font-label text-label-sm text-on-surface-muted">জরুরি সেবা</span>
+          <span className="font-title text-title-md text-status-urgent tabular-nums">৯৯৯ (999)</span>
+        </a>
+        <a
+          href="tel:102"
+          className="rounded-l-lg border border-r-0 border-border bg-surface shadow-md min-h-11 pl-3 pr-2 py-1.5 flex flex-col justify-center hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+        >
+          <span className="font-label text-label-sm text-on-surface-muted">ফায়ার সার্ভিস</span>
+          <span className="font-title text-title-md text-status-urgent tabular-nums">১০২ (102)</span>
+        </a>
+      </aside>
     </main>
   );
 }

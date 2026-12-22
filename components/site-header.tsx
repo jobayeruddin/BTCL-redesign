@@ -229,7 +229,14 @@ export function SiteHeader() {
               className="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded shrink-0"
             >
               <div className="w-12 h-12 rounded-lg bg-primary-light border border-border flex items-center justify-center shrink-0">
-                <BtclLogoMark size={32} />
+                {/* <BtclLogoMark size={32} /> */}
+                <img
+                  src="/images/logo.png"
+                  alt="BTCL Logo Mark"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8"
+                />
               </div>
               <div className="flex flex-col">
                 <span
@@ -313,7 +320,14 @@ export function SiteHeader() {
               className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded min-w-0"
             >
               <div className="w-10 h-10 rounded bg-primary-light border border-border flex items-center justify-center shrink-0">
-                <BtclLogoMark size={24} />
+                {/* <BtclLogoMark size={24} /> */}
+                <img
+                  src="/images/logo.png"
+                  alt="BTCL Logo Mark"
+                  width={24}
+                  height={24}
+                  className="w-6 h-6"
+                />
               </div>
               <div className="flex flex-col min-w-0">
                 <span

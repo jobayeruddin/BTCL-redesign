@@ -82,6 +82,17 @@
   --text-label-sm--line-height: 1rem;
   --text-label-sm--letter-spacing: 0.0125rem;
   --text-label-sm--font-weight: 500;
+
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* BTCL Portal — Shared Accessibility & Inclusive Experience Styles */
