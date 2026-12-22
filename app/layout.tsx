@@ -1,0 +1,75 @@
+import type { Metadata } from 'next';
+import { Inter, Noto_Sans_Bengali, Atkinson_Hyperlegible } from 'next/font/google';
+import './globals.css';
+import { PortalProvider } from '@/components/portal-context';
+import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/site-footer';
+import { AccessibilityPanel } from '@/components/accessibility-panel';
+import { CitizenGuidance } from '@/components/citizen-guidance';
+import { PortalModals } from '@/components/portal-modals';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const notoBengali = Noto_Sans_Bengali({
+  subsets: ['bengali', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-noto-bengali',
+  display: 'swap',
+});
+
+const atkinson = Atkinson_Hyperlegible({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-atkinson',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: 'হোম | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (BTCL)',
+  description:
+    'সারা দেশে সাশ্রয়ী ব্রডব্যান্ড ইন্টারনেট, টেলিফোন, অনলাইন বিল পরিশোধ, সরকারি নোটিশ এবং নাগরিক সেবা — বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)।',
+  openGraph: {
+    title: 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (BTCL)',
+    description:
+      'Official-style citizen portal and notice board of Bangladesh Telecommunications Company Limited.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (BTCL)',
+    description:
+      'Fast, reliable broadband connectivity, bill payment, notices, and citizen services across Bangladesh.',
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="bn"
+      className={`${inter.variable} ${notoBengali.variable} ${atkinson.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-background text-on-background min-h-screen flex flex-col antialiased" suppressHydrationWarning>
+        <PortalProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] bg-primary text-on-primary px-4 py-2 rounded font-label text-label-md focus:ring-2 focus:ring-focus-ring"
+          >
+            মূল বিষয়বস্তুতে যান / Skip to main content
+          </a>
+          <SiteHeader />
+          <div className="flex-1 flex flex-col">{children}</div>
+          <SiteFooter />
+          <AccessibilityPanel />
+          <CitizenGuidance />
+          <PortalModals />
+        </PortalProvider>
+      </body>
+    </html>
+  );
+}

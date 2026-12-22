@@ -1,0 +1,1085 @@
+<!DOCTYPE html><html lang="bn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>নোটিশ বোর্ড | বিটিসিএল (BTCL) মোবাইল</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5358c2873c189de7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087C3C',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#075C32',
+        'on-primary-dark': '#FFFFFF',
+        'primary-light': '#E9F5EE',
+        'on-primary-light': '#075C32',
+        'background': '#F5F7F6',
+        'on-background': '#17231C',
+        'surface': '#FFFFFF',
+        'on-surface': '#17231C',
+        'surface-muted': '#EDF2E9',
+        'on-surface-muted': '#647067',
+        'border': '#E2E8E3',
+        'border-strong': '#C3C8C0',
+        'status-urgent': '#BA1A1A',
+        'on-status-urgent': '#FFFFFF',
+        'status-urgent-bg': '#FFEDEA',
+        'on-status-urgent-bg': '#93000A',
+        'status-info': '#075C32',
+        'on-status-info': '#FFFFFF',
+        'focus-ring': '#087C3C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-mobile': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-toggle': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-href="4ef93b89bc67aab7===../../a11y.css">/* BTCL Portal — Shared Accessibility & Inclusive Experience Styles */
+/* Integrated with Clean Institutional Modernism & WCAG 2.2 AA */
+
+:root {
+  --a11y-font-scale: 1;
+}
+
+/* Smooth transitions unless Reduce Motion is active */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Text Scaling (preserves Bengali vowel signs & conjuncts) */
+html.a11y-scale-sm body { font-size: 14px; }
+html.a11y-scale-lg body { font-size: 17px; }
+html.a11y-scale-xl body { font-size: 19px; }
+html.a11y-scale-2xl body { font-size: 21px; }
+
+html.a11y-scale-lg [data-design-text-token="body-md"],
+html.a11y-scale-lg [data-design-text-token="body-lg"] {
+  font-size: 18px !important;
+  line-height: 29px !important;
+}
+html.a11y-scale-xl [data-design-text-token="body-md"],
+html.a11y-scale-xl [data-design-text-token="body-lg"] {
+  font-size: 20px !important;
+  line-height: 32px !important;
+}
+html.a11y-scale-2xl [data-design-text-token="body-md"],
+html.a11y-scale-2xl [data-design-text-token="body-lg"] {
+  font-size: 22px !important;
+  line-height: 35px !important;
+}
+
+/* Reading & Text Preferences */
+html.a11y-line-spacing p,
+html.a11y-line-spacing li,
+html.a11y-line-spacing h1,
+html.a11y-line-spacing h2,
+html.a11y-line-spacing h3,
+html.a11y-line-spacing a {
+  line-height: 1.9 !important;
+}
+
+html.a11y-letter-spacing body,
+html.a11y-letter-spacing p,
+html.a11y-letter-spacing li,
+html.a11y-letter-spacing a,
+html.a11y-letter-spacing button {
+  letter-spacing: 0.03em !important;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+html.a11y-word-spacing body,
+html.a11y-word-spacing p,
+html.a11y-word-spacing li,
+html.a11y-word-spacing a {
+  word-spacing: 0.2em !important;
+}
+
+html.a11y-left-align main,
+html.a11y-left-align main * {
+  text-align: left !important;
+}
+
+html.a11y-dyslexia-font body,
+html.a11y-dyslexia-font h1,
+html.a11y-dyslexia-font h2,
+html.a11y-dyslexia-font h3,
+html.a11y-dyslexia-font p,
+html.a11y-dyslexia-font a,
+html.a11y-dyslexia-font button,
+html.a11y-dyslexia-font span:not(.material-symbols-outlined) {
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans Bengali', 'Inter', sans-serif !important;
+}
+
+html.a11y-para-spacing p {
+  margin-bottom: 1.25em !important;
+}
+
+/* Dark Mode (Accessible Contrast) */
+html.a11y-dark body {
+  background-color: #0E1712 !important;
+  color: #F2F7F4 !important;
+}
+html.a11y-dark .bg-background {
+  background-color: #0E1712 !important;
+}
+html.a11y-dark .bg-surface {
+  background-color: #16221B !important;
+}
+html.a11y-dark .bg-surface-muted {
+  background-color: #1E2E24 !important;
+}
+html.a11y-dark .bg-primary-light {
+  background-color: #143322 !important;
+}
+html.a11y-dark .text-on-surface,
+html.a11y-dark .text-on-background {
+  color: #F2F7F4 !important;
+}
+html.a11y-dark .text-on-surface-muted {
+  color: #B6C7BC !important;
+}
+html.a11y-dark .text-primary-dark,
+html.a11y-dark .text-primary,
+html.a11y-dark .text-on-primary-light {
+  color: #6EE7A0 !important;
+}
+html.a11y-dark .border-border,
+html.a11y-dark .border-border-strong {
+  border-color: #2E4537 !important;
+}
+html.a11y-dark .bg-primary {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+html.a11y-dark input,
+html.a11y-dark select {
+  background-color: #0E1712 !important;
+  color: #F2F7F4 !important;
+  border-color: #3D5C49 !important;
+}
+
+/* High Contrast Mode */
+html.a11y-high-contrast body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+html.a11y-high-contrast .bg-background,
+html.a11y-high-contrast .bg-surface,
+html.a11y-high-contrast .bg-surface-muted,
+html.a11y-high-contrast .bg-primary-light {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+html.a11y-high-contrast .bg-primary,
+html.a11y-high-contrast .bg-primary-dark {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #000000 !important;
+}
+html.a11y-high-contrast .text-on-surface,
+html.a11y-high-contrast .text-on-surface-muted,
+html.a11y-high-contrast .text-on-background,
+html.a11y-high-contrast .text-primary,
+html.a11y-high-contrast .text-primary-dark,
+html.a11y-high-contrast .text-on-primary-light {
+  color: #000000 !important;
+}
+html.a11y-high-contrast .border-border,
+html.a11y-high-contrast .border-border-strong,
+html.a11y-high-contrast article,
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast a[data-component-type],
+html.a11y-high-contrast button {
+  border-color: #000000 !important;
+  border-width: 2px !important;
+}
+html.a11y-high-contrast *:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
+/* Monochrome Mode */
+html.a11y-monochrome {
+  filter: grayscale(100%);
+}
+html.a11y-monochrome .border-border {
+  border-color: #8A938E !important;
+}
+
+/* Highlight Links */
+html.a11y-highlight-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  text-decoration-thickness: 2px !important;
+  background-color: rgba(8, 124, 60, 0.08) !important;
+  border-radius: 3px;
+}
+html.a11y-highlight-links a:hover,
+html.a11y-highlight-links a:focus-visible {
+  background-color: rgba(8, 124, 60, 0.18) !important;
+  outline: 2px solid #087C3C !important;
+}
+
+/* Highlight Headings */
+html.a11y-highlight-headings h1,
+html.a11y-highlight-headings h2,
+html.a11y-highlight-headings h3 {
+  border-left: 4px solid #087C3C !important;
+  padding-left: 12px !important;
+  background-color: rgba(8, 124, 60, 0.06) !important;
+  border-radius: 4px;
+}
+
+/* Large Cursor */
+html.a11y-large-cursor,
+html.a11y-large-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M4 3L28 17L17 20L13 31L4 3Z' fill='%23075C32' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E") 4 3, auto !important;
+}
+
+/* Remove Distractions (hide decorative media while keeping services & notices) */
+html.a11y-remove-distractions [data-decorative="true"] {
+  display: none !important;
+}
+
+/* Reading Guide */
+#a11y-reading-guide-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: rgba(8, 124, 60, 0.18);
+  border-top: 2px solid #087C3C;
+  border-bottom: 2px solid #087C3C;
+  pointer-events: none;
+  z-index: 60;
+  transform: translateY(-50%);
+}
+
+/* Easy Read Mode Visibility */
+[data-easy-read-content] {
+  display: none;
+}
+html.a11y-easy-read [data-easy-read-content] {
+  display: block;
+}
+html.a11y-easy-read [data-standard-content] {
+  display: none;
+}
+html.a11y-easy-read [data-decorative="true"] {
+  display: none !important;
+}
+
+/* Citizen Guidance & Onboarding System */
+.btcl-guide-highlight {
+  position: relative;
+  z-index: 45 !important;
+  outline: 3px solid #087C3C !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 6px rgba(8, 124, 60, 0.18) !important;
+  border-radius: 8px;
+}
+
+html.a11y-high-contrast .btcl-guide-highlight {
+  outline: 4px solid #000000 !important;
+  box-shadow: 0 0 0 6px #FFFF00 !important;
+}
+
+html.a11y-dark .btcl-guide-highlight {
+  outline: 3px solid #6EE7A0 !important;
+  box-shadow: 0 0 0 6px rgba(110, 231, 160, 0.2) !important;
+}
+
+.btcl-guide-backdrop {
+  background: rgba(23, 35, 28, 0.45);
+}
+
+html.a11y-reduce-motion .btcl-guide-highlight,
+html.a11y-reduce-motion #btcl-tour-tooltip,
+html.a11y-reduce-motion #btcl-help-panel,
+html.a11y-reduce-motion #btcl-welcome-dialog {
+  transition: none !important;
+  animation: none !important;
+}
+
+</style>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-primary text-on-primary px-4 py-2 rounded font-label text-label-md">
+    Skip to content
+  </a>
+
+  <!-- Shared Mobile Government Identity Strip -->
+  <div class="bg-primary-dark text-on-primary-dark px-page-margin-mobile py-1.5 flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-sm" aria-hidden="true">verified_user</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+    </div>
+    <div class="flex items-center gap-gutter-xs" role="group" aria-label="Language switcher">
+      <button type="button" aria-pressed="true" class="px-2 py-0.5 rounded-sm bg-surface text-primary-dark font-label text-label-sm font-semibold">বাংলা</button>
+      <button type="button" aria-pressed="false" class="px-2 py-0.5 rounded-sm text-on-primary font-label text-label-sm">EN</button>
+    </div>
+  </div>
+
+  <!-- Shared Mobile Header -->
+  <header class="bg-surface border-b border-border sticky top-0 z-40">
+    <div class="px-page-margin-mobile py-2.5 flex items-center justify-between gap-gutter-sm">
+      <a href="#home" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded">
+        <div class="w-10 h-10 rounded bg-primary-light border border-border flex items-center justify-center shrink-0">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="#087C3C" stroke-width="2.5"></circle>
+            <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16" stroke="#075C32" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="16" cy="17" r="3.5" fill="#087C3C"></circle>
+            <path d="M16 20.5V26" stroke="#075C32" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-on-surface leading-tight">বিটিসিএল • BTCL</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Digital Citizen Portal</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" onclick="toggleA11yPanel(true)" aria-label="Accessibility Settings / অ্যাক্সেসিবিলিটি সেটিংস" aria-expanded="false" aria-controls="a11y-panel" id="a11y-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-light border border-border text-primary-dark hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">accessibility_new</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-light border border-border text-primary-dark hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Inclusive Quick Bar -->
+    <div class="px-page-margin-mobile py-1.5 border-t border-border bg-background flex items-center justify-between gap-2">
+      <button type="button" id="header-easy-read-btn" onclick="toggleEasyRead()" aria-pressed="false" class="flex-1 inline-flex items-center justify-center gap-1.5 min-h-9 px-2.5 py-1 rounded bg-surface border border-border text-primary-dark font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">auto_stories</span>
+        <span>সহজ পাঠ / Easy Read</span>
+      </button>
+      <button type="button" id="header-read-aloud-btn" onclick="toggleReadAloudBar()" aria-expanded="false" aria-controls="a11y-read-aloud-bar" class="flex-1 inline-flex items-center justify-center gap-1.5 min-h-9 px-2.5 py-1 rounded bg-surface border border-border text-primary-dark font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">volume_up</span>
+        <span>শুনে পড়ুন / Read Aloud</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Navigation Drawer -->
+    <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="border-t border-border bg-surface px-page-margin-mobile py-3">
+      <ul class="flex flex-col gap-1">
+        <li><a href="#home" class="flex items-center min-h-11 px-3 rounded text-on-surface hover:bg-background font-label text-label-lg">Home (হোম)</a></li>
+        <li><a href="#about" class="flex items-center min-h-11 px-3 rounded text-on-surface hover:bg-background font-label text-label-lg">About BTCL (প্রতিষ্ঠান পরিচিতি)</a></li>
+        <li><a href="#services" class="flex items-center min-h-11 px-3 rounded text-on-surface hover:bg-background font-label text-label-lg">Services (সেবাসমূহ)</a></li>
+        <li><a href="#notices" aria-current="page" class="flex items-center min-h-11 px-3 rounded bg-primary-light text-primary-dark font-label text-label-lg">Notices (নোটিশ বোর্ড)</a></li>
+        <li><a href="#publications" class="flex items-center min-h-11 px-3 rounded text-on-surface hover:bg-background font-label text-label-lg">Publications (প্রকাশনা)</a></li>
+        <li><a href="#contact" class="flex items-center min-h-11 px-3 rounded text-on-surface hover:bg-background font-label text-label-lg">Contact (যোগাযোগ)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Compact Mobile Read Aloud Bar -->
+  <section id="a11y-read-aloud-bar" hidden aria-label="Read Aloud Audio Player" class="bg-primary-light border-b border-primary px-page-margin-mobile py-3 flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-primary-dark text-lg" aria-hidden="true">record_voice_over</span>
+        <span class="font-label text-label-md font-semibold text-primary-dark">শুনে পড়ুন • Read Aloud</span>
+      </div>
+      <button type="button" onclick="toggleReadAloudBar(false)" aria-label="Close Read Aloud player" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-border text-on-surface"><span class="material-symbols-outlined text-base" aria-hidden="true">close</span></button>
+    </div>
+    <span id="read-aloud-status" class="font-label text-label-sm text-on-surface-muted" aria-live="polite">পড়ার জন্য প্রস্তুত / Ready to read</span>
+    <div class="w-full h-2 bg-surface rounded-full border border-border overflow-hidden" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="read-aloud-progress-wrap">
+      <div id="read-aloud-progress" class="h-full bg-primary w-0"></div>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" onclick="readAloudPlay()" class="min-h-11 px-3 rounded bg-primary text-on-primary font-label text-label-sm font-semibold">Play</button>
+      <button type="button" onclick="readAloudPause()" class="min-h-11 px-2.5 rounded bg-surface border border-border-strong text-primary-dark font-label text-label-sm">Pause</button>
+      <button type="button" onclick="readAloudResume()" class="min-h-11 px-2.5 rounded bg-surface border border-border-strong text-primary-dark font-label text-label-sm">Resume</button>
+      <button type="button" onclick="readAloudStop()" class="min-h-11 px-2.5 rounded bg-surface border border-border-strong text-status-urgent font-label text-label-sm">Stop</button>
+      <select id="read-aloud-lang" aria-label="Voice Language" class="min-h-11 px-2 rounded bg-surface border border-border-strong font-label text-label-sm text-on-surface"><option value="bn-BD">বাংলা</option><option value="en-US">EN</option></select>
+      <select id="read-aloud-speed" aria-label="Playback Speed" class="min-h-11 px-2 rounded bg-surface border border-border-strong font-label text-label-sm text-on-surface"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
+    </div>
+  </section>
+
+  <main id="main-content" class="flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Breadcrumb & Heading -->
+    <section class="flex flex-col gap-gutter-xs">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-label text-label-sm text-on-surface-muted">
+        <a href="#home" class="hover:text-primary-dark">Home</a>
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_right</span>
+        <span aria-current="page" class="text-on-surface font-semibold">Notices</span>
+      </nav>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+        Notice Board / নোটিশ বোর্ড
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+        বিটিসিএল-এর সরকারি বিজ্ঞপ্তি, অফিস আদেশ ও নিয়োগ সংক্রান্ত সকল নোটিশ।
+      </p>
+    </section>
+
+    <!-- Full-Width Search & Compact Expandable Filter -->
+    <section aria-label="Search and filter notices" class="flex flex-col gap-gutter-sm">
+      <form class="flex flex-col gap-gutter-sm" onsubmit="filterMobileNotices(event)">
+        <label for="mobile-notice-search" class="sr-only">Search notices</label>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-xl text-on-surface-muted absolute left-3 pointer-events-none">search</span>
+          <input id="mobile-notice-search" type="search" placeholder="নোটিশ খুঁজুন (যেমন: নিয়োগ, ছুটি)..." class="w-full min-h-11 pl-10 pr-3 py-2 rounded bg-surface border border-border-strong font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-focus-ring focus:outline-none">
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleMobileFilters()" aria-expanded="false" aria-controls="mobile-filter-panel" id="mobile-filter-toggle" class="flex-1 inline-flex items-center justify-center gap-1.5 min-h-11 px-3 py-2 rounded bg-surface border border-border-strong text-on-surface font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+            <span>Filters (ফিল্টার)</span>
+          </button>
+          <button type="submit" class="min-h-11 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-md">
+            Search
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="startWalkthrough(&#39;notice&#39;)" class="inline-flex items-center gap-1 min-h-11 px-2 py-1 text-primary-dark font-label text-label-sm font-medium">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">help_outline</span>
+            <span>নোটিশ খোঁজার নিয়ম • Show me how</span>
+          </button>
+          <button type="button" onclick="openWelcomeDialog()" class="inline-flex items-center gap-1 min-h-11 px-2.5 py-1 rounded bg-primary-light text-primary-dark font-label text-label-sm font-semibold">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">explore</span>
+            <span>ট্যুর • Tour</span>
+          </button>
+        </div>
+
+        <div id="mobile-filter-panel" hidden class="bg-surface border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="mobile-notice-cat" class="font-label text-label-sm text-on-surface">ক্যাটাগরি • Category</label>
+            <select id="mobile-notice-cat" class="w-full min-h-11 px-3 py-2 rounded bg-background border border-border-strong font-body text-body-md text-on-surface">
+              <option value="all">সকল ক্যাটাগরি (All)</option>
+              <option value="সাধারণ">সাধারণ (General / Recruitment)</option>
+              <option value="বিভিন্ন আদেশ">বিভিন্ন আদেশ (Office Order)</option>
+              <option value="অফিস আদেশ">পদায়ন ও বদলী (Posting)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="mobile-notice-date" class="font-label text-label-sm text-on-surface">প্রকাশের তারিখ • Date</label>
+            <input id="mobile-notice-date" type="date" class="w-full min-h-11 px-3 py-2 rounded bg-background border border-border-strong font-label text-label-md text-on-surface">
+          </div>
+          <button type="button" onclick="resetMobileFilters()" class="min-h-11 w-full rounded border border-border-strong bg-background text-on-surface font-label text-label-md">
+            Clear Filters
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Restrained Urgent Notice -->
+    <section aria-label="Important notice" class="bg-primary-light border border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-status-urgent-bg text-on-status-urgent-bg font-label text-label-sm">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">priority_high</span>
+          <span>জরুরি বিজ্ঞপ্তি</span>
+        </span>
+        <span class="font-label text-label-sm text-primary-dark tabular-nums">১৮-১২-২০২৬</span>
+      </div>
+      <h2 class="font-title text-label-lg text-on-surface">
+        সহকারী ব্যবস্থাপক (কারিগরি) পদে লিখিত পরীক্ষার সীটপ্ল্যান প্রকাশ করা হয়েছে।
+      </h2>
+      <a href="#seatplan" class="inline-flex items-center justify-center gap-1 min-h-11 rounded bg-primary text-on-primary font-label text-label-md mt-1">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+        <span>সীটপ্ল্যান দেখুন (View)</span>
+      </a>
+    </section>
+
+    <!-- Easy Read Mode Visual Example (Official Notice + Plain-Language Summary) -->
+    <section aria-labelledby="easy-read-example-heading" class="bg-surface border-2 border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-primary-light text-primary-dark border border-primary/20 font-label text-label-sm font-semibold">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">auto_stories</span>
+          <span>সহজ পাঠ উদাহরণ • Easy Read</span>
+        </span>
+        <span class="font-label text-label-sm text-primary-dark tabular-nums">৩০-১১-২০২৬</span>
+      </div>
+      <h2 id="easy-read-example-heading" class="font-title text-label-lg text-on-surface">
+        সহকারী ব্যবস্থাপক পরীক্ষার সময়সূচি
+      </h2>
+      <div class="bg-primary-light border border-primary rounded p-3 flex flex-col gap-1.5">
+        <span class="font-label text-label-sm font-semibold text-primary-dark">১. সহজ ভাষায় ব্যাখ্যা (Plain Language)</span>
+        <ol class="list-decimal pl-4 flex flex-col gap-1 font-body text-label-md text-on-surface">
+          <li>প্রাথমিক পরীক্ষার নতুন তারিখ ও সময়সূচি প্রকাশ করা হয়েছে।</li>
+          <li>নিচের PDF ডাউনলোড করে আপনার রোল ও কেন্দ্র দেখুন।</li>
+        </ol>
+      </div>
+      <div class="bg-background border border-border-strong rounded p-3 flex flex-col gap-1.5">
+        <span class="font-label text-label-sm font-semibold text-on-surface-muted">২. মূল সরকারি বিজ্ঞপ্তি (Official Source)</span>
+        <p class="font-body text-label-md text-on-surface">
+          “বিটিসিএল-এর ৭ম গ্রেডভুক্ত সহকারী ব্যবস্থাপক (কারিগরি) পদে সরাসরি জনবল নিয়োগের লক্ষ্যে প্রাক-নির্বাচনী পরীক্ষার সংশোধিত সময়সূচি সংক্রান্ত।”
+        </p>
+      </div>
+      <a href="#m3-dl" class="inline-flex items-center justify-center gap-1.5 min-h-11 rounded bg-primary text-on-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+        <span>Download Official PDF</span>
+      </a>
+    </section>
+
+    <!-- Vertically Stacked Notice Cards -->
+    <section aria-label="Notice list" class="flex flex-col gap-gutter-sm">
+      <!-- Card 1 -->
+      <article data-category="বিভিন্ন আদেশ" class="m-notice-row bg-surface border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded bg-primary-light text-on-primary-light font-label text-label-sm">বিভিন্ন আদেশ</span>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums">০৩-১২-২০২৬</span>
+        </div>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          মোঃ আবুল কালাম এর বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুর সংক্রান্ত।
+        </h3>
+        <div class="flex items-center gap-2 pt-1">
+          <a href="#m1" class="flex-1 inline-flex items-center justify-center gap-1 min-h-11 rounded border border-border-strong text-primary-dark font-label text-label-md">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+            <span>View (দেখুন)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article data-category="বিভিন্ন আদেশ" class="m-notice-row bg-surface border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded bg-primary-light text-on-primary-light font-label text-label-sm">বিভিন্ন আদেশ</span>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums">০৩-১২-২০২৬</span>
+        </div>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          জনাব মোঃ নাজমুল হোসেন, কনিষ্ঠ লাইনম্যান এর বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুর সংক্রান্ত।
+        </h3>
+        <div class="flex items-center gap-2 pt-1">
+          <a href="#m2" class="flex-1 inline-flex items-center justify-center gap-1 min-h-11 rounded border border-border-strong text-primary-dark font-label text-label-md">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+            <span>View (দেখুন)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3 (PDF) -->
+      <article data-category="সাধারণ" class="m-notice-row bg-surface border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-0.5 rounded bg-primary-light text-on-primary-light font-label text-label-sm">সাধারণ</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-muted text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">picture_as_pdf</span>
+              <span>PDF</span>
+            </span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums">৩০-১১-২০২৬</span>
+        </div>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          বিটিসিএল-এর ৭ম গ্রেডভুক্ত সহকারী ব্যবস্থাপক (কারিগরি) পদে সরাসরি জনবল নিয়োগের লক্ষ্যে প্রাক-নির্বাচনী পরীক্ষার সংশোধিত সময়সূচি সংক্রান্ত।
+        </h3>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="#m3-view" class="inline-flex items-center justify-center gap-1 min-h-11 rounded border border-border-strong text-primary-dark font-label text-label-md">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+            <span>View</span>
+          </a>
+          <a href="#m3-dl" class="inline-flex items-center justify-center gap-1 min-h-11 rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+            <span>Download</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article data-category="সাধারণ" class="m-notice-row bg-surface border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded bg-primary-light text-on-primary-light font-label text-label-sm">সাধারণ</span>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums">০১-১১-২০২৬</span>
+        </div>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          বিটিসিএল এর ১৮তম বার্ষিক সাধারণ সভা
+        </h3>
+        <div class="flex items-center gap-2 pt-1">
+          <a href="#m4" class="flex-1 inline-flex items-center justify-center gap-1 min-h-11 rounded border border-border-strong text-primary-dark font-label text-label-md">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+            <span>View (দেখুন)</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Touch-Friendly Pagination -->
+    <nav aria-label="Mobile pagination" class="flex items-center justify-between gap-2 pt-1">
+      <button type="button" disabled class="min-h-11 px-4 rounded border border-border bg-surface-muted text-on-surface-muted font-label text-label-md cursor-not-allowed">
+        Previous
+      </button>
+      <span class="font-label text-label-md text-on-surface tabular-nums">পৃষ্ঠা ১ / ১৬</span>
+      <button type="button" class="min-h-11 px-4 rounded border border-border-strong bg-surface text-primary-dark font-label text-label-md">
+        Next
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- Shared Simple Mobile Footer -->
+  <footer class="bg-surface border-t border-border px-page-margin-mobile pt-gutter-lg pb-24 flex flex-col gap-gutter-md mt-auto">
+    <div class="flex flex-col gap-1">
+      <span class="font-title text-label-lg text-on-surface">বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)</span>
+      <span class="font-body text-label-sm text-on-surface-muted">ডাক ও টেলিযোগাযোগ বিভাগ, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+    </div>
+    <div class="grid grid-cols-2 gap-gutter-sm font-body text-label-md text-on-surface-muted">
+      <a href="#charter" class="py-1">সেবা প্রদান প্রতিশ্রুতি</a>
+      <a href="#rti" class="py-1">তথ্য অধিকার</a>
+      <a href="#accessibility" class="py-1">Accessibility</a>
+      <a href="#privacy" class="py-1">Privacy Policy</a>
+    </div>
+    <div class="border-t border-border pt-gutter-sm font-label text-label-sm text-on-surface-muted">
+      © ২০২৬ বিটিসিএল • সর্বস্বত্ব সংরক্ষিত
+    </div>
+  </footer>
+
+  <!-- Movable Horizontal Reading Guide -->
+  <div id="a11y-reading-guide-bar" hidden aria-hidden="true"></div>
+
+  <!-- Accessibility Settings Bottom Sheet (Mobile) -->
+  <div id="a11y-backdrop" hidden onclick="toggleA11yPanel(false)" class="fixed inset-0 bg-on-surface/40 z-50"></div>
+  <aside id="a11y-panel" hidden role="dialog" aria-modal="true" aria-labelledby="a11y-panel-title" class="fixed inset-x-0 bottom-0 max-h-[88vh] bg-surface border-t-2 border-primary rounded-t-lg z-50 flex flex-col">
+    <div class="px-page-margin-mobile py-3 border-b border-border flex items-start justify-between gap-2 bg-primary-light rounded-t-lg">
+      <div>
+        <h2 id="a11y-panel-title" class="font-title text-label-lg text-primary-dark">Accessibility Settings / অ্যাক্সেসিবিলিটি সেটিংস</h2>
+        <p class="font-body text-label-sm text-on-surface-muted mt-0.5">রঙ, লেখা, সহজ পাঠ ও অডিও সহায়তা নির্ধারণ করুন।</p>
+      </div>
+      <button type="button" id="a11y-close-btn" onclick="toggleA11yPanel(false)" aria-label="Close Accessibility Settings" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface border border-border-strong text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-page-margin-mobile flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-a11y-toggle="easyRead" onclick="toggleEasyRead()" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left flex items-center gap-1.5 font-label text-label-sm text-on-surface">
+          <span class="material-symbols-outlined text-base text-primary-dark" aria-hidden="true">auto_stories</span><span>সহজ পাঠ / Easy Read</span>
+        </button>
+        <button type="button" onclick="toggleReadAloudBar(true); toggleA11yPanel(false);" class="min-h-11 p-2 rounded border border-border-strong bg-background text-left flex items-center gap-1.5 font-label text-label-sm text-on-surface">
+          <span class="material-symbols-outlined text-base text-primary-dark" aria-hidden="true">volume_up</span><span>শুনে পড়ুন / Read Aloud</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 p-2.5 rounded border border-border bg-background">
+        <span class="font-label text-label-sm text-on-surface">Font (<span id="a11y-scale-label">100%</span>)</span>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="adjustTextScale(-1)" aria-label="Decrease font size" class="min-h-11 min-w-11 px-2 rounded bg-surface border border-border-strong font-label text-label-sm font-semibold">A-</button>
+          <button type="button" onclick="adjustTextScale(0)" aria-label="Reset font size" class="min-h-11 px-2 rounded bg-surface border border-border-strong font-label text-label-sm">Reset</button>
+          <button type="button" onclick="adjustTextScale(1)" aria-label="Increase font size" class="min-h-11 min-w-11 px-2 rounded bg-surface border border-border-strong font-label text-label-sm font-semibold">A+</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-a11y-class="a11y-high-contrast" onclick="toggleA11yClass(&#39;a11y-high-contrast&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">High Contrast</button>
+        <button type="button" data-a11y-class="a11y-dark" onclick="toggleA11yClass(&#39;a11y-dark&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Dark Mode</button>
+        <button type="button" data-a11y-class="a11y-monochrome" onclick="toggleA11yClass(&#39;a11y-monochrome&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Monochrome</button>
+        <button type="button" data-a11y-class="a11y-highlight-links" onclick="toggleA11yClass(&#39;a11y-highlight-links&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Highlight Links</button>
+        <button type="button" data-a11y-class="a11y-highlight-headings" onclick="toggleA11yClass(&#39;a11y-highlight-headings&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Highlight Headings</button>
+        <button type="button" data-a11y-class="a11y-dyslexia-font" onclick="toggleA11yClass(&#39;a11y-dyslexia-font&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Dyslexia Font</button>
+        <button type="button" data-a11y-class="a11y-line-spacing" onclick="toggleA11yClass(&#39;a11y-line-spacing&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Line Spacing</button>
+        <button type="button" data-a11y-class="a11y-letter-spacing" onclick="toggleA11yClass(&#39;a11y-letter-spacing&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Letter Spacing</button>
+        <button type="button" data-a11y-class="a11y-word-spacing" onclick="toggleA11yClass(&#39;a11y-word-spacing&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Word Spacing</button>
+        <button type="button" data-a11y-class="a11y-left-align" onclick="toggleA11yClass(&#39;a11y-left-align&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Left-Aligned</button>
+        <button type="button" data-a11y-class="a11y-para-spacing" onclick="toggleA11yClass(&#39;a11y-para-spacing&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Paragraph Gap</button>
+        <button type="button" data-a11y-class="a11y-reduce-motion" onclick="toggleA11yClass(&#39;a11y-reduce-motion&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Reduce Motion</button>
+        <button type="button" id="a11y-guide-btn" onclick="toggleReadingGuide(this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Reading Guide</button>
+        <button type="button" data-a11y-class="a11y-remove-distractions" onclick="toggleA11yClass(&#39;a11y-remove-distractions&#39;, this)" aria-pressed="false" class="a11y-ctrl min-h-11 p-2 rounded border border-border-strong bg-background text-left font-label text-label-sm text-on-surface">Remove Distractions</button>
+      </div>
+    </div>
+
+    <div class="px-page-margin-mobile py-3 border-t border-border bg-background flex items-center justify-between gap-2">
+      <button type="button" onclick="resetAllA11y()" class="min-h-11 px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-label text-label-sm font-semibold">Reset All / রিসেট</button>
+      <button type="button" onclick="toggleA11yPanel(false)" class="min-h-11 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm font-semibold">Done / সম্পন্ন</button>
+    </div>
+  </aside>
+
+  <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = drawer.hasAttribute('hidden');
+      if (isHidden) { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+      else { drawer.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+    }
+    function toggleMobileFilters() {
+      const panel = document.getElementById('mobile-filter-panel');
+      const btn = document.getElementById('mobile-filter-toggle');
+      const isHidden = panel.hasAttribute('hidden');
+      if (isHidden) { panel.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+      else { panel.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+    }
+    function filterMobileNotices(e) {
+      e.preventDefault();
+      const kw = document.getElementById('mobile-notice-search').value.trim().toLowerCase();
+      const cat = document.getElementById('mobile-notice-cat').value;
+      document.querySelectorAll('.m-notice-row').forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowCat = row.getAttribute('data-category');
+        row.hidden = !((!kw || text.includes(kw)) && (cat === 'all' || rowCat === cat));
+      });
+    }
+    function resetMobileFilters() {
+      document.getElementById('mobile-notice-search').value = '';
+      document.getElementById('mobile-notice-cat').value = 'all';
+      document.getElementById('mobile-notice-date').value = '';
+      document.querySelectorAll('.m-notice-row').forEach(row => row.hidden = false);
+    }
+
+    let a11yScaleStep = 0;
+    const scaleClasses = ['a11y-scale-sm', 'a11y-scale-lg', 'a11y-scale-xl', 'a11y-scale-2xl'];
+    const scaleLabels = { '-1': '90%', '0': '100%', '1': '110%', '2': '120%', '3': '135%' };
+
+    function setBtnActive(btn, active) {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) btn.classList.add('bg-primary-light', 'border-primary', 'font-semibold');
+      else btn.classList.remove('bg-primary-light', 'border-primary', 'font-semibold');
+    }
+
+    function toggleA11yPanel(forceOpen) {
+      const panel = document.getElementById('a11y-panel');
+      const backdrop = document.getElementById('a11y-backdrop');
+      const openBtn = document.getElementById('a11y-open-btn');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.hasAttribute('hidden');
+      if (shouldOpen) {
+        panel.removeAttribute('hidden'); backdrop.removeAttribute('hidden');
+        openBtn.setAttribute('aria-expanded', 'true'); document.getElementById('a11y-close-btn').focus();
+      } else {
+        panel.setAttribute('hidden', ''); backdrop.setAttribute('hidden', '');
+        openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus();
+      }
+    }
+
+    function toggleA11yClass(cls, btn) { const active = document.documentElement.classList.toggle(cls); setBtnActive(btn, active); }
+
+    function adjustTextScale(delta) {
+      const root = document.documentElement;
+      scaleClasses.forEach(c => root.classList.remove(c));
+      a11yScaleStep = delta === 0 ? 0 : Math.max(-1, Math.min(3, a11yScaleStep + delta));
+      if (a11yScaleStep === -1) root.classList.add('a11y-scale-sm');
+      if (a11yScaleStep === 1) root.classList.add('a11y-scale-lg');
+      if (a11yScaleStep === 2) root.classList.add('a11y-scale-xl');
+      if (a11yScaleStep === 3) root.classList.add('a11y-scale-2xl');
+      const lbl = document.getElementById('a11y-scale-label');
+      if (lbl) lbl.textContent = scaleLabels[String(a11yScaleStep)] || '100%';
+    }
+
+    function toggleEasyRead() {
+      const active = document.documentElement.classList.toggle('a11y-easy-read');
+      const headerBtn = document.getElementById('header-easy-read-btn');
+      if (headerBtn) headerBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      document.querySelectorAll('[data-a11y-toggle="easyRead"]').forEach(b => setBtnActive(b, active));
+    }
+
+    function toggleReadingGuide(btn) {
+      const bar = document.getElementById('a11y-reading-guide-bar');
+      const active = bar.hasAttribute('hidden');
+      if (active) { bar.removeAttribute('hidden'); bar.style.top = '50%'; }
+      else bar.setAttribute('hidden', '');
+      setBtnActive(btn, active);
+    }
+
+    document.addEventListener('touchmove', function(e) {
+      const bar = document.getElementById('a11y-reading-guide-bar');
+      if (bar && !bar.hasAttribute('hidden') && e.touches[0]) bar.style.top = e.touches[0].clientY + 'px';
+    }, { passive: true });
+
+    function toggleReadAloudBar(forceOpen) {
+      const bar = document.getElementById('a11y-read-aloud-bar');
+      const btn = document.getElementById('header-read-aloud-btn');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : bar.hasAttribute('hidden');
+      if (shouldOpen) { bar.removeAttribute('hidden'); if (btn) btn.setAttribute('aria-expanded', 'true'); }
+      else { bar.setAttribute('hidden', ''); if (btn) btn.setAttribute('aria-expanded', 'false'); readAloudStop(); }
+    }
+
+    let readAloudTimer = null;
+    function setReadAloudProgress(pct, msg) {
+      const bar = document.getElementById('read-aloud-progress');
+      const wrap = document.getElementById('read-aloud-progress-wrap');
+      const status = document.getElementById('read-aloud-status');
+      if (bar) bar.style.width = pct + '%';
+      if (wrap) wrap.setAttribute('aria-valuenow', String(pct));
+      if (status && msg) status.textContent = msg;
+    }
+
+    function readAloudPlay() {
+      const selected = window.getSelection ? window.getSelection().toString().trim() : '';
+      const mainEl = document.getElementById('main-content');
+      const text = selected || (mainEl ? mainEl.innerText.slice(0, 1200) : '');
+      const lang = (document.getElementById('read-aloud-lang') || {}).value || 'bn-BD';
+      const rate = parseFloat((document.getElementById('read-aloud-speed') || {}).value || '1');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang; utter.rate = rate;
+        utter.onend = () => { clearInterval(readAloudTimer); setReadAloudProgress(100, 'পড়া সম্পন্ন / Completed'); };
+        window.speechSynthesis.speak(utter);
+      }
+      let p = 10; clearInterval(readAloudTimer);
+      setReadAloudProgress(p, 'পড়া হচ্ছে / Reading...');
+      readAloudTimer = setInterval(() => { p = Math.min(95, p + 5); setReadAloudProgress(p); }, 600);
+    }
+
+    function readAloudPause() { if ('speechSynthesis' in window) window.speechSynthesis.pause(); clearInterval(readAloudTimer); setReadAloudProgress(parseInt(document.getElementById('read-aloud-progress-wrap').getAttribute('aria-valuenow') || '0', 10), 'বিরতি / Paused'); }
+    function readAloudResume() { if ('speechSynthesis' in window) window.speechSynthesis.resume(); setReadAloudProgress(parseInt(document.getElementById('read-aloud-progress-wrap').getAttribute('aria-valuenow') || '20', 10), 'পুনরায় পড়া হচ্ছে / Resumed'); }
+    function readAloudStop() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); clearInterval(readAloudTimer); setReadAloudProgress(0, 'পড়ার জন্য প্রস্তুত / Ready to read'); }
+
+    function resetAllA11y() {
+      const root = document.documentElement;
+      ['a11y-high-contrast', 'a11y-monochrome', 'a11y-dark', 'a11y-highlight-links', 'a11y-highlight-headings', 'a11y-large-cursor', 'a11y-reduce-motion', 'a11y-remove-distractions', 'a11y-line-spacing', 'a11y-letter-spacing', 'a11y-word-spacing', 'a11y-left-align', 'a11y-dyslexia-font', 'a11y-para-spacing', 'a11y-easy-read', ...scaleClasses].forEach(c => root.classList.remove(c));
+      a11yScaleStep = 0;
+      const lbl = document.getElementById('a11y-scale-label');
+      if (lbl) lbl.textContent = '100%';
+      const guide = document.getElementById('a11y-reading-guide-bar');
+      if (guide) guide.setAttribute('hidden', '');
+      document.querySelectorAll('.a11y-ctrl').forEach(b => setBtnActive(b, false));
+      const headerEasy = document.getElementById('header-easy-read-btn');
+      if (headerEasy) headerEasy.setAttribute('aria-pressed', 'false');
+      readAloudStop();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const panel = document.getElementById('a11y-panel');
+        if (panel && !panel.hasAttribute('hidden')) toggleA11yPanel(false);
+        const helpPanel = document.getElementById('btcl-help-panel');
+        if (helpPanel && !helpPanel.hasAttribute('hidden')) toggleHelpCenter(false);
+        const welcome = document.getElementById('btcl-welcome-dialog');
+        if (welcome && !welcome.hasAttribute('hidden')) closeWelcomeDialog();
+        const tooltip = document.getElementById('btcl-tour-tooltip');
+        if (tooltip && !tooltip.hasAttribute('hidden')) closeTour();
+      }
+    });
+  </script>
+
+  <!-- Discreet Floating Mobile Citizen Help Center Button -->
+  <button type="button" id="btcl-help-fab" onclick="toggleHelpCenter(true)" aria-expanded="false" aria-controls="btcl-help-panel" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-dark font-label text-label-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+    <span class="material-symbols-outlined text-lg" aria-hidden="true">support_agent</span>
+    <span>সহায়তা • Help</span>
+  </button>
+
+  <!-- Mobile Citizen Help Center Bottom Sheet -->
+  <div id="btcl-help-backdrop" hidden onclick="toggleHelpCenter(false)" class="fixed inset-0 btcl-guide-backdrop z-50"></div>
+  <aside id="btcl-help-panel" hidden role="dialog" aria-modal="true" aria-labelledby="btcl-help-title" class="fixed inset-x-0 bottom-0 max-h-[85vh] bg-surface border-t-2 border-primary rounded-t-xl z-50 flex flex-col">
+    <div class="px-page-margin-mobile py-3 border-b border-border bg-primary-light rounded-t-xl flex items-center justify-between gap-2">
+      <div>
+        <h2 id="btcl-help-title" class="font-title text-label-lg text-primary-dark">নাগরিক সহায়তা কেন্দ্র • Help Center</h2>
+        <p class="font-body text-label-sm text-on-surface-muted">সহজ ধাপে বিটিসিএল সেবা নির্দেশিকা</p>
+      </div>
+      <button type="button" id="btcl-help-close-btn" onclick="toggleHelpCenter(false)" aria-label="Close Citizen Help Center" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface border border-border-strong text-on-surface">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="px-page-margin-mobile py-2 border-b border-border bg-background flex items-center justify-between gap-2">
+      <span class="font-label text-label-sm text-on-surface-muted">ভাষা • Language:</span>
+      <div class="flex items-center gap-1" role="group" aria-label="Guidance language">
+        <button type="button" data-guide-lang="bn" onclick="setGuideLang(&#39;bn&#39;)" class="px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm font-semibold">বাংলা</button>
+        <button type="button" data-guide-lang="en" onclick="setGuideLang(&#39;en&#39;)" class="px-2.5 py-1 rounded bg-surface border border-border-strong text-on-surface font-label text-label-sm">EN</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-page-margin-mobile flex flex-col gap-2.5 pb-6">
+      <button type="button" onclick="toggleHelpCenter(false); openWelcomeDialog();" class="w-full p-3 rounded-lg border-2 border-primary bg-primary-light text-left flex items-center gap-3">
+        <span class="material-symbols-outlined text-2xl text-primary-dark shrink-0" aria-hidden="true">explore</span>
+        <div class="flex flex-col"><span class="font-title text-label-md text-primary-dark">ওয়েবসাইট ট্যুর • Take a Tour</span><span class="font-body text-label-sm text-on-surface-muted">৪টি সহজ ধাপে পরিচিতি (~১ মিনিট)</span></div>
+      </button>
+      <button type="button" onclick="toggleHelpCenter(false); startWalkthrough(&#39;notice&#39;);" class="w-full p-3 rounded-lg border border-border-strong bg-background text-left flex items-center gap-3">
+        <span class="material-symbols-outlined text-2xl text-primary-dark shrink-0" aria-hidden="true">campaign</span>
+        <div class="flex flex-col"><span class="font-title text-label-md text-on-surface">নোটিশ খুঁজুন • Find a Notice</span><span class="font-body text-label-sm text-on-surface-muted">সার্চ, ফিল্টার ও পিডিএফ ডাউনলোড</span></div>
+      </button>
+      <button type="button" onclick="toggleHelpCenter(false); startWalkthrough(&#39;internet&#39;);" class="w-full p-3 rounded-lg border border-border-strong bg-background text-left flex items-center gap-3">
+        <span class="material-symbols-outlined text-2xl text-primary-dark shrink-0" aria-hidden="true">wifi</span>
+        <div class="flex flex-col"><span class="font-title text-label-md text-on-surface">ইন্টারনেট সংযোগ নিন • Get Internet</span><span class="font-body text-label-sm text-on-surface-muted">প্যাকেজ, কভারেজ ও আবেদন</span></div>
+      </button>
+      <button type="button" onclick="toggleHelpCenter(false); startWalkthrough(&#39;bill&#39;);" class="w-full p-3 rounded-lg border border-border-strong bg-background text-left flex items-center gap-3">
+        <span class="material-symbols-outlined text-2xl text-primary-dark shrink-0" aria-hidden="true">payments</span>
+        <div class="flex flex-col"><span class="font-title text-label-md text-on-surface">বিল পরিশোধ করুন • Pay a Bill</span><span class="font-body text-label-sm text-on-surface-muted">অনলাইন বিলিং ও পেমেন্ট মাধ্যম</span></div>
+      </button>
+      <button type="button" onclick="toggleHelpCenter(false); startWalkthrough(&#39;complaint&#39;);" class="w-full p-3 rounded-lg border border-border-strong bg-background text-left flex items-center gap-3">
+        <span class="material-symbols-outlined text-2xl text-primary-dark shrink-0" aria-hidden="true">report_problem</span>
+        <div class="flex flex-col"><span class="font-title text-label-md text-on-surface">অভিযোগ জানান • Submit Complaint</span><span class="font-body text-label-sm text-on-surface-muted">অভিযোগ ও ট্র্যাকিং নির্দেশনা</span></div>
+      </button>
+      <button type="button" onclick="toggleHelpCenter(false); toggleA11yPanel(true);" class="w-full p-3 rounded-lg border border-border-strong bg-background text-left flex items-center gap-3">
+        <span class="material-symbols-outlined text-2xl text-primary-dark shrink-0" aria-hidden="true">accessibility_new</span>
+        <div class="flex flex-col"><span class="font-title text-label-md text-on-surface">অ্যাক্সেসিবিলিটি • Accessibility Help</span><span class="font-body text-label-sm text-on-surface-muted">সহজ পাঠ, ফন্ট ও শুনে পড়ুন</span></div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Welcome Tour Dialog -->
+  <div id="btcl-welcome-backdrop" hidden onclick="closeWelcomeDialog()" class="fixed inset-0 btcl-guide-backdrop z-50"></div>
+  <div id="btcl-welcome-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="btcl-welcome-title" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-sm bg-surface border-2 border-primary rounded-xl shadow-xl z-50 p-gutter-lg flex flex-col gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-primary-light text-primary-dark font-label text-label-sm font-semibold">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">waving_hand</span>
+        <span>স্বাগতম • Welcome Tour</span>
+      </span>
+      <button type="button" id="btcl-welcome-close-btn" onclick="closeWelcomeDialog()" aria-label="Close welcome dialog" class="inline-flex items-center justify-center w-10 h-10 rounded border border-border-strong text-on-surface">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <h2 id="btcl-welcome-title" class="font-headline text-title-md text-on-surface">
+      বিটিসিএল-এ স্বাগতম। আপনার প্রয়োজনীয় সেবা খুঁজে পেতে আমরা আপনাকে সাহায্য করব।
+    </h2>
+    <p class="font-body text-label-md text-on-surface-muted">Welcome to BTCL. Let&#39;s help you find the services you need. (~1 min)</p>
+    <div class="flex items-center justify-between gap-2 pt-2">
+      <button type="button" onclick="closeWelcomeDialog()" class="min-h-11 px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-label text-label-sm">এড়িয়ে যান • Skip</button>
+      <button type="button" onclick="closeWelcomeDialog(); startTour();" class="min-h-11 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm font-semibold">শুরু করুন • Start Tour</button>
+    </div>
+  </div>
+
+  <!-- Mobile Guided Tour Tooltip -->
+  <div id="btcl-tour-tooltip" hidden role="dialog" aria-labelledby="btcl-tour-title" class="fixed bottom-16 left-1/2 -translate-x-1/2 w-[94vw] max-w-sm bg-surface border-2 border-primary rounded-xl shadow-xl z-50 p-gutter-md flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span id="btcl-tour-progress-text" class="px-2 py-0.5 rounded bg-primary-light text-primary-dark font-label text-label-sm font-semibold">ধাপ ১/৪</span>
+      <button type="button" onclick="closeTour()" aria-label="Close guide" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface"><span class="material-symbols-outlined text-base" aria-hidden="true">close</span></button>
+    </div>
+    <div class="w-full h-1.5 bg-background rounded-full overflow-hidden border border-border"><div id="btcl-tour-progress-bar" class="h-full bg-primary w-1/4"></div></div>
+    <h3 id="btcl-tour-title" class="font-title text-label-lg text-on-surface"></h3>
+    <p id="btcl-tour-body" class="font-body text-label-md text-on-surface-muted"></p>
+    <div id="btcl-tour-live" class="sr-only" aria-live="polite"></div>
+    <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+      <button type="button" onclick="closeTour()" class="min-h-11 px-2 text-on-surface-muted font-label text-label-sm">Skip</button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btcl-tour-prev" onclick="stepTour(-1)" class="min-h-11 px-3 rounded border border-border-strong bg-surface text-on-surface font-label text-label-sm font-semibold">Prev</button>
+        <button type="button" id="btcl-tour-next" onclick="stepTour(1)" class="min-h-11 px-3 rounded bg-primary text-on-primary font-label text-label-sm font-semibold">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let btclGuideLang = 'bn';
+    let activeGuideSteps = [];
+    let activeGuideIndex = 0;
+    let highlightedEl = null;
+
+    const welcomeTourSteps = [
+      { selector: 'header', title: { bn: 'ধাপ ১: প্রধান নেভিগেশন', en: 'Step 1: Main Navigation' }, body: { bn: 'উপরের মেনু থেকে হোম, সেবা ও নোটিশ বোর্ডে যান।', en: 'Use the top menu to move between Home, Services, and Notices.' }, easy: { bn: 'উপরের মেনু থেকে অন্য পাতায় যান।', en: 'Use the top menu to switch pages.' } },
+      { selector: '#mobile-notice-search', title: { bn: 'ধাপ ২: নোটিশ সার্চ ও ফিল্টার', en: 'Step 2: Search & Filter' }, body: { bn: 'কীওয়ার্ড লিখুন এবং Filters ট্যাপ করে ক্যাটাগরি বা তারিখ বাছুন।', en: 'Enter a keyword and tap Filters to pick a category or date.' }, easy: { bn: 'বক্সে নাম লিখে Search চাপুন।', en: 'Type a title and tap Search.' } },
+      { selector: '#easy-read-example-heading', title: { bn: 'ধাপ ৩: সহজ পাঠ উদাহরণ', en: 'Step 3: Easy Read Summary' }, body: { bn: 'জটিল সরকারি নোটিশ সহজ ভাষায় পড়তে সহজ পাঠ অংশটি দেখুন।', en: 'Read official notices in plain language using the Easy Read card.' }, easy: { bn: 'সহজ ভাষায় নোটিশ পড়তে এই কার্ড দেখুন।', en: 'Read the simple notice summary here.' } }
+    ];
+
+    const walkthroughs = {
+      notice: [
+        { selector: '#mobile-notice-search', title: { bn: 'ধাপ ১: কীওয়ার্ড লিখুন', en: 'Step 1: Enter Keyword' }, body: { bn: 'যেমন "নিয়োগ" বা "ছুটি" লিখে Search চাপুন।', en: 'Type a keyword like "Recruitment" or "Leave" and tap Search.' }, easy: { bn: 'বক্সে নোটিশের বিষয় লিখুন।', en: 'Type the notice topic in the box.' } },
+        { selector: '#mobile-filter-toggle', title: { bn: 'ধাপ ২: ফিল্টার ও পিডিএফ ডাউনলোড', en: 'Step 2: Filter & Download PDF' }, body: { bn: 'Filters ট্যাপ করে ক্যাটাগরি বাছুন এবং নোটিশের নিচে View বা Download ট্যাপ করুন।', en: 'Tap Filters for categories, then tap View or Download on a notice.' }, easy: { bn: 'Filters দিয়ে খুঁজুন এবং Download ট্যাপ করুন।', en: 'Use Filters and tap Download.' } }
+      ],
+      internet: [ { selector: 'header', title: { bn: 'ইন্টারনেট সংযোগ', en: 'Internet Connection' }, body: { bn: 'হোমপেজের দ্রুত নাগরিক সেবা থেকে Broadband Internet (GPON) দেখুন।', en: 'Check Broadband Internet (GPON) on the Homepage.' }, easy: { bn: 'হোমপেজে Broadband Internet কার্ড খুলুন।', en: 'Open Broadband Internet on Homepage.' } } ],
+      bill: [ { selector: 'header', title: { bn: 'বিল পরিশোধ', en: 'Bill Payment' }, body: { bn: 'হোমপেজের Bill Payment কার্ড থেকে Online Billing ও AkPay নিয়ম দেখুন।', en: 'See Online Billing & AkPay instructions on the Homepage.' }, easy: { bn: 'হোমপেজে Bill Payment কার্ড দেখুন।', en: 'Check Bill Payment on Homepage.' } } ],
+      complaint: [ { selector: 'header', title: { bn: 'অভিযোগ জানান', en: 'Submit Complaint' }, body: { bn: 'হোমপেজের নাগরিক সহায়তা বিভাগে অভিযোগ দাখিলের নিয়ম দেখুন।', en: 'See complaint instructions under Citizen Assistance on the Homepage.' }, easy: { bn: 'হোমপেজে অভিযোগ জানান অংশ দেখুন।', en: 'Check Citizen Assistance on Homepage.' } } ]
+    };
+
+    function setGuideLang(lang) {
+      btclGuideLang = lang;
+      document.querySelectorAll('[data-guide-lang]').forEach(btn => {
+        const active = btn.getAttribute('data-guide-lang') === lang;
+        btn.className = active ? 'px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm font-semibold' : 'px-2.5 py-1 rounded bg-surface border border-border-strong text-on-surface font-label text-label-sm';
+      });
+      if (!document.getElementById('btcl-tour-tooltip').hasAttribute('hidden')) renderTourStep();
+    }
+
+    function toggleHelpCenter(forceOpen) {
+      const panel = document.getElementById('btcl-help-panel');
+      const backdrop = document.getElementById('btcl-help-backdrop');
+      const fab = document.getElementById('btcl-help-fab');
+      const open = typeof forceOpen === 'boolean' ? forceOpen : panel.hasAttribute('hidden');
+      if (open) { panel.removeAttribute('hidden'); backdrop.removeAttribute('hidden'); fab.setAttribute('aria-expanded', 'true'); document.getElementById('btcl-help-close-btn').focus(); }
+      else { panel.setAttribute('hidden', ''); backdrop.setAttribute('hidden', ''); fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+    }
+
+    function openWelcomeDialog() { document.getElementById('btcl-welcome-dialog').removeAttribute('hidden'); document.getElementById('btcl-welcome-backdrop').removeAttribute('hidden'); document.getElementById('btcl-welcome-close-btn').focus(); }
+    function closeWelcomeDialog() { document.getElementById('btcl-welcome-dialog').setAttribute('hidden', ''); document.getElementById('btcl-welcome-backdrop').setAttribute('hidden', ''); }
+    function startTour() { activeGuideSteps = welcomeTourSteps; activeGuideIndex = 0; renderTourStep(); }
+    function startWalkthrough(key) { activeGuideSteps = walkthroughs[key] || welcomeTourSteps; activeGuideIndex = 0; renderTourStep(); }
+
+    function renderTourStep() {
+      const step = activeGuideSteps[activeGuideIndex];
+      if (!step) return;
+      if (highlightedEl) highlightedEl.classList.remove('btcl-guide-highlight');
+      highlightedEl = document.querySelector(step.selector);
+      if (highlightedEl) {
+        highlightedEl.classList.add('btcl-guide-highlight');
+        const reduce = document.documentElement.classList.contains('a11y-reduce-motion');
+        highlightedEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+      const isEasy = document.documentElement.classList.contains('a11y-easy-read');
+      const lang = btclGuideLang;
+      const total = activeGuideSteps.length;
+      const num = activeGuideIndex + 1;
+      document.getElementById('btcl-tour-progress-text').textContent = lang === 'bn' ? `ধাপ ${num}/${total} • Step ${num}/${total}` : `Step ${num} of ${total}`;
+      document.getElementById('btcl-tour-progress-bar').style.width = `${Math.round((num / total) * 100)}%`;
+      document.getElementById('btcl-tour-title').textContent = step.title[lang];
+      document.getElementById('btcl-tour-body').textContent = isEasy ? step.easy[lang] : step.body[lang];
+      document.getElementById('btcl-tour-live').textContent = `${step.title[lang]}. ${isEasy ? step.easy[lang] : step.body[lang]}`;
+      document.getElementById('btcl-tour-prev').disabled = activeGuideIndex === 0;
+      document.getElementById('btcl-tour-prev').classList.toggle('opacity-40', activeGuideIndex === 0);
+      document.getElementById('btcl-tour-next').textContent = activeGuideIndex === total - 1 ? (lang === 'bn' ? 'সম্পন্ন • Finish' : 'Finish') : (lang === 'bn' ? 'পরবর্তী • Next' : 'Next');
+      document.getElementById('btcl-tour-tooltip').removeAttribute('hidden');
+      document.getElementById('btcl-tour-next').focus();
+    }
+
+    function stepTour(delta) { if (activeGuideIndex + delta >= activeGuideSteps.length) { closeTour(); return; } activeGuideIndex = Math.max(0, activeGuideIndex + delta); renderTourStep(); }
+    function closeTour() { if (highlightedEl) highlightedEl.classList.remove('btcl-guide-highlight'); highlightedEl = null; document.getElementById('btcl-tour-tooltip').setAttribute('hidden', ''); }
+  </script>
+
+
+</body></html>

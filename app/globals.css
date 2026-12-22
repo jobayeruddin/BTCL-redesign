@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #087C3C;
+  --color-on-primary: #FFFFFF;
+  --color-primary-dark: #075C32;
+  --color-on-primary-dark: #FFFFFF;
+  --color-primary-light: #E9F5EE;
+  --color-on-primary-light: #075C32;
+  --color-background: #F5F7F6;
+  --color-on-background: #17231C;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #17231C;
+  --color-surface-muted: #EDF2E9;
+  --color-on-surface-muted: #647067;
+  --color-border: #E2E8E3;
+  --color-border-strong: #C3C8C0;
+  --color-status-urgent: #BA1A1A;
+  --color-on-status-urgent: #FFFFFF;
+  --color-status-urgent-bg: #FFEDEA;
+  --color-on-status-urgent-bg: #93000A;
+  --color-status-info: #075C32;
+  --color-on-status-info: #FFFFFF;
+  --color-focus-ring: #087C3C;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-section-mobile: 32px;
+  --spacing-page-margin: 24px;
+  --spacing-page-margin-mobile: 16px;
+
+  --font-display: var(--font-inter), "Inter", sans-serif;
+  --font-headline: var(--font-noto-bengali), "Noto Sans Bengali", sans-serif;
+  --font-title: var(--font-noto-bengali), "Noto Sans Bengali", sans-serif;
+  --font-body: var(--font-noto-bengali), "Noto Sans Bengali", var(--font-inter), sans-serif;
+  --font-label: var(--font-inter), var(--font-noto-bengali), "Inter", sans-serif;
+
+  --text-display-lg: 2.5rem;
+  --text-display-lg--line-height: 3rem;
+  --text-display-lg--letter-spacing: -0.03125rem;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 1.75rem;
+  --text-display-lg-mobile--line-height: 2.25rem;
+  --text-display-lg-mobile--letter-spacing: -0.015625rem;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.375rem;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.625rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.625rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.8125rem;
+  --text-label-md--line-height: 1.125rem;
+  --text-label-md--letter-spacing: 0.00625rem;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.0125rem;
+  --text-label-sm--font-weight: 500;
+}
+
+/* BTCL Portal — Shared Accessibility & Inclusive Experience Styles */
+:root {
+  --a11y-font-scale: 1;
+}
+
+body {
+  font-family: var(--font-noto-bengali), var(--font-inter), "Noto Sans Bengali", "Inter", sans-serif;
+  background-color: #F5F7F6;
+  color: #17231C;
+}
+
+/* Smooth transitions unless Reduce Motion is active */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Text Scaling (preserves Bengali vowel signs & conjuncts) */
+html.a11y-scale-sm body { font-size: 14px; }
+html.a11y-scale-lg body { font-size: 17px; }
+html.a11y-scale-xl body { font-size: 19px; }
+html.a11y-scale-2xl body { font-size: 21px; }
+
+html.a11y-scale-lg [data-design-text-token="body-md"],
+html.a11y-scale-lg [data-design-text-token="body-lg"] {
+  font-size: 18px !important;
+  line-height: 29px !important;
+}
+html.a11y-scale-xl [data-design-text-token="body-md"],
+html.a11y-scale-xl [data-design-text-token="body-lg"] {
+  font-size: 20px !important;
+  line-height: 32px !important;
+}
+html.a11y-scale-2xl [data-design-text-token="body-md"],
+html.a11y-scale-2xl [data-design-text-token="body-lg"] {
+  font-size: 22px !important;
+  line-height: 35px !important;
+}
+
+/* Reading & Text Preferences */
+html.a11y-line-spacing p,
+html.a11y-line-spacing li,
+html.a11y-line-spacing h1,
+html.a11y-line-spacing h2,
+html.a11y-line-spacing h3,
+html.a11y-line-spacing a {
+  line-height: 1.9 !important;
+}
+
+html.a11y-letter-spacing body,
+html.a11y-letter-spacing p,
+html.a11y-letter-spacing li,
+html.a11y-letter-spacing a,
+html.a11y-letter-spacing button {
+  letter-spacing: 0.03em !important;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+html.a11y-word-spacing body,
+html.a11y-word-spacing p,
+html.a11y-word-spacing li,
+html.a11y-word-spacing a {
+  word-spacing: 0.2em !important;
+}
+
+html.a11y-left-align main,
+html.a11y-left-align main * {
+  text-align: left !important;
+}
+
+html.a11y-dyslexia-font body,
+html.a11y-dyslexia-font h1,
+html.a11y-dyslexia-font h2,
+html.a11y-dyslexia-font h3,
+html.a11y-dyslexia-font p,
+html.a11y-dyslexia-font a,
+html.a11y-dyslexia-font button,
+html.a11y-dyslexia-font span {
+  font-family: var(--font-atkinson), var(--font-noto-bengali), var(--font-inter), sans-serif !important;
+}
+
+html.a11y-para-spacing p {
+  margin-bottom: 1.25em !important;
+}
+
+/* Dark Mode (Accessible Contrast) */
+html.a11y-dark body {
+  background-color: #0E1712 !important;
+  color: #F2F7F4 !important;
+}
+html.a11y-dark .bg-background {
+  background-color: #0E1712 !important;
+}
+html.a11y-dark .bg-surface {
+  background-color: #16221B !important;
+}
+html.a11y-dark .bg-surface-muted {
+  background-color: #1E2E24 !important;
+}
+html.a11y-dark .bg-primary-light {
+  background-color: #143322 !important;
+}
+html.a11y-dark .text-on-surface,
+html.a11y-dark .text-on-background {
+  color: #F2F7F4 !important;
+}
+html.a11y-dark .text-on-surface-muted {
+  color: #B6C7BC !important;
+}
+html.a11y-dark .text-primary-dark,
+html.a11y-dark .text-primary,
+html.a11y-dark .text-on-primary-light {
+  color: #6EE7A0 !important;
+}
+html.a11y-dark .border-border,
+html.a11y-dark .border-border-strong {
+  border-color: #2E4537 !important;
+}
+html.a11y-dark .bg-primary {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+html.a11y-dark .bg-primary-dark {
+  background-color: #0E542B !important;
+  color: #FFFFFF !important;
+}
+html.a11y-dark input,
+html.a11y-dark select,
+html.a11y-dark textarea {
+  background-color: #0E1712 !important;
+  color: #F2F7F4 !important;
+  border-color: #3D5C49 !important;
+}
+
+/* High Contrast Mode */
+html.a11y-high-contrast body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+html.a11y-high-contrast .bg-background,
+html.a11y-high-contrast .bg-surface,
+html.a11y-high-contrast .bg-surface-muted,
+html.a11y-high-contrast .bg-primary-light {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+html.a11y-high-contrast .bg-primary,
+html.a11y-high-contrast .bg-primary-dark {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #000000 !important;
+}
+html.a11y-high-contrast .text-on-surface,
+html.a11y-high-contrast .text-on-surface-muted,
+html.a11y-high-contrast .text-on-background,
+html.a11y-high-contrast .text-primary,
+html.a11y-high-contrast .text-primary-dark,
+html.a11y-high-contrast .text-on-primary-light {
+  color: #000000 !important;
+}
+html.a11y-high-contrast .border-border,
+html.a11y-high-contrast .border-border-strong,
+html.a11y-high-contrast article,
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea,
+html.a11y-high-contrast button {
+  border-color: #000000 !important;
+  border-width: 2px !important;
+}
+html.a11y-high-contrast *:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
+/* Monochrome Mode */
+html.a11y-monochrome {
+  filter: grayscale(100%);
+}
+html.a11y-monochrome .border-border {
+  border-color: #8A938E !important;
+}
+
+/* Highlight Links */
+html.a11y-highlight-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  text-decoration-thickness: 2px !important;
+  background-color: rgba(8, 124, 60, 0.08) !important;
+  border-radius: 3px;
+}
+html.a11y-highlight-links a:hover,
+html.a11y-highlight-links a:focus-visible {
+  background-color: rgba(8, 124, 60, 0.18) !important;
+  outline: 2px solid #087C3C !important;
+}
+
+/* Highlight Headings */
+html.a11y-highlight-headings h1,
+html.a11y-highlight-headings h2,
+html.a11y-highlight-headings h3 {
+  border-left: 4px solid #087C3C !important;
+  padding-left: 12px !important;
+  background-color: rgba(8, 124, 60, 0.06) !important;
+  border-radius: 4px;
+}
+
+/* Large Cursor */
+html.a11y-large-cursor,
+html.a11y-large-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M4 3L28 17L17 20L13 31L4 3Z' fill='%23075C32' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E") 4 3, auto !important;
+}
+
+/* Remove Distractions */
+html.a11y-remove-distractions [data-decorative="true"] {
+  display: none !important;
+}
+
+/* Reading Guide */
+#a11y-reading-guide-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: rgba(8, 124, 60, 0.18);
+  border-top: 2px solid #087C3C;
+  border-bottom: 2px solid #087C3C;
+  pointer-events: none;
+  z-index: 60;
+  transform: translateY(-50%);
+}
+
+/* Easy Read Mode Visibility */
+[data-easy-read-content] {
+  display: none;
+}
+html.a11y-easy-read [data-easy-read-content] {
+  display: block;
+}
+html.a11y-easy-read [data-standard-content] {
+  display: none;
+}
+html.a11y-easy-read [data-decorative="true"] {
+  display: none !important;
+}
+
+/* Citizen Guidance & Onboarding System */
+.btcl-guide-highlight {
+  position: relative;
+  z-index: 45 !important;
+  outline: 3px solid #087C3C !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 6px rgba(8, 124, 60, 0.18) !important;
+  border-radius: 8px;
+}
+
+html.a11y-high-contrast .btcl-guide-highlight {
+  outline: 4px solid #000000 !important;
+  box-shadow: 0 0 0 6px #FFFF00 !important;
+}
+
+html.a11y-dark .btcl-guide-highlight {
+  outline: 3px solid #6EE7A0 !important;
+  box-shadow: 0 0 0 6px rgba(110, 231, 160, 0.2) !important;
+}
+
+.btcl-guide-backdrop {
+  background: rgba(23, 35, 28, 0.45);
+}
+
+html.a11y-reduce-motion .btcl-guide-highlight,
+html.a11y-reduce-motion #btcl-tour-tooltip,
+html.a11y-reduce-motion #btcl-help-panel,
+html.a11y-reduce-motion #btcl-welcome-dialog {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

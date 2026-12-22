@@ -1,0 +1,6 @@
+{
+  "name": "BTCL Digital Citizen Portal",
+  "description": "Official-style responsive citizen portal and notice board for Bangladesh Telecommunications Company Limited (BTCL) with full Bengali/English support, accessibility controls, Easy Read mode, and Read Aloud assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

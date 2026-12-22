@@ -1,0 +1,3 @@
+Build a fully responsive Next.js website based on the four provided Stitch designs. Recreate the desktop and mobile versions of both the homepage and notice page as closely as possible.
+Use reusable components, clean project structure, consistent styling, and responsive layouts. Ensure navigation between the homepage and notice page works, mobile navigation is functional, and UI elements such as search, buttons, and notice links have appropriate interactions.
+Preserve the original Bengali content, typography, colors, spacing, icons, and visual hierarchy. Avoid unnecessary design changes or placeholder content. Prioritize visual accuracy, accessibility, performance, and a lightweight implementation. You can hotlink images from the html
