@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Volume2, X } from 'lucide-react';
+import { Accessibility, BookOpen, Volume2, X } from 'lucide-react';
 import { SCALE_LABELS, usePortal, type A11yClassKey } from '@/components/portal-context';
 
 const TEXT_CONTROLS: { key: A11yClassKey; label: string; shortLabel: string }[] = [
@@ -63,6 +63,19 @@ export function AccessibilityPanel() {
           style={{ top: `${guideY}px` }}
         />
       )}
+
+      {/* Sticky Accessibility FAB — bottom-right, above the Help Center FAB */}
+      <button
+        type="button"
+        id="a11y-open-btn"
+        onClick={() => setA11yPanelOpen(!a11yPanelOpen)}
+        aria-label="Accessibility Settings / অ্যাক্সেসিবিলিটি সেটিংস"
+        aria-expanded={a11yPanelOpen}
+        aria-controls="a11y-panel"
+        className="fixed bottom-20 right-4 lg:bottom-24 lg:right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 transition-colors duration-150 no-print"
+      >
+        <Accessibility className="w-6 h-6" aria-hidden="true" />
+      </button>
 
       {a11yPanelOpen && (
         <>

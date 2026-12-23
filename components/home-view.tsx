@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -96,6 +96,22 @@ export function HomeView() {
   const [heroQuery, setHeroQuery] = useState('');
   const [heroImageFailed, setHeroImageFailed] = useState(false);
 
+  // Marquee: start scrolling only while the announcement bar is on screen (pause-and-reset)
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const [marqueeInView, setMarqueeInView] = useState(false);
+
+  useEffect(() => {
+    if (homeAnnouncementDismissed) return;
+    const el = marqueeRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setMarqueeInView(entry.intersectionRatio >= 0.9),
+      { threshold: [0, 0.9, 1], rootMargin: '0px 0px -10% 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [homeAnnouncementDismissed]);
+
   const homeNotices = NOTICES.filter((n) => n.showOnHome).slice(0, 4);
 
   const handleHeroSearch = (e: React.FormEvent) => {
@@ -135,7 +151,7 @@ export function HomeView() {
   };
 
   return (
-    <main id="main-content" className="flex-1 flex flex-col gap-section-mobile lg:gap-0 pb-section-mobile lg:pb-0">
+    <main id="main-content" className="flex-1 flex flex-col gap-section-mobile lg:gap-0 pb-section-mobile lg:pb-0 overflow-x-clip">
       {/* Guided Citizen Experience */}
       <section
         id="guided-citizen"
@@ -356,22 +372,22 @@ export function HomeView() {
           aria-label="New feature announcement"
           className="px-page-margin-mobile lg:px-0 lg:bg-surface lg:border-b lg:border-border"
         >
-          <div className="bg-surface border border-primary/40 lg:border-0 rounded-lg lg:rounded-none p-gutter-md lg:p-0 lg:max-w-7xl lg:px-gutter-lg lg:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-gutter-md">
-            <div className="flex items-start lg:items-center justify-between lg:justify-start gap-2 lg:gap-gutter-sm">
-              <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-gutter-sm">
+          <div className="bg-surface border border-primary/40 lg:border-0 rounded-lg lg:rounded-none p-gutter-md lg:p-0 lg:px-gutter-lg lg:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-gutter-md min-w-0">
+            <div className="flex items-start lg:items-center justify-between lg:justify-start gap-2 lg:gap-gutter-sm min-w-0 lg:flex-1">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-gutter-sm min-w-0 lg:flex-1">
                 <span className="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-primary-light text-primary-dark border border-primary/20 font-label text-label-sm font-semibold whitespace-nowrap shrink-0">
                   <BadgeAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>নতুন • New</span>
                 </span>
-                <div className="overflow-hidden min-w-0">
-                  <div className="flex w-max gap-8 animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none">
-                    <p className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap">
+                <div ref={marqueeRef} className="overflow-hidden min-w-0 w-full">
+                  <div className={`flex w-max ${marqueeInView ? 'animate-marquee' : ''} hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none`}>
+                    <p className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap pr-8">
                       <strong>বিটিসিএলে নতুন যুক্ত হয়েছে! • Something new at BTCL!</strong>{' '}
                       <span className="text-on-surface-muted">
                         অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে। • Online bill payment guidance is now available.
                       </span>
                     </p>
-                    <p aria-hidden="true" className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap">
+                    <p aria-hidden="true" className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap pr-8">
                       <strong>বিটিসিএলে নতুন যুক্ত হয়েছে! • Something new at BTCL!</strong>{' '}
                       <span className="text-on-surface-muted">
                         অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে। • Online bill payment guidance is now available.

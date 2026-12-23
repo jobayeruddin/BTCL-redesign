@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Accessibility,
+  AlertTriangle,
   AudioLines,
   BookOpen,
   Compass,
@@ -13,7 +13,6 @@ import {
   Play,
   PlayCircle,
   Search,
-  ShieldCheck,
   Square,
   User,
   Volume2,
@@ -44,8 +43,6 @@ export function SiteHeader() {
   const {
     lang,
     setLang,
-    a11yPanelOpen,
-    setA11yPanelOpen,
     easyRead,
     toggleEasyRead,
     readAloudOpen,
@@ -91,131 +88,15 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* A. Government Identity Strip */}
-      <div className="bg-primary-dark text-on-primary-dark border-b border-primary no-print">
-        {/* Desktop Strip */}
-        <div className="hidden lg:flex max-w-7xl mx-auto px-gutter-lg py-2 flex-wrap items-center justify-between gap-gutter-md">
-          <div className="flex items-center gap-gutter-sm">
-            <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span data-design-text-token="label-md" className="font-label text-label-md">
-              {lang === 'bn'
-                ? 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • Official Website of Bangladesh Telecommunications Company Limited'
-                : 'Government of the People’s Republic of Bangladesh • Official Website of BTCL'}
-            </span>
-          </div>
-          <div className="flex items-center gap-gutter-sm">
-            <button
-              type="button"
-              id="header-easy-read-btn"
-              onClick={toggleEasyRead}
-              aria-pressed={easyRead}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                easyRead
-                  ? 'bg-surface text-primary-dark font-semibold'
-                  : 'bg-primary text-on-primary hover:bg-surface hover:text-primary-dark'
-              }`}
-            >
-              <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>সহজ পাঠ / Easy Read</span>
-            </button>
-            <button
-              type="button"
-              id="header-read-aloud-btn"
-              onClick={() => setReadAloudOpen(!readAloudOpen)}
-              aria-expanded={readAloudOpen}
-              aria-controls="a11y-read-aloud-bar"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                readAloudOpen
-                  ? 'bg-surface text-primary-dark font-semibold'
-                  : 'bg-primary text-on-primary hover:bg-surface hover:text-primary-dark'
-              }`}
-            >
-              <Volume2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>শুনে পড়ুন / Read Aloud</span>
-            </button>
-            <button
-              type="button"
-              id="a11y-open-btn"
-              onClick={() => setA11yPanelOpen(!a11yPanelOpen)}
-              aria-expanded={a11yPanelOpen}
-              aria-controls="a11y-panel"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface text-primary-dark hover:bg-primary-light font-label text-label-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary transition-colors duration-150 whitespace-nowrap shrink-0"
-            >
-              <Accessibility className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>অ্যাক্সেসিবিলিটি / Accessibility</span>
-            </button>
-            <button
-              type="button"
-              id="header-tour-btn"
-              onClick={() => setWelcomeOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-surface hover:text-primary-dark font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary transition-colors duration-150 whitespace-nowrap shrink-0"
-            >
-              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>ট্যুর / Tour</span>
-            </button>
-            <div
-              className="flex items-center bg-primary rounded p-0.5 border border-border"
-              role="group"
-              aria-label="Language switcher"
-            >
-              <button
-                type="button"
-                aria-pressed={lang === 'bn'}
-                onClick={() => setLang('bn')}
-                className={`px-3 py-1 rounded-sm font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary whitespace-nowrap shrink-0 ${
-                  lang === 'bn'
-                    ? 'bg-surface text-primary-dark font-semibold'
-                    : 'text-on-primary hover:bg-primary-dark'
-                }`}
-              >
-                বাংলা
-              </button>
-              <button
-                type="button"
-                aria-pressed={lang === 'en'}
-                onClick={() => setLang('en')}
-                className={`px-3 py-1 rounded-sm font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary whitespace-nowrap shrink-0 ${
-                  lang === 'en'
-                    ? 'bg-surface text-primary-dark font-semibold'
-                    : 'text-on-primary hover:bg-primary-dark'
-                }`}
-              >
-                English
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Compact Strip */}
-        <div className="flex lg:hidden px-page-margin-mobile py-1.5 items-center justify-between gap-gutter-sm">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span data-design-text-token="label-sm" className="font-label text-label-sm truncate">
-              {lang === 'bn' ? 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার' : 'Government of Bangladesh'}
-            </span>
-          </div>
-          <div className="flex items-center gap-gutter-xs shrink-0" role="group" aria-label="Language switcher">
-            <button
-              type="button"
-              aria-pressed={lang === 'bn'}
-              onClick={() => setLang('bn')}
-              className={`px-2 py-0.5 rounded-sm font-label text-label-sm ${
-                lang === 'bn' ? 'bg-surface text-primary-dark font-semibold' : 'text-on-primary'
-              }`}
-            >
-              বাংলা
-            </button>
-            <button
-              type="button"
-              aria-pressed={lang === 'en'}
-              onClick={() => setLang('en')}
-              className={`px-2 py-0.5 rounded-sm font-label text-label-sm ${
-                lang === 'en' ? 'bg-surface text-primary-dark font-semibold' : 'text-on-primary'
-              }`}
-            >
-              EN
-            </button>
-          </div>
+      {/* Prototype disclaimer bar */}
+      <div className="bg-surface-muted text-on-surface-muted border-b border-border no-print">
+        <div className="max-w-7xl mx-auto px-page-margin-mobile lg:px-gutter-lg py-2 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 shrink-0 text-on-surface-muted" aria-hidden="true" />
+          <span data-design-text-token="label-sm" className="font-label text-label-sm">
+            {lang === 'bn'
+              ? 'প্রোটোটাইপ রিডিজাইন • এটি বিটিসিএলের অফিসিয়াল ওয়েবসাইট নয়'
+              : 'Prototype redesign • Not an official BTCL website'}
+          </span>
         </div>
       </div>
 
@@ -301,12 +182,47 @@ export function SiteHeader() {
                   </li>
                 ))}
               </ul>
-              <span
-                data-design-text-token="label-sm"
-                className="font-label text-label-sm text-on-surface-muted tabular-nums whitespace-nowrap shrink-0"
-              >
-                {lang === 'bn' ? 'সর্বশেষ হালনাগাদ: ১৭ ডিসেম্বর, ২০২৬' : 'Last Updated: 17 December, 2026'}
-              </span>
+              <div className="flex items-center gap-gutter-sm shrink-0">
+                <button
+                  type="button"
+                  id="header-tour-btn"
+                  onClick={() => setWelcomeOpen(true)}
+                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded border border-border-strong bg-surface text-primary-dark hover:bg-primary-light font-label text-label-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>ট্যুর / Tour</span>
+                </button>
+                <div
+                  className="inline-flex items-center h-9 bg-background rounded p-0.5 border border-border-strong shrink-0"
+                  role="group"
+                  aria-label="Language switcher"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={lang === 'bn'}
+                    onClick={() => setLang('bn')}
+                    className={`h-full px-3 rounded-sm font-label text-label-sm transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                      lang === 'bn'
+                        ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                        : 'text-on-surface hover:text-primary-dark'
+                    }`}
+                  >
+                    বাংলা
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={lang === 'en'}
+                    onClick={() => setLang('en')}
+                    className={`h-full px-3 rounded-sm font-label text-label-sm transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                      lang === 'en'
+                        ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                        : 'text-on-surface hover:text-primary-dark'
+                    }`}
+                  >
+                    English
+                  </button>
+                </div>
+              </div>
             </div>
           </nav>
         </div>
@@ -345,16 +261,6 @@ export function SiteHeader() {
             <div className="flex items-center gap-gutter-xs shrink-0">
               <button
                 type="button"
-                onClick={() => setA11yPanelOpen(!a11yPanelOpen)}
-                aria-label="Accessibility Settings / অ্যাক্সেসিবিলিটি সেটিংস"
-                aria-expanded={a11yPanelOpen}
-                aria-controls="a11y-panel"
-                className="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-light border border-border text-primary-dark hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-              >
-                <Accessibility className="w-5 h-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
                 onClick={() => {
                   setMobileSearchOpen((prev) => !prev);
                   setMobileMenuOpen(false);
@@ -385,35 +291,46 @@ export function SiteHeader() {
             </div>
           </div>
 
-          {/* Mobile Inclusive Quick Bar */}
-          <div className="px-page-margin-mobile py-1.5 border-t border-border bg-background flex items-center justify-between gap-2">
+          {/* Mobile Utility Bar: Tour & Language */}
+          <div className="px-page-margin-mobile py-1.5 border-t border-border bg-background grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={toggleEasyRead}
-              aria-pressed={easyRead}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 min-h-9 px-2.5 py-1 rounded border font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap ${
-                easyRead
-                  ? 'bg-primary text-on-primary border-primary'
-                  : 'bg-surface border-border text-primary-dark'
-              }`}
+              onClick={() => setWelcomeOpen(true)}
+              className="inline-flex items-center justify-center gap-1.5 min-h-10 px-2.5 py-1 rounded bg-surface border border-border-strong text-primary-dark font-label text-label-sm font-semibold hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150 whitespace-nowrap"
             >
-              <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>সহজ পাঠ / Easy Read</span>
+              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>ট্যুর / Tour</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setReadAloudOpen(!readAloudOpen)}
-              aria-expanded={readAloudOpen}
-              aria-controls="a11y-read-aloud-bar"
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 min-h-9 px-2.5 py-1 rounded border font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap ${
-                readAloudOpen
-                  ? 'bg-primary text-on-primary border-primary'
-                  : 'bg-surface border-border text-primary-dark'
-              }`}
+            <div
+              className="inline-flex items-center min-h-10 bg-surface rounded p-0.5 border border-border-strong shrink-0"
+              role="group"
+              aria-label="Language switcher"
             >
-              <Volume2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>শুনে পড়ুন / Read Aloud</span>
-            </button>
+              <button
+                type="button"
+                aria-pressed={lang === 'bn'}
+                onClick={() => setLang('bn')}
+                className={`flex-1 h-full px-2 rounded-sm font-label text-label-sm transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  lang === 'bn'
+                    ? 'bg-primary text-on-primary font-semibold'
+                    : 'text-on-surface hover:text-primary-dark'
+                }`}
+              >
+                বাংলা
+              </button>
+              <button
+                type="button"
+                aria-pressed={lang === 'en'}
+                onClick={() => setLang('en')}
+                className={`flex-1 h-full px-2 rounded-sm font-label text-label-sm transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  lang === 'en'
+                    ? 'bg-primary text-on-primary font-semibold'
+                    : 'text-on-surface hover:text-primary-dark'
+                }`}
+              >
+                EN
+              </button>
+            </div>
           </div>
 
           {/* Expandable Mobile Search */}
