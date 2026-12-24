@@ -369,6 +369,19 @@ html.a11y-dark .btcl-guide-highlight {
   background: rgba(23, 35, 28, 0.45);
 }
 
+/* Guided Tour Spotlight Overlay */
+.btcl-tour-dim {
+  background: rgba(23, 35, 28, 0.45);
+}
+
+html.a11y-dark .btcl-tour-dim {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+html.a11y-high-contrast .btcl-tour-dim {
+  background: rgba(0, 0, 0, 0.88);
+}
+
 html.a11y-reduce-motion .btcl-guide-highlight,
 html.a11y-reduce-motion #btcl-tour-tooltip,
 html.a11y-reduce-motion #btcl-help-panel,

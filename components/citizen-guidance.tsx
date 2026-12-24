@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Accessibility,
   AlertTriangle,
@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { usePortal } from '@/components/portal-context';
+import { TourSpotlight } from '@/components/tour-spotlight';
 
 export function CitizenGuidance() {
   const {
@@ -33,10 +34,66 @@ export function CitizenGuidance() {
     closeTour,
     setA11yPanelOpen,
     easyRead,
+    a11yPanelOpen,
+    modal,
   } = usePortal();
 
   const activeStep = tourSteps[tourIndex];
   const progressPct = tourSteps.length ? Math.round(((tourIndex + 1) / tourSteps.length) * 100) : 0;
+
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
+  const nextBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+
+  // Remember the element that had focus before the tour, and restore it on close.
+  useEffect(() => {
+    if (tourActive) {
+      const active = document.activeElement;
+      previouslyFocusedRef.current = active instanceof HTMLElement ? active : null;
+      return;
+    }
+    const previous = previouslyFocusedRef.current;
+    previouslyFocusedRef.current = null;
+    if (!previous) return;
+    // Do not steal focus when another panel or dialog opened and closed the tour.
+    if (a11yPanelOpen || helpOpen || welcomeOpen || modal) return;
+    if (previous.isConnected && previous !== document.body) {
+      previous.focus();
+    } else {
+      document.getElementById('header-tour-btn')?.focus();
+    }
+  }, [tourActive, a11yPanelOpen, helpOpen, welcomeOpen, modal]);
+
+  // Move focus to Next on every step so keyboard users stay in the tooltip.
+  useEffect(() => {
+    if (!tourActive) return;
+    const raf = requestAnimationFrame(() => nextBtnRef.current?.focus());
+    return () => cancelAnimationFrame(raf);
+  }, [tourActive, tourIndex]);
+
+  const trapTooltipFocus = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Tab') return;
+    const root = tooltipRef.current;
+    if (!root) return;
+    const focusables = Array.from(
+      root.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey) {
+      if (active === first || !root.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !root.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   return (
     <>
@@ -321,10 +378,15 @@ export function CitizenGuidance() {
         </>
       )}
 
+      {/* Spotlight overlay that dims the page and keeps the active step visible */}
+      <TourSpotlight />
+
       {/* Interactive Guided Tour & Task Walkthrough Tooltip */}
       {tourActive && activeStep && (
         <div
           id="btcl-tour-tooltip"
+          ref={tooltipRef}
+          onKeyDown={trapTooltipFocus}
           role="dialog"
           aria-labelledby="btcl-tour-title"
           className="fixed bottom-20 left-1/2 -translate-x-1/2 w-[540px] max-w-[94vw] bg-surface border-2 border-primary rounded-xl shadow-xl z-50 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-sm no-print"
@@ -383,6 +445,7 @@ export function CitizenGuidance() {
                 পূর্ববর্তী • Previous
               </button>
               <button
+                ref={nextBtnRef}
                 type="button"
                 onClick={() => stepTour(1)}
                 className="min-h-11 px-4 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-primary-dark"
