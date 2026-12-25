@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Noto_Sans_Bengali, Atkinson_Hyperlegible } from 'next/font/google';
+import { Inter, Noto_Serif_Bengali, Atkinson_Hyperlegible } from 'next/font/google';
 import './globals.css';
 import { PortalProvider } from '@/components/portal-context';
 import { SiteHeader } from '@/components/site-header';
@@ -15,10 +15,10 @@ const inter = Inter({
   display: 'swap',
 });
 
-const notoBengali = Noto_Sans_Bengali({
-  subsets: ['bengali', 'latin'],
+const notoSerifBengali = Noto_Serif_Bengali({
+  subsets: ['bengali'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-noto-bengali',
+  variable: '--font-noto-serif-bengali',
   display: 'swap',
 });
 
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="bn"
-      className={`${inter.variable} ${notoBengali.variable} ${atkinson.variable}`}
+      className={`${inter.variable} ${notoSerifBengali.variable} ${atkinson.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-background text-on-background min-h-screen flex flex-col antialiased" suppressHydrationWarning>

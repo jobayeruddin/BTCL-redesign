@@ -33,11 +33,11 @@
   --spacing-page-margin: 24px;
   --spacing-page-margin-mobile: 16px;
 
-  --font-display: var(--font-inter), "Inter", sans-serif;
-  --font-headline: var(--font-noto-bengali), "Noto Sans Bengali", sans-serif;
-  --font-title: var(--font-noto-bengali), "Noto Sans Bengali", sans-serif;
-  --font-body: var(--font-noto-bengali), "Noto Sans Bengali", var(--font-inter), sans-serif;
-  --font-label: var(--font-inter), var(--font-noto-bengali), "Inter", sans-serif;
+  --font-display: var(--font-inter), "Inter", var(--font-noto-serif-bengali), "Noto Serif Bengali", sans-serif;
+  --font-headline: var(--font-inter), "Inter", var(--font-noto-serif-bengali), "Noto Serif Bengali", sans-serif;
+  --font-title: var(--font-inter), "Inter", var(--font-noto-serif-bengali), "Noto Serif Bengali", sans-serif;
+  --font-body: var(--font-inter), "Inter", var(--font-noto-serif-bengali), "Noto Serif Bengali", sans-serif;
+  --font-label: var(--font-inter), "Inter", var(--font-noto-serif-bengali), "Noto Serif Bengali", sans-serif;
 
   --text-display-lg: 2.5rem;
   --text-display-lg--line-height: 3rem;
@@ -101,7 +101,7 @@
 }
 
 body {
-  font-family: var(--font-noto-bengali), var(--font-inter), "Noto Sans Bengali", "Inter", sans-serif;
+  font-family: var(--font-inter), "Inter", var(--font-noto-serif-bengali), "Noto Serif Bengali", sans-serif;
   background-color: #F5F7F6;
   color: #17231C;
 }
@@ -177,7 +177,7 @@ html.a11y-dyslexia-font p,
 html.a11y-dyslexia-font a,
 html.a11y-dyslexia-font button,
 html.a11y-dyslexia-font span {
-  font-family: var(--font-atkinson), var(--font-noto-bengali), var(--font-inter), sans-serif !important;
+  font-family: var(--font-atkinson), "Atkinson Hyperlegible", var(--font-noto-serif-bengali), "Noto Serif Bengali", var(--font-inter), "Inter", sans-serif !important;
 }
 
 html.a11y-para-spacing p {

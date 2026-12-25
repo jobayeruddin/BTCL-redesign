@@ -7,7 +7,7 @@ description: "Bilingual (Bangla & English), WCAG 2.2 AA accessible design system
 
 The BTCL Government Website Redesign transforms Bangladesh Telecommunications Company Limited's national portal into a calm, citizen-first digital service hub. It preserves recognizable BTCL institutional green identity while replacing legacy clutter with clear typography, generous breathing room, and immediate access to broadband, telephone, billing, and official notices.
 
-The visual direction is **Clean Institutional Modernism**: crisp white cards on a soft neutral-mint canvas, restrained 1px borders instead of heavy shadows, high-contrast bilingual typography (`Noto Sans Bengali` and `Inter`), and purposeful green reserved strictly for primary actions, active states, and institutional identity.
+The visual direction is **Clean Institutional Modernism**: crisp white cards on a soft neutral-mint canvas, restrained 1px borders instead of heavy shadows, high-contrast bilingual typography (`Noto Serif Bengali` and `Inter`), and purposeful green reserved strictly for primary actions, active states, and institutional identity.
 
 ## Colors
 
@@ -45,7 +45,7 @@ colors:
 
 ## Typography
 
-A bilingual typographic system pairing **Noto Sans Bengali** (for crisp Bengali conjuncts and vowel signs) with **Inter** (for English copy, Latin numerals, and reference codes). Every screen loads both Google Fonts so mixed Bangla–English content renders seamlessly.
+A bilingual typographic system pairing **Noto Serif Bengali** (for crisp Bengali conjuncts and vowel signs) with **Inter** (for English copy, Latin numerals, and reference codes). Every screen loads both Google Fonts so mixed Bangla–English content renders seamlessly. Font stacks put Inter first, so English uses Inter and Bangla glyphs fall back to Noto Serif Bengali within the same text.
 
 ```yaml
 typography:
@@ -62,31 +62,31 @@ typography:
     lineHeight: 36px
     letterSpacing: -0.25px
   headline-lg:
-    fontFamily: "Noto Sans Bengali"
+    fontFamily: "Noto Serif Bengali"
     fontSize: 28px
     fontWeight: 700
     lineHeight: 38px
     letterSpacing: 0px
   headline-md:
-    fontFamily: "Noto Sans Bengali"
+    fontFamily: "Noto Serif Bengali"
     fontSize: 22px
     fontWeight: 600
     lineHeight: 30px
     letterSpacing: 0px
   title-md:
-    fontFamily: "Noto Sans Bengali"
+    fontFamily: "Noto Serif Bengali"
     fontSize: 18px
     fontWeight: 600
     lineHeight: 26px
     letterSpacing: 0px
   body-lg:
-    fontFamily: "Noto Sans Bengali"
+    fontFamily: "Noto Serif Bengali"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 26px
     letterSpacing: 0px
   body-md:
-    fontFamily: "Noto Sans Bengali"
+    fontFamily: "Noto Serif Bengali"
     fontSize: 15px
     fontWeight: 400
     lineHeight: 24px
