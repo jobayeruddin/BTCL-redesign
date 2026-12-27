@@ -4,33 +4,29 @@ import React, { useEffect, useState } from 'react';
 import { Accessibility, BookOpen, Volume2, X } from 'lucide-react';
 import { SCALE_LABELS, usePortal, type A11yClassKey } from '@/components/portal-context';
 
-const TEXT_CONTROLS: { key: A11yClassKey; label: string; shortLabel: string }[] = [
-  { key: 'a11y-line-spacing', label: 'Line Spacing / লাইন ফাঁকা', shortLabel: 'Line Spacing' },
-  { key: 'a11y-letter-spacing', label: 'Letter Spacing / অক্ষর ফাঁকা', shortLabel: 'Letter Spacing' },
-  { key: 'a11y-word-spacing', label: 'Word Spacing / শব্দ ফাঁকা', shortLabel: 'Word Spacing' },
-  { key: 'a11y-left-align', label: 'Left-Aligned / বাম-সারি', shortLabel: 'Left-Aligned' },
-  { key: 'a11y-dyslexia-font', label: 'Dyslexia Font / ডিসলেক্সিয়া ফন্ট', shortLabel: 'Dyslexia Font' },
-  { key: 'a11y-para-spacing', label: 'Paragraph Gap / অনুচ্ছেদ ফাঁকা', shortLabel: 'Paragraph Gap' },
+const TEXT_CONTROLS: { key: A11yClassKey; labelBn: string; labelEn: string }[] = [
+  { key: 'a11y-line-spacing', labelBn: 'লাইন ফাঁকা', labelEn: 'Line Spacing' },
+  { key: 'a11y-letter-spacing', labelBn: 'অক্ষর ফাঁকা', labelEn: 'Letter Spacing' },
+  { key: 'a11y-word-spacing', labelBn: 'শব্দ ফাঁকা', labelEn: 'Word Spacing' },
+  { key: 'a11y-left-align', labelBn: 'বাম-সারি', labelEn: 'Left-Aligned' },
+  { key: 'a11y-dyslexia-font', labelBn: 'ডিসলেক্সিয়া ফন্ট', labelEn: 'Dyslexia Font' },
+  { key: 'a11y-para-spacing', labelBn: 'অনুচ্ছেদ ফাঁকা', labelEn: 'Paragraph Gap' },
 ];
 
-const VISUAL_CONTROLS: { key: A11yClassKey; label: string; shortLabel: string; spanTwo?: boolean }[] = [
-  { key: 'a11y-high-contrast', label: 'High Contrast / উচ্চ বৈপরীত্য', shortLabel: 'High Contrast' },
-  { key: 'a11y-monochrome', label: 'Monochrome / একবর্ণ', shortLabel: 'Monochrome' },
-  { key: 'a11y-dark', label: 'Dark Mode / ডার্ক মোড', shortLabel: 'Dark Mode' },
-  { key: 'a11y-highlight-links', label: 'Highlight Links / লিংক হাইলাইট', shortLabel: 'Highlight Links' },
-  { key: 'a11y-highlight-headings', label: 'Highlight Headings / শিরোনাম', shortLabel: 'Highlight Headings' },
-  { key: 'a11y-large-cursor', label: 'Large Cursor / বড় কার্সার', shortLabel: 'Large Cursor' },
-  { key: 'a11y-reduce-motion', label: 'Reduce Motion / গতি কমান', shortLabel: 'Reduce Motion' },
-  {
-    key: 'a11y-remove-distractions',
-    label: 'Remove Distractions / অপ্রয়োজনীয় ছবি লুকান',
-    shortLabel: 'Remove Distractions',
-    spanTwo: true,
-  },
+const VISUAL_CONTROLS: { key: A11yClassKey; labelBn: string; labelEn: string; spanTwo?: boolean }[] = [
+  { key: 'a11y-high-contrast', labelBn: 'উচ্চ বৈপরীত্য', labelEn: 'High Contrast' },
+  { key: 'a11y-monochrome', labelBn: 'একবর্ণ', labelEn: 'Monochrome' },
+  { key: 'a11y-dark', labelBn: 'ডার্ক মোড', labelEn: 'Dark Mode' },
+  { key: 'a11y-highlight-links', labelBn: 'লিংক হাইলাইট', labelEn: 'Highlight Links' },
+  { key: 'a11y-highlight-headings', labelBn: 'শিরোনাম হাইলাইট', labelEn: 'Highlight Headings' },
+  { key: 'a11y-large-cursor', labelBn: 'বড় কার্সার', labelEn: 'Large Cursor' },
+  { key: 'a11y-reduce-motion', labelBn: 'গতি কমান', labelEn: 'Reduce Motion' },
+  { key: 'a11y-remove-distractions', labelBn: 'অপ্রয়োজনীয় ছবি লুকান', labelEn: 'Remove Distractions', spanTwo: true },
 ];
 
 export function AccessibilityPanel() {
   const {
+    lang,
     a11yPanelOpen,
     setA11yPanelOpen,
     activeA11yClasses,
@@ -69,7 +65,7 @@ export function AccessibilityPanel() {
         type="button"
         id="a11y-open-btn"
         onClick={() => setA11yPanelOpen(!a11yPanelOpen)}
-        aria-label="Accessibility Settings / অ্যাক্সেসিবিলিটি সেটিংস"
+        aria-label={lang === 'bn' ? 'অ্যাক্সেসিবিলিটি সেটিংস' : 'Accessibility Settings'}
         aria-expanded={a11yPanelOpen}
         aria-controls="a11y-panel"
         className="fixed bottom-20 right-4 lg:bottom-24 lg:right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 transition-colors duration-150 no-print"
@@ -95,17 +91,19 @@ export function AccessibilityPanel() {
             <div className="px-page-margin-mobile lg:px-gutter-lg py-3 lg:py-gutter-md border-b border-border flex items-start justify-between gap-gutter-sm bg-primary-light rounded-t-lg lg:rounded-none">
               <div>
                 <h2 id="a11y-panel-title" className="font-title text-label-lg lg:text-title-md text-primary-dark">
-                  Accessibility Settings / অ্যাক্সেসিবিলিটি সেটিংস
+                  {lang === 'bn' ? 'অ্যাক্সেসিবিলিটি সেটিংস' : 'Accessibility Settings'}
                 </h2>
                 <p className="font-body text-label-sm text-on-surface-muted mt-0.5">
-                  আপনার সুবিধামতো রঙ, লেখা, সহজ পাঠ ও অডিও সহায়তা নির্ধারণ করুন।
+                  {lang === 'bn'
+                    ? 'আপনার সুবিধামতো রঙ, লেখা, সহজ পাঠ ও অডিও সহায়তা নির্ধারণ করুন।'
+                    : 'Customize colors, text, Easy Read, and audio support.'}
                 </p>
               </div>
               <button
                 type="button"
                 id="a11y-close-btn"
                 onClick={() => setA11yPanelOpen(false)}
-                aria-label="Close Accessibility Settings"
+                aria-label={lang === 'bn' ? 'অ্যাক্সেসিবিলিটি সেটিংস বন্ধ করুন' : 'Close Accessibility Settings'}
                 className="inline-flex items-center justify-center w-11 h-11 rounded bg-surface border border-border-strong text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -116,7 +114,7 @@ export function AccessibilityPanel() {
               {/* Group 1: Inclusive Reading Modes */}
               <section aria-labelledby="a11y-group-modes">
                 <h3 id="a11y-group-modes" className="font-label text-label-md font-semibold text-on-surface mb-2">
-                  বিশেষ পাঠ মোড • Inclusive Modes
+                  {lang === 'bn' ? 'বিশেষ পাঠ মোড' : 'Inclusive Modes'}
                 </h3>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -130,7 +128,7 @@ export function AccessibilityPanel() {
                     }`}
                   >
                     <BookOpen className="w-4 h-4 text-primary-dark shrink-0" aria-hidden="true" />
-                    <span className="font-label text-label-sm text-on-surface">সহজ পাঠ / Easy Read</span>
+                    <span className="font-label text-label-sm text-on-surface">{lang === 'bn' ? 'সহজ পাঠ' : 'Easy Read'}</span>
                   </button>
                   <button
                     type="button"
@@ -141,7 +139,7 @@ export function AccessibilityPanel() {
                     className="min-h-11 p-2.5 rounded border border-border-strong bg-background text-left flex items-center gap-2 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                   >
                     <Volume2 className="w-4 h-4 text-primary-dark shrink-0" aria-hidden="true" />
-                    <span className="font-label text-label-sm text-on-surface">শুনে পড়ুন / Read Aloud</span>
+                    <span className="font-label text-label-sm text-on-surface">{lang === 'bn' ? 'শুনে পড়ুন' : 'Read Aloud'}</span>
                   </button>
                 </div>
               </section>
@@ -149,17 +147,17 @@ export function AccessibilityPanel() {
               {/* Group 2: Reading & Text Preferences */}
               <section aria-labelledby="a11y-group-text">
                 <h3 id="a11y-group-text" className="font-label text-label-md font-semibold text-on-surface mb-2">
-                  লেখা ও পঠন পছন্দ • Reading Preferences
+                  {lang === 'bn' ? 'লেখা ও পঠন পছন্দ' : 'Reading Preferences'}
                 </h3>
                 <div className="flex items-center justify-between gap-2 mb-2.5 p-2.5 rounded border border-border bg-background">
                   <span className="font-label text-label-sm text-on-surface">
-                    Font Size ({SCALE_LABELS[scaleStep] || '100%'})
+                    {lang === 'bn' ? 'লেখার আকার' : 'Font Size'} ({SCALE_LABELS[scaleStep] || '100%'})
                   </span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => adjustTextScale(-1)}
-                      aria-label="Decrease font size"
+                      aria-label={lang === 'bn' ? 'লেখার আকার কমান' : 'Decrease font size'}
                       className="min-h-11 min-w-11 px-2.5 rounded bg-surface border border-border-strong font-label text-label-sm font-semibold hover:border-primary"
                     >
                       A-
@@ -167,15 +165,15 @@ export function AccessibilityPanel() {
                     <button
                       type="button"
                       onClick={() => adjustTextScale(0)}
-                      aria-label="Reset font size"
+                      aria-label={lang === 'bn' ? 'লেখার আকার রিসেট করুন' : 'Reset font size'}
                       className="min-h-11 px-2.5 rounded bg-surface border border-border-strong font-label text-label-sm hover:border-primary"
                     >
-                      Reset
+                      {lang === 'bn' ? 'রিসেট' : 'Reset'}
                     </button>
                     <button
                       type="button"
                       onClick={() => adjustTextScale(1)}
-                      aria-label="Increase font size"
+                      aria-label={lang === 'bn' ? 'লেখার আকার বাড়ান' : 'Increase font size'}
                       className="min-h-11 min-w-11 px-2.5 rounded bg-surface border border-border-strong font-label text-label-sm font-semibold hover:border-primary"
                     >
                       A+
@@ -197,8 +195,7 @@ export function AccessibilityPanel() {
                             : 'bg-background border-border-strong'
                         }`}
                       >
-                        <span className="hidden lg:inline">{ctrl.label}</span>
-                        <span className="lg:hidden">{ctrl.shortLabel}</span>
+                        <span>{lang === 'bn' ? ctrl.labelBn : ctrl.labelEn}</span>
                       </button>
                     );
                   })}
@@ -208,7 +205,7 @@ export function AccessibilityPanel() {
               {/* Group 3: Visual & Display Controls */}
               <section aria-labelledby="a11y-group-visual">
                 <h3 id="a11y-group-visual" className="font-label text-label-md font-semibold text-on-surface mb-2">
-                  দৃশ্যমানতা ও বৈপরীত্য • Visual Controls
+                  {lang === 'bn' ? 'দৃশ্যমানতা ও বৈপরীত্য' : 'Visual Controls'}
                 </h3>
                 <div className="grid grid-cols-2 gap-2">
                   {VISUAL_CONTROLS.map((ctrl) => {
@@ -227,8 +224,7 @@ export function AccessibilityPanel() {
                             : 'bg-background border-border-strong'
                         }`}
                       >
-                        <span className="hidden lg:inline">{ctrl.label}</span>
-                        <span className="lg:hidden">{ctrl.shortLabel}</span>
+                        <span>{lang === 'bn' ? ctrl.labelBn : ctrl.labelEn}</span>
                       </button>
                     );
                   })}
@@ -242,7 +238,7 @@ export function AccessibilityPanel() {
                         : 'bg-background border-border-strong'
                     }`}
                   >
-                    Reading Guide / রিডিং গাইড
+                    {lang === 'bn' ? 'রিডিং গাইড' : 'Reading Guide'}
                   </button>
                 </div>
               </section>
@@ -254,14 +250,14 @@ export function AccessibilityPanel() {
                 onClick={resetAllA11y}
                 className="min-h-11 px-4 py-2 rounded border border-border-strong bg-surface text-on-surface font-label text-label-sm font-semibold hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
-                Reset All / সব রিসেট করুন
+                {lang === 'bn' ? 'সব রিসেট করুন' : 'Reset All'}
               </button>
               <button
                 type="button"
                 onClick={() => setA11yPanelOpen(false)}
                 className="min-h-11 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
-                Done / সম্পন্ন
+                {lang === 'bn' ? 'সম্পন্ন' : 'Done'}
               </button>
             </div>
           </aside>

@@ -47,8 +47,6 @@ export function SiteHeader() {
     toggleEasyRead,
     readAloudOpen,
     setReadAloudOpen,
-    readAloudLang,
-    setReadAloudLang,
     readAloudSpeed,
     setReadAloudSpeed,
     readAloudProgress,
@@ -70,7 +68,7 @@ export function SiteHeader() {
     e.preventDefault();
     const q = headerQuery.trim();
     if (!q) {
-      showToast('অনুগ্রহ করে একটি সেবা বা নোটিশের নাম লিখুন • Please enter a search term');
+      showToast(lang === 'bn' ? 'অনুগ্রহ করে একটি সেবা বা নোটিশের নাম লিখুন' : 'Please enter a search term');
       return;
     }
     setMobileSearchOpen(false);
@@ -113,7 +111,7 @@ export function SiteHeader() {
                 {/* <BtclLogoMark size={32} /> */}
                 <img
                   src="/images/logo.png"
-                  alt="BTCL Logo Mark"
+                  alt={lang === 'bn' ? 'বিটিসিএল লোগো' : 'BTCL Logo'}
                   width={32}
                   height={32}
                   className="w-8 h-8"
@@ -124,10 +122,12 @@ export function SiteHeader() {
                   data-design-text-token="title-md"
                   className="font-title text-title-md text-on-surface leading-tight"
                 >
-                  বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)
+                  {lang === 'bn'
+                    ? 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)'
+                    : 'Bangladesh Telecommunications Company Limited (BTCL)'}
                 </span>
                 <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface-muted">
-                  Bangladesh Telecommunications Company Limited
+                  {lang === 'bn' ? 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড' : 'Bangladesh Telecommunications Company Limited'}
                 </span>
               </div>
             </Link>
@@ -135,7 +135,7 @@ export function SiteHeader() {
             <div className="flex items-center gap-gutter-md shrink-0">
               <form role="search" className="relative w-72" onSubmit={handleSearchSubmit}>
                 <label htmlFor="header-search" className="sr-only">
-                  Search website
+                  {lang === 'bn' ? 'ওয়েবসাইট খুঁজুন' : 'Search website'}
                 </label>
                 <Search
                   aria-hidden="true"
@@ -146,7 +146,7 @@ export function SiteHeader() {
                   type="search"
                   value={headerQuery}
                   onChange={(e) => setHeaderQuery(e.target.value)}
-                  placeholder="সেবা বা তথ্য খুঁজুন / Search..."
+                  placeholder={lang === 'bn' ? 'সেবা বা তথ্য খুঁজুন...' : 'Search services or information...'}
                   className="w-full min-h-11 pl-10 pr-4 py-2 rounded bg-background border border-border-strong text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-focus-ring focus:outline-none"
                 />
               </form>
@@ -161,7 +161,7 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <nav aria-label="Main navigation" className="border-t border-border bg-surface">
+          <nav aria-label={lang === 'bn' ? 'প্রধান নেভিগেশন' : 'Main navigation'} className="border-t border-border bg-surface">
             <div className="max-w-7xl mx-auto px-gutter-lg flex items-center justify-between gap-gutter-md">
               <ul className="flex items-center gap-gutter-xs">
                 {navItems.map((item) => (
@@ -176,7 +176,7 @@ export function SiteHeader() {
                       }`}
                     >
                       <span data-design-text-token="label-lg">
-                        {lang === 'en' ? item.label : item.label}
+                        {lang === 'bn' ? item.labelBn : item.label}
                       </span>
                     </Link>
                   </li>
@@ -190,12 +190,12 @@ export function SiteHeader() {
                   className="inline-flex items-center gap-1.5 h-9 px-3 rounded border border-border-strong bg-surface text-primary-dark hover:bg-primary-light font-label text-label-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
                   <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>ট্যুর / Tour</span>
+                  <span>{lang === 'bn' ? 'ট্যুর' : 'Tour'}</span>
                 </button>
                 <div
                   className="inline-flex items-center h-9 bg-background rounded p-0.5 border border-border-strong shrink-0"
                   role="group"
-                  aria-label="Language switcher"
+                  aria-label={lang === 'bn' ? 'ভাষা পরিবর্তন' : 'Language switcher'}
                 >
                   <button
                     type="button"
@@ -207,7 +207,7 @@ export function SiteHeader() {
                         : 'text-on-surface hover:text-primary-dark'
                     }`}
                   >
-                    বাংলা
+                    {lang === 'bn' ? 'বাংলা' : 'Bangla'}
                   </button>
                   <button
                     type="button"
@@ -219,7 +219,7 @@ export function SiteHeader() {
                         : 'text-on-surface hover:text-primary-dark'
                     }`}
                   >
-                    English
+                    {lang === 'bn' ? 'ইংরেজি' : 'English'}
                   </button>
                 </div>
               </div>
@@ -239,7 +239,7 @@ export function SiteHeader() {
                 {/* <BtclLogoMark size={24} /> */}
                 <img
                   src="/images/logo.png"
-                  alt="BTCL Logo Mark"
+                  alt={lang === 'bn' ? 'বিটিসিএল লোগো' : 'BTCL Logo'}
                   width={24}
                   height={24}
                   className="w-6 h-6"
@@ -250,10 +250,10 @@ export function SiteHeader() {
                   data-design-text-token="label-lg"
                   className="font-title text-label-lg text-on-surface leading-tight truncate"
                 >
-                  বিটিসিএল • BTCL
+                  {lang === 'bn' ? 'বিটিসিএল' : 'BTCL'}
                 </span>
                 <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-muted truncate">
-                  Digital Citizen Portal
+                  {lang === 'bn' ? 'ডিজিটাল নাগরিক পোর্টাল' : 'Digital Citizen Portal'}
                 </span>
               </div>
             </Link>
@@ -265,7 +265,7 @@ export function SiteHeader() {
                   setMobileSearchOpen((prev) => !prev);
                   setMobileMenuOpen(false);
                 }}
-                aria-label="Toggle search"
+                aria-label={lang === 'bn' ? 'সার্চ টগল করুন' : 'Toggle search'}
                 aria-expanded={mobileSearchOpen}
                 className="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-light border border-border text-primary-dark hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
@@ -277,7 +277,7 @@ export function SiteHeader() {
                   setMobileMenuOpen((prev) => !prev);
                   setMobileSearchOpen(false);
                 }}
-                aria-label="Open navigation menu"
+                aria-label={lang === 'bn' ? 'নেভিগেশন মেনু খুলুন' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-drawer"
                 className="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-light border border-border text-primary-dark hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
@@ -299,12 +299,12 @@ export function SiteHeader() {
               className="inline-flex items-center justify-center gap-1.5 min-h-10 px-2.5 py-1 rounded bg-surface border border-border-strong text-primary-dark font-label text-label-sm font-semibold hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150 whitespace-nowrap"
             >
               <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>ট্যুর / Tour</span>
+              <span>{lang === 'bn' ? 'ট্যুর' : 'Tour'}</span>
             </button>
             <div
               className="inline-flex items-center min-h-10 bg-surface rounded p-0.5 border border-border-strong shrink-0"
               role="group"
-              aria-label="Language switcher"
+              aria-label={lang === 'bn' ? 'ভাষা পরিবর্তন' : 'Language switcher'}
             >
               <button
                 type="button"
@@ -316,7 +316,7 @@ export function SiteHeader() {
                     : 'text-on-surface hover:text-primary-dark'
                 }`}
               >
-                বাংলা
+                {lang === 'bn' ? 'বাংলা' : 'Bangla'}
               </button>
               <button
                 type="button"
@@ -328,7 +328,7 @@ export function SiteHeader() {
                     : 'text-on-surface hover:text-primary-dark'
                 }`}
               >
-                EN
+                {lang === 'bn' ? 'ইংরেজি' : 'English'}
               </button>
             </div>
           </div>
@@ -338,21 +338,21 @@ export function SiteHeader() {
             <div className="px-page-margin-mobile pb-3 border-t border-border bg-surface">
               <form role="search" className="pt-2.5 flex gap-2" onSubmit={handleSearchSubmit}>
                 <label htmlFor="mobile-header-search" className="sr-only">
-                  Search BTCL
+                  {lang === 'bn' ? 'বিটিসিএল খুঁজুন' : 'Search BTCL'}
                 </label>
                 <input
                   id="mobile-header-search"
                   type="search"
                   value={headerQuery}
                   onChange={(e) => setHeaderQuery(e.target.value)}
-                  placeholder="সেবা বা নোটিশ খুঁজুন..."
+                  placeholder={lang === 'bn' ? 'সেবা বা নোটিশ খুঁজুন...' : 'Search services or notices...'}
                   className="flex-1 min-h-11 px-3 py-2 rounded bg-background border border-border-strong font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-focus-ring focus:outline-none"
                 />
                 <button
                   type="submit"
                   className="min-h-11 px-4 rounded bg-primary text-on-primary font-label text-label-md whitespace-nowrap"
                 >
-                  খুঁজুন
+                  {lang === 'bn' ? 'খুঁজুন' : 'Search'}
                 </button>
               </form>
             </div>
@@ -362,7 +362,7 @@ export function SiteHeader() {
           {mobileMenuOpen && (
             <nav
               id="mobile-nav-drawer"
-              aria-label="Mobile navigation"
+              aria-label={lang === 'bn' ? 'মোবাইল নেভিগেশন' : 'Mobile navigation'}
               className="border-t border-border bg-surface px-page-margin-mobile py-3"
             >
               <ul className="flex flex-col gap-1">
@@ -378,7 +378,7 @@ export function SiteHeader() {
                           : 'text-on-surface hover:bg-background'
                       }`}
                     >
-                      {item.label} ({item.labelBn})
+                      {lang === 'bn' ? item.labelBn : item.label}
                     </Link>
                   </li>
                 ))}
@@ -405,7 +405,7 @@ export function SiteHeader() {
       {readAloudOpen && (
         <section
           id="a11y-read-aloud-bar"
-          aria-label="Read Aloud Audio Player"
+          aria-label={lang === 'bn' ? 'শুনে পড়ার অডিও প্লেয়ার' : 'Read Aloud Audio Player'}
           className="bg-primary-light border-b border-primary no-print"
         >
           <div className="max-w-7xl mx-auto px-page-margin-mobile lg:px-gutter-lg py-2.5 flex flex-wrap items-center justify-between gap-gutter-md">
@@ -413,7 +413,7 @@ export function SiteHeader() {
               <AudioLines className="w-5 h-5 text-primary-dark shrink-0" aria-hidden="true" />
               <div className="flex flex-col">
                 <span className="font-label text-label-md font-semibold text-primary-dark">
-                  শুনে পড়ুন • Read Aloud
+                  {lang === 'bn' ? 'শুনে পড়ুন' : 'Read Aloud'}
                 </span>
                 <span
                   id="read-aloud-status"
@@ -431,7 +431,7 @@ export function SiteHeader() {
                 className="inline-flex items-center gap-1 min-h-11 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
-                <span>Play</span>
+                <span>{lang === 'bn' ? 'চালু' : 'Play'}</span>
               </button>
               <button
                 type="button"
@@ -439,7 +439,7 @@ export function SiteHeader() {
                 className="inline-flex items-center gap-1 min-h-11 px-3 py-1.5 rounded bg-surface border border-border-strong text-primary-dark font-label text-label-sm hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <Pause className="w-4 h-4" aria-hidden="true" />
-                <span>Pause</span>
+                <span>{lang === 'bn' ? 'বিরতি' : 'Pause'}</span>
               </button>
               <button
                 type="button"
@@ -447,7 +447,7 @@ export function SiteHeader() {
                 className="inline-flex items-center gap-1 min-h-11 px-3 py-1.5 rounded bg-surface border border-border-strong text-primary-dark font-label text-label-sm hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <PlayCircle className="w-4 h-4" aria-hidden="true" />
-                <span>Resume</span>
+                <span>{lang === 'bn' ? 'পুনরায় চালু' : 'Resume'}</span>
               </button>
               <button
                 type="button"
@@ -455,12 +455,12 @@ export function SiteHeader() {
                 className="inline-flex items-center gap-1 min-h-11 px-3 py-1.5 rounded bg-surface border border-border-strong text-status-urgent font-label text-label-sm hover:bg-status-urgent-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <Square className="w-4 h-4" aria-hidden="true" />
-                <span>Stop</span>
+                <span>{lang === 'bn' ? 'থামুন' : 'Stop'}</span>
               </button>
               <div
                 className="w-28 h-2 bg-surface rounded-full border border-border overflow-hidden mx-1"
                 role="progressbar"
-                aria-label="Reading progress"
+                aria-label={lang === 'bn' ? 'পড়ার অগ্রগতি' : 'Reading progress'}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={readAloudProgress}
@@ -470,20 +470,8 @@ export function SiteHeader() {
                   style={{ width: `${readAloudProgress}%` }}
                 />
               </div>
-              <label htmlFor="read-aloud-lang" className="sr-only">
-                Voice Language
-              </label>
-              <select
-                id="read-aloud-lang"
-                value={readAloudLang}
-                onChange={(e) => setReadAloudLang(e.target.value as 'bn-BD' | 'en-US')}
-                className="min-h-11 px-2.5 py-1.5 rounded bg-surface border border-border-strong font-label text-label-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-focus-ring"
-              >
-                <option value="bn-BD">বাংলা (bn-BD)</option>
-                <option value="en-US">English (en-US)</option>
-              </select>
               <label htmlFor="read-aloud-speed" className="sr-only">
-                Playback Speed
+                {lang === 'bn' ? 'প্লেব্যাকের গতি' : 'Playback Speed'}
               </label>
               <select
                 id="read-aloud-speed"
@@ -502,7 +490,7 @@ export function SiteHeader() {
                   readAloudStop();
                   setReadAloudOpen(false);
                 }}
-                aria-label="Close Read Aloud player"
+                aria-label={lang === 'bn' ? 'পড়ে শোনার প্লেয়ার বন্ধ করুন' : 'Close Read Aloud player'}
                 className="inline-flex items-center justify-center w-11 h-11 rounded bg-surface border border-border-strong text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -518,7 +506,11 @@ export function SiteHeader() {
           <div className="flex items-center gap-gutter-sm">
             <BookOpen className="w-5 h-5 text-primary-dark shrink-0" aria-hidden="true" />
             <p className="font-body text-body-md text-primary-dark font-medium">
-              <strong>সহজ পাঠ চালু আছে (Easy Read Active):</strong> জটিল তথ্য সহজ ভাষায় ও ধাপে ধাপে দেখানো হচ্ছে। সকল মূল সরকারি তথ্য ও লিংক অপরিবর্তিত রয়েছে।
+              {lang === 'bn' ? (
+                <><strong>সহজ পাঠ চালু আছে:</strong> জটিল তথ্য সহজ ভাষায় ও ধাপে ধাপে দেখানো হচ্ছে। মূল সরকারি তথ্য ও লিংক অপরিবর্তিত রয়েছে।</>
+              ) : (
+                <><strong>Easy Read is active:</strong> Complex information is shown in clear steps. Original government information and links remain unchanged.</>
+              )}
             </p>
           </div>
           <button
@@ -526,7 +518,7 @@ export function SiteHeader() {
             onClick={toggleEasyRead}
             className="min-h-11 px-4 py-2 rounded bg-surface border border-primary text-primary-dark font-label text-label-sm font-semibold hover:bg-primary hover:text-on-primary"
           >
-            সাধারণ মোডে ফিরুন / Exit Easy Read
+            {lang === 'bn' ? 'সাধারণ মোডে ফিরুন' : 'Exit Easy Read'}
           </button>
         </div>
       </div>

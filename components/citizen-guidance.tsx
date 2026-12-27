@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { usePortal } from '@/components/portal-context';
 import { TourSpotlight } from '@/components/tour-spotlight';
+import { TO_BANGLA_DIGITS } from '@/lib/portal-data';
 
 export function CitizenGuidance() {
   const {
@@ -23,8 +24,7 @@ export function CitizenGuidance() {
     setHelpOpen,
     welcomeOpen,
     setWelcomeOpen,
-    guideLang,
-    setGuideLang,
+    lang,
     tourActive,
     tourSteps,
     tourIndex,
@@ -107,8 +107,8 @@ export function CitizenGuidance() {
         className="fixed bottom-4 right-4 lg:bottom-5 lg:right-5 z-40 inline-flex items-center gap-2 min-h-12 px-4 lg:px-5 py-2.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-dark font-label text-label-md font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 transition-colors duration-150 no-print"
       >
         <Headset className="w-5 h-5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">সহায়তা কেন্দ্র • Help Center</span>
-        <span className="sm:hidden">সহায়তা • Help</span>
+        <span className="hidden sm:inline">{lang === 'bn' ? 'সহায়তা কেন্দ্র' : 'Help Center'}</span>
+        <span className="sm:hidden">{lang === 'bn' ? 'সহায়তা' : 'Help'}</span>
       </button>
 
       {/* Citizen Help Center Panel */}
@@ -129,52 +129,25 @@ export function CitizenGuidance() {
             <div className="px-page-margin-mobile lg:px-gutter-lg py-gutter-md border-b border-border bg-primary-light flex items-start justify-between gap-gutter-sm rounded-t-lg lg:rounded-none">
               <div>
                 <h2 id="btcl-help-title" className="font-title text-title-md text-primary-dark">
-                  নাগরিক সহায়তা কেন্দ্র • Citizen Help Center
+                  {lang === 'bn' ? 'নাগরিক সহায়তা কেন্দ্র' : 'Citizen Help Center'}
                 </h2>
                 <p className="font-body text-label-sm text-on-surface-muted mt-0.5">
-                  সহজ ধাপে বিটিসিএল সেবা ব্যবহারের নির্দেশিকা।
+                  {lang === 'bn'
+                    ? 'সহজ ধাপে বিটিসিএল সেবা ব্যবহারের নির্দেশিকা।'
+                    : 'Simple, step-by-step guidance for using BTCL services.'}
                 </p>
               </div>
               <button
                 type="button"
                 id="btcl-help-close-btn"
                 onClick={() => setHelpOpen(false)}
-                aria-label="Close Citizen Help Center"
+                aria-label={lang === 'bn' ? 'নাগরিক সহায়তা কেন্দ্র বন্ধ করুন' : 'Close Citizen Help Center'}
                 className="inline-flex items-center justify-center w-11 h-11 rounded bg-surface border border-border-strong text-on-surface hover:bg-background shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="px-page-margin-mobile lg:px-gutter-lg py-2.5 border-b border-border bg-background flex items-center justify-between gap-2">
-              <span className="font-label text-label-sm text-on-surface-muted">
-                নির্দেশনার ভাষা • Guide Language:
-              </span>
-              <div className="flex items-center gap-1" role="group" aria-label="Guidance language">
-                <button
-                  type="button"
-                  onClick={() => setGuideLang('bn')}
-                  className={`px-3 py-1 rounded font-label text-label-sm ${
-                    guideLang === 'bn'
-                      ? 'bg-primary text-on-primary font-semibold'
-                      : 'bg-surface border border-border-strong text-on-surface'
-                  }`}
-                >
-                  বাংলা
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setGuideLang('en')}
-                  className={`px-3 py-1 rounded font-label text-label-sm ${
-                    guideLang === 'en'
-                      ? 'bg-primary text-on-primary font-semibold'
-                      : 'bg-surface border border-border-strong text-on-surface'
-                  }`}
-                >
-                  English
-                </button>
-              </div>
-            </div>
 
             <div className="flex-1 overflow-y-auto p-page-margin-mobile lg:p-gutter-lg flex flex-col gap-gutter-sm">
               <button
@@ -188,10 +161,12 @@ export function CitizenGuidance() {
                 <Compass className="w-6 h-6 text-primary-dark shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col">
                   <span className="font-title text-label-lg text-primary-dark">
-                    ওয়েবসাইট ট্যুর নিন • Take a Website Tour
+                    {lang === 'bn' ? 'ওয়েবসাইট ট্যুর নিন' : 'Take a Website Tour'}
                   </span>
                   <span className="font-body text-label-sm text-on-surface-muted">
-                    ৪টি সহজ ধাপে পুরো পোর্টাল পরিচিতি (~১ মিনিট)
+                    {lang === 'bn'
+                      ? '৪টি সহজ ধাপে পুরো পোর্টাল পরিচিতি (~১ মিনিট)'
+                      : 'Explore the full portal in 4 simple steps (~1 minute)'}
                   </span>
                 </div>
               </button>
@@ -204,10 +179,12 @@ export function CitizenGuidance() {
                 <Wifi className="w-6 h-6 text-primary-dark shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col">
                   <span className="font-title text-label-lg text-on-surface">
-                    ইন্টারনেট সংযোগ নিন • Find an Internet Connection
+                    {lang === 'bn' ? 'ইন্টারনেট সংযোগ নিন' : 'Find an Internet Connection'}
                   </span>
                   <span className="font-body text-label-sm text-on-surface-muted">
-                    ব্রডব্যান্ড প্যাকেজ, কভারেজ ও আবেদনের নিয়ম
+                    {lang === 'bn'
+                      ? 'ব্রডব্যান্ড প্যাকেজ, কভারেজ ও আবেদনের নিয়ম'
+                      : 'Broadband packages, coverage, and application rules'}
                   </span>
                 </div>
               </button>
@@ -220,10 +197,12 @@ export function CitizenGuidance() {
                 <CreditCard className="w-6 h-6 text-primary-dark shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col">
                   <span className="font-title text-label-lg text-on-surface">
-                    বিল পরিশোধ করুন • Pay a Bill
+                    {lang === 'bn' ? 'বিল পরিশোধ করুন' : 'Pay a Bill'}
                   </span>
                   <span className="font-body text-label-sm text-on-surface-muted">
-                    অনলাইন বিলিং ও অনুমোদিত পেমেন্ট মাধ্যম
+                    {lang === 'bn'
+                      ? 'অনলাইন বিলিং ও অনুমোদিত পেমেন্ট মাধ্যম'
+                      : 'Online billing and approved payment channels'}
                   </span>
                 </div>
               </button>
@@ -236,10 +215,12 @@ export function CitizenGuidance() {
                 <Megaphone className="w-6 h-6 text-primary-dark shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col">
                   <span className="font-title text-label-lg text-on-surface">
-                    নোটিশ খুঁজুন • Find a Notice
+                    {lang === 'bn' ? 'নোটিশ খুঁজুন' : 'Find a Notice'}
                   </span>
                   <span className="font-body text-label-sm text-on-surface-muted">
-                    সরকারি বিজ্ঞপ্তি অনুসন্ধান ও পিডিএফ ডাউনলোড
+                    {lang === 'bn'
+                      ? 'সরকারি বিজ্ঞপ্তি অনুসন্ধান ও পিডিএফ ডাউনলোড'
+                      : 'Search government notices and download PDFs'}
                   </span>
                 </div>
               </button>
@@ -252,10 +233,12 @@ export function CitizenGuidance() {
                 <AlertTriangle className="w-6 h-6 text-primary-dark shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col">
                   <span className="font-title text-label-lg text-on-surface">
-                    অভিযোগ জানান • Submit a Complaint
+                    {lang === 'bn' ? 'অভিযোগ জানান' : 'Submit a Complaint'}
                   </span>
                   <span className="font-body text-label-sm text-on-surface-muted">
-                    গ্রাহক সেবায় অভিযোগ দাখিল ও ট্র্যাকিং নির্দেশনা
+                    {lang === 'bn'
+                      ? 'গ্রাহক সেবায় অভিযোগ দাখিল ও ট্র্যাকিং নির্দেশনা'
+                      : 'Submit complaints and track resolution'}
                   </span>
                 </div>
               </button>
@@ -271,10 +254,12 @@ export function CitizenGuidance() {
                 <Accessibility className="w-6 h-6 text-primary-dark shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col">
                   <span className="font-title text-label-lg text-on-surface">
-                    অ্যাক্সেসিবিলিটি সহায়তা • Accessibility Help
+                    {lang === 'bn' ? 'অ্যাক্সেসিবিলিটি সহায়তা' : 'Accessibility Help'}
                   </span>
                   <span className="font-body text-label-sm text-on-surface-muted">
-                    লেখার আকার, সহজ পাঠ, ডার্ক মোড ও শুনে পড়ুন
+                    {lang === 'bn'
+                      ? 'লেখার আকার, সহজ পাঠ, ডার্ক মোড ও শুনে পড়ুন'
+                      : 'Text size, Easy Read, dark mode, and Read Aloud'}
                   </span>
                 </div>
               </button>
@@ -301,13 +286,13 @@ export function CitizenGuidance() {
             <div className="flex items-start justify-between gap-gutter-sm">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-primary-light text-primary-dark font-label text-label-sm font-semibold">
                 <Hand className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>নাগরিক নির্দেশিকা • Citizen Welcome Tour</span>
+                <span>{lang === 'bn' ? 'নাগরিক নির্দেশিকা' : 'Citizen Welcome Tour'}</span>
               </div>
               <button
                 type="button"
                 id="btcl-welcome-close-btn"
                 onClick={() => setWelcomeOpen(false)}
-                aria-label="Close welcome dialog"
+                aria-label={lang === 'bn' ? 'স্বাগতম ডায়ালগ বন্ধ করুন' : 'Close welcome dialog'}
                 className="inline-flex items-center justify-center w-11 h-11 rounded border border-border-strong text-on-surface hover:bg-background shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -316,45 +301,22 @@ export function CitizenGuidance() {
 
             <div className="flex flex-col gap-2">
               <h2 id="btcl-welcome-title" className="font-headline text-headline-md text-on-surface">
-                বিটিসিএল-এ স্বাগতম। আপনার প্রয়োজনীয় সেবা খুঁজে পেতে আমরা আপনাকে সাহায্য করব।
+                {lang === 'bn'
+                  ? 'বিটিসিএল-এ স্বাগতম। আপনার প্রয়োজনীয় সেবা খুঁজে পেতে আমরা আপনাকে সাহায্য করব।'
+                  : 'Welcome to BTCL. Let’s help you find the services you need.'}
               </h2>
-              <p className="font-body text-body-md text-on-surface-muted">
-                Welcome to BTCL. Let&apos;s help you find the services you need.
-              </p>
               <p className="font-body text-body-md text-on-surface-muted mt-1">
-                এই সংক্ষিপ্ত নির্দেশিকায় আমরা আপনাকে মূল মেনু, নাগরিক সেবা, নোটিশ বোর্ড এবং অ্যাক্সেসিবিলিটি সুবিধাগুলো দেখাব।
+                {lang === 'bn'
+                  ? 'এই সংক্ষিপ্ত নির্দেশিকায় মূল মেনু, নাগরিক সেবা, নোটিশ বোর্ড ও অ্যাক্সেসিবিলিটি সুবিধা দেখানো হবে।'
+                  : 'This short tour shows the main menu, citizen services, Notice Board, and accessibility tools.'}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-background border border-border">
               <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface">
                 <Clock className="w-4 h-4 text-primary-dark shrink-0" aria-hidden="true" />
-                <span>আনুমানিক সময়: ১ মিনিট • Estimated time: ~1 min</span>
+                <span>{lang === 'bn' ? 'আনুমানিক সময়: ১ মিনিট' : 'Estimated time: ~1 min'}</span>
               </span>
-              <div className="flex items-center gap-1" role="group" aria-label="Tour language">
-                <button
-                  type="button"
-                  onClick={() => setGuideLang('bn')}
-                  className={`px-2.5 py-1 rounded font-label text-label-sm ${
-                    guideLang === 'bn'
-                      ? 'bg-primary text-on-primary font-semibold'
-                      : 'bg-surface border border-border-strong text-on-surface'
-                  }`}
-                >
-                  বাংলা
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setGuideLang('en')}
-                  className={`px-2.5 py-1 rounded font-label text-label-sm ${
-                    guideLang === 'en'
-                      ? 'bg-primary text-on-primary font-semibold'
-                      : 'bg-surface border border-border-strong text-on-surface'
-                  }`}
-                >
-                  English
-                </button>
-              </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-2">
@@ -363,14 +325,14 @@ export function CitizenGuidance() {
                 onClick={() => setWelcomeOpen(false)}
                 className="min-h-11 px-4 py-2 rounded border border-border-strong bg-surface text-on-surface font-label text-label-md hover:bg-background"
               >
-                এড়িয়ে যান • Skip Tour
+                {lang === 'bn' ? 'এড়িয়ে যান' : 'Skip Tour'}
               </button>
               <button
                 type="button"
                 onClick={startTour}
                 className="min-h-11 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-md font-semibold hover:bg-primary-dark inline-flex items-center gap-1.5"
               >
-                <span>ট্যুর শুরু করুন • Start Tour</span>
+                <span>{lang === 'bn' ? 'ট্যুর শুরু করুন' : 'Start Tour'}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -393,14 +355,14 @@ export function CitizenGuidance() {
         >
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-primary-light text-primary-dark font-label text-label-sm font-semibold tabular-nums">
-              {guideLang === 'bn'
-                ? `ধাপ ${tourIndex + 1}/${tourSteps.length} • Step ${tourIndex + 1} of ${tourSteps.length}`
+              {lang === 'bn'
+                ? `ধাপ ${TO_BANGLA_DIGITS(tourIndex + 1)}/${TO_BANGLA_DIGITS(tourSteps.length)}`
                 : `Step ${tourIndex + 1} of ${tourSteps.length}`}
             </span>
             <button
               type="button"
               onClick={closeTour}
-              aria-label="Close guide"
+              aria-label={lang === 'bn' ? 'নির্দেশিকা বন্ধ করুন' : 'Close guide'}
               className="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-background"
             >
               <X className="w-4 h-4" aria-hidden="true" />
@@ -415,14 +377,14 @@ export function CitizenGuidance() {
           </div>
 
           <h3 id="btcl-tour-title" className="font-title text-title-md text-on-surface mt-1">
-            {activeStep.title[guideLang]}
+            {activeStep.title[lang]}
           </h3>
           <p className="font-body text-body-md text-on-surface-muted">
-            {easyRead ? activeStep.easy[guideLang] : activeStep.body[guideLang]}
+            {easyRead ? activeStep.easy[lang] : activeStep.body[lang]}
           </p>
           <div className="sr-only" aria-live="polite">
-            {activeStep.title[guideLang]}.{' '}
-            {easyRead ? activeStep.easy[guideLang] : activeStep.body[guideLang]}
+            {activeStep.title[lang]}.{' '}
+            {easyRead ? activeStep.easy[lang] : activeStep.body[lang]}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border mt-1">
@@ -431,7 +393,7 @@ export function CitizenGuidance() {
               onClick={closeTour}
               className="min-h-11 px-3 py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm"
             >
-              এড়িয়ে যান • Skip
+              {lang === 'bn' ? 'এড়িয়ে যান' : 'Skip'}
             </button>
             <div className="flex items-center gap-2">
               <button
@@ -442,7 +404,7 @@ export function CitizenGuidance() {
                   tourIndex === 0 ? 'opacity-40 cursor-not-allowed' : ''
                 }`}
               >
-                পূর্ববর্তী • Previous
+                {lang === 'bn' ? 'পূর্ববর্তী' : 'Previous'}
               </button>
               <button
                 ref={nextBtnRef}
@@ -451,11 +413,11 @@ export function CitizenGuidance() {
                 className="min-h-11 px-4 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-primary-dark"
               >
                 {tourIndex === tourSteps.length - 1
-                  ? guideLang === 'bn'
-                    ? 'সম্পন্ন • Finish'
+                  ? lang === 'bn'
+                    ? 'সম্পন্ন'
                     : 'Finish'
-                  : guideLang === 'bn'
-                  ? 'পরবর্তী • Next'
+                  : lang === 'bn'
+                  ? 'পরবর্তী'
                   : 'Next'}
               </button>
             </div>

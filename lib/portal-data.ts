@@ -1,17 +1,33 @@
 export type NoticeCategory = 'সাধারণ' | 'বিভিন্ন আদেশ' | 'অফিস আদেশ';
 
+
+export const noticeCategoryLabel = (
+  category: NoticeCategory,
+  lang: 'bn' | 'en'
+): string => {
+  if (lang === 'bn') return category;
+  switch (category) {
+    case 'সাধারণ':
+      return 'General';
+    case 'বিভিন্ন আদেশ':
+      return 'Office Order';
+    case 'অফিস আদেশ':
+      return 'Posting';
+  }
+};
+
 export interface NoticeItem {
   id: string;
   titleBn: string;
   titleEn: string;
   category: NoticeCategory;
-  categoryLabelHome?: string;
-  dateBn: string;
+    dateBn: string;
   isoDate: string;
   hasPdf: boolean;
   pdfFileName?: string;
   referenceNo: string;
   issuedBy: string;
+  issuedByEn?: string;
   summaryBn: string;
   summaryEn: string;
   easyStepsBn: string[];
@@ -34,10 +50,14 @@ export interface ServiceItem {
     | 'dns'
     | 'fact_check'
     | 'policy';
-  title: string;
-  subtitle?: string;
-  description: string;
-  ctaLabel: string;
+  titleBn: string;
+  titleEn: string;
+  subtitleBn?: string;
+  subtitleEn?: string;
+  descriptionBn: string;
+  descriptionEn: string;
+  ctaLabelBn: string;
+  ctaLabelEn: string;
   href: string;
   easySummaryBn: string;
   easySummaryEn: string;
@@ -81,6 +101,22 @@ export const TO_BANGLA_DIGITS = (input: string | number): string => {
   return String(input).replace(/[0-9]/g, (d) => map[d] ?? d);
 };
 
+export const TO_ENGLISH_DIGITS = (input: string | number): string => {
+  const map: Record<string, string> = {
+    '০': '0',
+    '১': '1',
+    '২': '2',
+    '৩': '3',
+    '৪': '4',
+    '৫': '5',
+    '৬': '6',
+    '৭': '7',
+    '৮': '8',
+    '৯': '9',
+  };
+  return String(input).replace(/[০-৯]/g, (d) => map[d] ?? d);
+};
+
 export const URGENT_NOTICE: NoticeItem = {
   id: 'seatplan-2026',
   titleBn:
@@ -94,12 +130,13 @@ export const URGENT_NOTICE: NoticeItem = {
   pdfFileName: 'BTCL-Assistant-Manager-Technical-Seat-Plan-2026.pdf',
   referenceNo: '১৪.৩৩.০০০০.৩১১.১১.০৪২.২৬-৯১৮',
   issuedBy: 'ব্যবস্থাপনা ও প্রশাসন বিভাগ, বিটিসিএল প্রধান কার্যালয়, ঢাকা',
+  issuedByEn: 'Management & Administration Division, BTCL Head Office, Dhaka',
   summaryBn:
     'আগামী ১৮ ডিসেম্বর ২০২৬ তারিখে অনুষ্ঠিতব্য সহকারী ব্যবস্থাপক (কারিগরি) পদের লিখিত পরীক্ষার কেন্দ্র ও আসন বিন্যাস প্রকাশ করা হয়েছে। পরীক্ষার্থীদের প্রবেশপত্র ও জাতীয় পরিচয়পত্রসহ সকাল ৯:০০ ঘটিকার মধ্যে কেন্দ্রে উপস্থিত থাকার অনুরোধ করা হলো।',
   summaryEn:
     'The written exam centers and seat allocation for Assistant Manager (Technical) Grade 7 on 18 December 2026 have been published. Candidates must bring their admit card and NID and report by 9:00 AM.',
   easyStepsBn: [
-    'নিচের আসন বিন্যাস তালিকা বা PDF ফাইলটি ডাউনলোড করুন।',
+    'নিচের আসন বিন্যাস তালিকা বা পিডিএফ ফাইলটি ডাউনলোড করুন।',
     'আপনার রোল নম্বর অনুযায়ী পরীক্ষার কেন্দ্র ও কক্ষ নম্বর খুঁজে নিন।',
     'পরীক্ষার দিন রঙিন প্রবেশপত্র ও মূল জাতীয় পরিচয়পত্র সাথে নিয়ে আসুন।',
   ],
@@ -114,24 +151,33 @@ export const URGENT_NOTICE: NoticeItem = {
 export const SEAT_PLAN_ROWS = [
   {
     rollRange: '১০০০০১ – ১০২৫০০',
+    rollRangeEn: '100001 – 102500',
     centerBn: 'ঢাকা প্রকৌশল ও প্রযুক্তি কেন্দ্র, তেজগাঁও, ঢাকা',
     centerEn: 'Dhaka Engineering & Technical Center, Tejgaon, Dhaka',
-    room: 'ভবন-ক, কক্ষ ১০১ – ১১৮',
-    time: 'সকাল ১০:০০ – দুপুর ১২:০০',
+    roomBn: 'ভবন-ক, কক্ষ ১০১ – ১১৮',
+    roomEn: 'Building K, Rooms 101–118',
+    timeBn: 'সকাল ১০:০০ – দুপুর ১২:০০',
+    timeEn: '10:00 AM–12:00 PM',
   },
   {
     rollRange: '১০২৫০১ – ১০৫০০০',
+    rollRangeEn: '102501 – 105000',
     centerBn: 'টেলিকমিউনিকেশন স্টাফ কলেজ, গাজীপুর',
     centerEn: 'Telecommunication Staff College, Gazipur',
-    room: 'একাডেমিক ভবন-১, কক্ষ ২০১ – ২২০',
-    time: 'সকাল ১০:০০ – দুপুর ১২:০০',
+    roomBn: 'একাডেমিক ভবন-১, কক্ষ ২০১ – ২২০',
+    roomEn: 'Academic Building 1, Rooms 201–220',
+    timeBn: 'সকাল ১০:০০ – দুপুর ১২:০০',
+    timeEn: '10:00 AM–12:00 PM',
   },
   {
     rollRange: '১০৫০০১ – ১০৭২৪০',
+    rollRangeEn: '105001 – 107240',
     centerBn: 'বিটিসিএল প্রশিক্ষণ কেন্দ্র, শেরেবাংলা নগর, ঢাকা',
     centerEn: 'BTCL Training Center, Sher-e-Bangla Nagar, Dhaka',
-    room: 'মূল ভবন, কক্ষ ৩০১ – ৩১৫',
-    time: 'সকাল ১০:০০ – দুপুর ১২:০০',
+    roomBn: 'মূল ভবন, কক্ষ ৩০১ – ৩১৫',
+    roomEn: 'Main Building, Rooms 301–315',
+    timeBn: 'সকাল ১০:০০ – দুপুর ১২:০০',
+    timeEn: '10:00 AM–12:00 PM',
   },
 ];
 
@@ -141,12 +187,12 @@ export const NOTICES: NoticeItem[] = [
     titleBn: 'মোঃ আবুল কালাম এর বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুর সংক্রান্ত।',
     titleEn: 'Ex-Bangladesh Earned Leave Grant Order — Md. Abul Kalam',
     category: 'বিভিন্ন আদেশ',
-    categoryLabelHome: 'বিভিন্ন আদেশ / Office Order',
     dateBn: '০৩-১২-২০২৬',
     isoDate: '2026-12-03',
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৩১২.০৮.১০৯.২৬-৭৪২',
     issuedBy: 'মানবসম্পদ ও প্রশাসন অনুবিভাগ, বিটিসিএল',
+    issuedByEn: 'Human Resources & Administration Sub-division, BTCL',
     summaryBn:
       'জনাব মোঃ আবুল কালাম-এর অনুকূলে ব্যক্তিগত প্রয়োজনে নির্ধারিত শর্ত সাপেক্ষে বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুর করা হলো। ছুটির মেয়াদ শেষে যথাসময়ে নিজ কর্মস্থলে যোগদান করতে হবে।',
     summaryEn:
@@ -167,12 +213,12 @@ export const NOTICES: NoticeItem[] = [
       'জনাব মোঃ নাজমুল হোসেন, কনিষ্ঠ লাইনম্যান এর বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুর সংক্রান্ত।',
     titleEn: 'Ex-Bangladesh Earned Leave Grant Order — Md. Nazmul Hossain, Junior Lineman',
     category: 'বিভিন্ন আদেশ',
-    categoryLabelHome: 'বিভিন্ন আদেশ / Office Order',
     dateBn: '০৩-১২-২০২৬',
     isoDate: '2026-12-03',
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৩১২.০৮.১০৮.২৬-৭৪১',
     issuedBy: 'মানবসম্পদ ও প্রশাসন অনুবিভাগ, বিটিসিএল',
+    issuedByEn: 'Human Resources & Administration Sub-division, BTCL',
     summaryBn:
       'জনাব মোঃ নাজমুল হোসেন, কনিষ্ঠ লাইনম্যান, এর অনুকূলে চিকিৎসা/পারিবারিক প্রয়োজনে বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুরের অফিস আদেশ জারি করা হয়েছে।',
     summaryEn:
@@ -193,19 +239,19 @@ export const NOTICES: NoticeItem[] = [
       'বিটিসিএল-এর ৭ম গ্রেডভুক্ত সহকারী ব্যবস্থাপক (কারিগরি) পদে সরাসরি জনবল নিয়োগের লক্ষ্যে প্রাক-নির্বাচনী পরীক্ষার সংশোধিত সময়সূচি সংক্রান্ত।',
     titleEn: 'Revised Preliminary Exam Schedule — Assistant Manager (Technical)',
     category: 'সাধারণ',
-    categoryLabelHome: 'সাধারণ / Recruitment',
     dateBn: '৩০-১১-২০২৬',
     isoDate: '2026-11-30',
     hasPdf: true,
     pdfFileName: 'BTCL-Revised-Preliminary-Exam-Schedule-2026.pdf',
     referenceNo: '১৪.৩৩.০০০০.৩১১.১১.০৪২.২৬-৭১৫',
     issuedBy: 'নিয়োগ ও প্রশিক্ষণ শাখা, বিটিসিএল প্রধান কার্যালয়',
+    issuedByEn: 'Recruitment & Training Branch, BTCL Head Office',
     summaryBn:
       'বিটিসিএল-এর সহকারী ব্যবস্থাপক (কারিগরি) পদের প্রাথমিক পরীক্ষার তারিখ পরিবর্তন করা হয়েছে। নতুন সময়সূচি ও পরীক্ষার নির্দেশনা সংযুক্ত বিজ্ঞপ্তিতে দেওয়া আছে।',
     summaryEn:
       'The preliminary examination schedule for BTCL Assistant Manager (Technical) Grade 7 direct recruitment has been revised. See the official document for updated dates.',
     easyStepsBn: [
-      'নতুন সময়সূচি জানতে নিচের PDF ফাইলটি ডাউনলোড করুন।',
+      'নতুন সময়সূচি জানতে নিচের পিডিএফ ফাইলটি ডাউনলোড করুন।',
       'আপনার রোল নম্বর ও পরীক্ষার কেন্দ্র মিলিয়ে নিন।',
       'পরীক্ষার দিন প্রবেশপত্র সাথে নিয়ে নির্ধারিত সময়ে উপস্থিত থাকুন।',
     ],
@@ -226,6 +272,7 @@ export const NOTICES: NoticeItem[] = [
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৩১২.০৮.০৯৫.২৬-৬৮৯',
     issuedBy: 'মানবসম্পদ ও প্রশাসন অনুবিভাগ, বিটিসিএল',
+    issuedByEn: 'Human Resources & Administration Sub-division, BTCL',
     summaryBn:
       'জনাব মোঃ মনিরুজ্জামান মোল্লা-এর অনুকূলে নির্ধারিত শর্ত সাপেক্ষে বহিঃ বাংলাদেশ অর্জিত ছুটি অনুমোদন করা হয়েছে।',
     summaryEn:
@@ -244,12 +291,12 @@ export const NOTICES: NoticeItem[] = [
     titleBn: 'বিটিসিএল এর ১৮তম বার্ষিক সাধারণ সভা',
     titleEn: '18th Annual General Meeting (AGM) of BTCL',
     category: 'সাধারণ',
-    categoryLabelHome: 'সাধারণ / General',
     dateBn: '০১-১১-২০২৬',
     isoDate: '2026-11-01',
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৩০১.০৬.০১৮.২৬-৬৫০',
     issuedBy: 'কোম্পানি সচিবালয়, বিটিসিএল, ইস্কাটন, ঢাকা',
+    issuedByEn: 'Company Secretariat, BTCL, Eskaton, Dhaka',
     summaryBn:
       'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)-এর ১৮তম বার্ষিক সাধারণ সভা (AGM) সংক্রান্ত সরকারি বিজ্ঞপ্তি ও আলোচ্যসূচি সংশ্লিষ্ট শেয়ারহোল্ডারদের অবগতির জন্য প্রকাশ করা হলো।',
     summaryEn:
@@ -266,16 +313,17 @@ export const NOTICES: NoticeItem[] = [
   },
   {
     id: 'n6',
-    titleBn: 'Ex-BD Leave Grant for Mr. Nahid Hasan, Junior Assistant Manager (Technical)',
-    titleEn: 'অফিস আদেশ (ইংরেজি বিজ্ঞপ্তি)',
+    titleBn: 'মোঃ নাহিদ হাসানের বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুর সংক্রান্ত অফিস আদেশ',
+    titleEn: 'Ex-Bangladesh Earned Leave Grant — Mr. Nahid Hasan, Junior Assistant Manager (Technical)',
     category: 'বিভিন্ন আদেশ',
     dateBn: '১৮-০৬-২০২৬',
     isoDate: '2026-06-18',
     hasPdf: false,
-    referenceNo: '14.33.0000.312.08.054.26-412',
-    issuedBy: 'Administration & HR Division, BTCL Head Office',
+    referenceNo: '১৪.৩৩.০০০০.৩১২.০৮.০৫৪.২৬-৪১২',
+    issuedBy: 'মানবসম্পদ ও প্রশাসন বিভাগ, বিটিসিএল প্রধান কার্যালয়',
+    issuedByEn: 'Administration & HR Division, BTCL Head Office',
     summaryBn:
-      'The competent authority of BTCL has granted Ex-Bangladesh earned leave in favor of Mr. Nahid Hasan, Junior Assistant Manager (Technical), subject to applicable service rules.',
+      'বিটিসিএলের প্রযোজ্য কর্তৃপক্ষ চাকরি বিধি সাপেক্ষে জুনিয়র সহকারী ব্যবস্থাপক (কারিগরি) মোঃ নাহিদ হাসানের বহিঃ বাংলাদেশ অর্জিত ছুটি মঞ্জুর করেছেন।',
     summaryEn:
       'Ex-Bangladesh earned leave sanctioned for Mr. Nahid Hasan, Junior Assistant Manager (Technical), BTCL.',
     easyStepsBn: [
@@ -297,6 +345,7 @@ export const NOTICES: NoticeItem[] = [
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৩১৩.০২.০৩১.২৬-২৮৮',
     issuedBy: 'সংস্থাপন ও পদায়ন শাখা, বিটিসিএল',
+    issuedByEn: 'Establishment & Posting Branch, BTCL',
     summaryBn:
       'নবনিয়োগপ্রাপ্ত/বদলিকৃত টেকনিক্যাল অ্যাসিস্ট্যান্টগণকে সংশ্লিষ্ট আঞ্চলিক ও এক্সচেঞ্জ অফিসে পদায়নের অফিস আদেশ জারি করা হয়েছে।',
     summaryEn:
@@ -322,12 +371,13 @@ export const NOTICES: NoticeItem[] = [
     pdfFileName: 'BTCL-GPON-Package-Circular-2026.pdf',
     referenceNo: '১৪.৩৩.০০০০.৪০১.১৬.০১২.২৬-২৪০',
     issuedBy: 'বিপণন ও জনসংযোগ বিভাগ, বিটিসিএল',
+    issuedByEn: 'Marketing & Public Relations Division, BTCL',
     summaryBn:
       'গ্রাহক সেবার মানোন্নয়নে বিটিসিএল-এর জিপন (GPON) ব্রডব্যান্ড ইন্টারনেট প্যাকেজের হালনাগাদ গতি ও মাসিক চার্জ সংক্রান্ত নির্দেশনা প্রকাশ করা হয়েছে।',
     summaryEn:
       'Updated speeds, pricing tiers, and service quality benchmarks for BTCL GPON broadband packages.',
     easyStepsBn: [
-      'নতুন প্যাকেজ তালিকা জানতে PDF ডাউনলোড করুন।',
+      'নতুন প্যাকেজ তালিকা জানতে পিডিএফ ডাউনলোড করুন।',
       'MyBTCL বা OSS পোর্টাল থেকে প্যাকেজ পরিবর্তন করা যাবে।',
     ],
     easyStepsEn: [
@@ -346,6 +396,7 @@ export const NOTICES: NoticeItem[] = [
     pdfFileName: 'BTCL-Domain-Renewal-Guidelines-2026.pdf',
     referenceNo: '১৪.৩৩.০০০০.৫০২.০৪.০২৭.২৬-২০১',
     issuedBy: 'ডোমেইন ও ইন্টারনেট সার্ভিসেস উইং, বিটিসিএল',
+    issuedByEn: 'Domain & Internet Services Wing, BTCL',
     summaryBn:
       'সকল সরকারি ও বেসরকারি .bd এবং .বাংলা ডোমেইন গ্রাহকদের মেয়াদ শেষ হওয়ার পূর্বে অনলাইনে নবায়ন করার অনুরোধ করা হলো।',
     summaryEn:
@@ -369,6 +420,7 @@ export const NOTICES: NoticeItem[] = [
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৩১৩.০২.০১৯.২৬-১৫৮',
     issuedBy: 'সংস্থাপন ও পদায়ন শাখা, বিটিসিএল',
+    issuedByEn: 'Establishment & Posting Branch, BTCL',
     summaryBn:
       'জনস্বার্থে এবং দাপ্তরিক কাজের গতিশীলতা আনয়নের লক্ষ্যে নিম্নবর্ণিত উপ-সহকারী প্রকৌশলীগণকে বদলি ও পদায়ন করা হলো।',
     summaryEn:
@@ -388,6 +440,7 @@ export const NOTICES: NoticeItem[] = [
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৬০১.০৯.০০৮.২৬-১২৩',
     issuedBy: 'রাজস্ব ও বিলিং বিভাগ, বিটিসিএল',
+    issuedByEn: 'Revenue & Billing Division, BTCL',
     summaryBn:
       'গ্রাহকগণ এখন বিটিসিএল অনলাইন বিলিং পোর্টাল, একপে (AkPay) এবং মোবাইল ব্যাংকিং চ্যানেলের মাধ্যমে তাৎক্ষণিক বিল পরিশোধ করতে পারবেন।',
     summaryEn:
@@ -411,6 +464,7 @@ export const NOTICES: NoticeItem[] = [
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.২০৩.১৫.০৪৪.২৬-০৯২',
     issuedBy: 'অপটিক্যাল ফাইবার রক্ষণাবেক্ষণ বিভাগ, বিটিসিএল',
+    issuedByEn: 'Optical Fiber Maintenance Division, BTCL',
     summaryBn:
       'ঢাকা-চট্টগ্রাম রুটে অপটিক্যাল ফাইবার নেটওয়ার্কের মানোন্নয়ন কাজের জন্য রাত ২:০০টা থেকে ভোর ৪:০০টা পর্যন্ত সাময়িক সেবা ব্যাহত হতে পারে।',
     summaryEn:
@@ -434,6 +488,7 @@ export const NOTICES: NoticeItem[] = [
     hasPdf: false,
     referenceNo: '১৪.৩৩.০০০০.৩১০.০৫.০০৭.২৬-০৬১',
     issuedBy: 'সদস্য (অপারেশন ও মেইনটেন্যান্স), বিটিসিএল',
+    issuedByEn: 'Member (Operations & Maintenance), BTCL',
     summaryBn:
       'সকল আঞ্চলিক ও জেলা পর্যায়ে দ্রুত সংযোগ প্রদান এবং অভিযোগ নিষ্পত্তির জন্য বিশেষ গ্রাহক সেবা ডেস্ক চালুর নির্দেশনা দেওয়া হয়েছে।',
     summaryEn:
@@ -454,11 +509,12 @@ export const NOTICES: NoticeItem[] = [
     pdfFileName: 'BTCL-Annual-Procurement-Plan-2025-2026.pdf',
     referenceNo: '১৪.৩৩.০০০০.৭০১.০৭.০১১.২৬-০১৯',
     issuedBy: 'ক্রয় ও সরবরাহ বিভাগ, বিটিসিএল প্রধান কার্যালয়',
+    issuedByEn: 'Procurement & Supply Division, BTCL Head Office',
     summaryBn:
       'তথ্য অধিকার আইন অনুযায়ী বিটিসিএল-এর ২০২৫-২০২৬ অর্থবছরের অনুমোদিত বার্ষিক ক্রয় পরিকল্পনা জনসাধারণের অবগতির জন্য প্রকাশ করা হলো।',
     summaryEn:
       'Approved Annual Procurement Plan (APP) for FY 2025–2026 published under the Right to Information Act.',
-    easyStepsBn: ['PDF ডাউনলোড করে বিস্তারিত ক্রয় পরিকল্পনা দেখুন।'],
+    easyStepsBn: ['পিডিএফ ডাউনলোড করে বিস্তারিত ক্রয় পরিকল্পনা দেখুন।'],
     easyStepsEn: ['Download the PDF to view the full approved procurement plan.'],
   },
 ];
@@ -506,18 +562,23 @@ export const QUICK_SERVICES: ServiceItem[] = [
     id: 'broadband',
     group: 'quick',
     iconName: 'router',
-    title: 'Broadband Internet',
-    subtitle: 'ইন্টারনেট সেবা (Jibon / GPON)',
-    description:
+    titleBn: 'ব্রডব্যান্ড ইন্টারনেট',
+    titleEn: 'Broadband Internet',
+    subtitleBn: 'ইন্টারনেট সেবা (Jibon / GPON)',
+    subtitleEn: 'Internet Service (Jibon / GPON)',
+    descriptionBn:
+      'উচ্চগতির ফাইবার ব্রডব্যান্ডের জন্য আবেদন করুন, এলাকার কভারেজ দেখুন এবং সক্রিয় সংযোগ ব্যবস্থাপনা করুন।',
+    descriptionEn:
       'Apply for high-speed fiber broadband, check area coverage, and manage active connections.',
-    ctaLabel: 'Explore Broadband',
+    ctaLabelBn: 'ব্রডব্যান্ড দেখুন',
+    ctaLabelEn: 'Explore Broadband',
     href: '#broadband',
     easySummaryBn:
       'বাসা বা অফিসের জন্য বিটিসিএল-এর জিপন (GPON) ফাইবার ব্রডব্যান্ড সংযোগ এখন সাশ্রয়ী মূল্যে পাওয়া যাচ্ছে।',
     easySummaryEn:
       'Fast, affordable BTCL GPON fiber broadband connections are available for both homes and offices.',
     requirementsBn: [
-      'আবেদনকারীর জাতীয় পরিচয়পত্র (NID) নম্বর',
+      'আবেদনকারীর জাতীয় পরিচয়পত্র (এনআইডি) নম্বর',
       'পাসপোর্ট সাইজের ছবি ও সচল মোবাইল নম্বর',
       'সংযোগের পূর্ণ ঠিকানা',
     ],
@@ -533,18 +594,23 @@ export const QUICK_SERVICES: ServiceItem[] = [
     id: 'telephone',
     group: 'quick',
     iconName: 'call',
-    title: 'Telephone Services',
-    subtitle: 'টেলিফোন ও টেলিসেবা',
-    description:
+    titleBn: 'টেলিফোন সেবা',
+    titleEn: 'Telephone Services',
+    subtitleBn: 'টেলিফোন ও টেলিসেবা',
+    subtitleEn: 'Telephone & TeleSeba',
+    descriptionBn:
+      'নতুন ল্যান্ডলাইন সংযোগের আবেদন, নম্বর স্থানান্তর ও টেলিসেবা অ্যাপের মাধ্যমে কলিং সুবিধা পরিচালনা করুন।',
+    descriptionEn:
       'New landline connection requests, number shifting, and TeleSeba user guides.',
-    ctaLabel: 'Manage Telephone',
+    ctaLabelBn: 'টেলিফোন সেবা দেখুন',
+    ctaLabelEn: 'Manage Telephone',
     href: '#telephone',
     easySummaryBn:
       'নতুন ল্যান্ডলাইন টেলিফোন সংযোগ, নম্বর স্থানান্তর ও টেলিসেবা অ্যাপের মাধ্যমে কলিং সুবিধা পরিচালনা করুন।',
     easySummaryEn:
       'Request new landline telephone connections, shift existing numbers, and use TeleSeba calling features.',
     requirementsBn: [
-      'জাতীয় পরিচয়পত্র (NID) ও ঠিকানার প্রমাণপত্র',
+      'জাতীয় পরিচয়পত্র (এনআইডি) ও ঠিকানার প্রমাণপত্র',
       'নম্বর স্থানান্তরের ক্ষেত্রে পূর্ববর্তী বিলের কপি',
     ],
     requirementsEn: [
@@ -558,11 +624,16 @@ export const QUICK_SERVICES: ServiceItem[] = [
     id: 'billing',
     group: 'quick',
     iconName: 'payments',
-    title: 'Bill Payment',
-    subtitle: 'মাসিক বিল সংগ্রহ ও অনলাইন বিলিং',
-    description:
+    titleBn: 'বিল পরিশোধ',
+    titleEn: 'Bill Payment',
+    subtitleBn: 'মাসিক বিল সংগ্রহ ও অনলাইন বিলিং',
+    subtitleEn: 'Monthly Billing & Online Payment',
+    descriptionBn:
+      'অনলাইন বিলিং বা একপে (AkPay)-এর মাধ্যমে মাসিক টেলিফোন ও ব্রডব্যান্ড বিল নিরাপদে পরিশোধ করুন।',
+    descriptionEn:
       'Pay monthly telephone and broadband bills securely via Online Billing or AkPay.',
-    ctaLabel: 'Pay Monthly Bill',
+    ctaLabelBn: 'মাসিক বিল পরিশোধ',
+    ctaLabelEn: 'Pay Monthly Bill',
     href: '#billing',
     easySummaryBn:
       'লাইনে না দাঁড়িয়েই ঘরে বসে আপনার মাসিক টেলিফোন ও ইন্টারনেট বিল নিরাপদে অনলাইনে পরিশোধ করুন।',
@@ -570,7 +641,7 @@ export const QUICK_SERVICES: ServiceItem[] = [
       'Pay your monthly landline and broadband bills securely from home without waiting in queues.',
     requirementsBn: [
       'টেলিফোন নম্বর অথবা ব্রডব্যান্ড ইউজার আইডি',
-      'মাসিক বিল নম্বর (Online Billing / AkPay)',
+      'মাসিক বিল নম্বর (অনলাইন বিলিং / একপে)',
     ],
     requirementsEn: [
       'Landline number or broadband subscriber ID',
@@ -583,11 +654,16 @@ export const QUICK_SERVICES: ServiceItem[] = [
     id: 'support',
     group: 'quick',
     iconName: 'support_agent',
-    title: 'Customer Support',
-    subtitle: 'অভিযোগ গ্রহণ ও নিষ্পত্তি',
-    description:
+    titleBn: 'গ্রাহক সহায়তা',
+    titleEn: 'Customer Support',
+    subtitleBn: 'অভিযোগ গ্রহণ ও নিষ্পত্তি',
+    subtitleEn: 'Complaints & Grievance Support',
+    descriptionBn:
+      'সেবা সংক্রান্ত অভিযোগ দাখিল করুন, নিষ্পত্তির অবস্থা জানুন এবং আঞ্চলিক কার্যালয় খুঁজে নিন।',
+    descriptionEn:
       'Submit service complaints, track grievance status, and locate regional offices.',
-    ctaLabel: 'Get Support',
+    ctaLabelBn: 'সহায়তা নিন',
+    ctaLabelEn: 'Get Support',
     href: '#citizen-assistance',
     easySummaryBn:
       'ইন্টারনেট বা টেলিফোনে কোনো সমস্যা হলে অনলাইনে অভিযোগ জানান এবং রেফারেন্স নম্বর দিয়ে সমাধান ট্র্যাক করুন।',
@@ -605,9 +681,13 @@ export const POPULAR_SERVICES: ServiceItem[] = [
     id: 'domain',
     group: 'popular',
     iconName: 'language',
-    title: '.bd ও .বাংলা ডোমেইন',
-    description: 'Register and renew official .bd and .বাংলা domain names online.',
-    ctaLabel: 'Open Domain Info',
+    titleBn: '.bd ও .বাংলা ডোমেইন',
+    titleEn: '.bd and .বাংলা Domains',
+    descriptionBn:
+      'অফিসিয়াল .bd ও .বাংলা ডোমেইন নাম অনলাইনে নিবন্ধন ও নবায়ন করুন।',
+    descriptionEn: 'Register and renew official .bd and .বাংলা domain names online.',
+    ctaLabelBn: 'ডোমেইন তথ্য দেখুন',
+    ctaLabelEn: 'Open Domain Info',
     href: '#domain',
     easySummaryBn: 'ব্যক্তিগত, বাণিজ্যিক বা সরকারি ওয়েবসাইটের জন্য অনুমোদিত .bd ও .বাংলা ডোমেইন নিবন্ধন করুন।',
     easySummaryEn: 'Register and renew official .bd and .বাংলা country-code domains online.',
@@ -620,13 +700,17 @@ export const POPULAR_SERVICES: ServiceItem[] = [
     id: 'oss',
     group: 'popular',
     iconName: 'assignment',
-    title: 'অনলাইনে সেবার আবেদন (OSS)',
-    description: 'One Stop Service portal for new connections and service tracking.',
-    ctaLabel: 'Open OSS Guide',
+    titleBn: 'অনলাইনে সেবার আবেদন (OSS)',
+    titleEn: 'Online Service Application (OSS)',
+    descriptionBn:
+      'নতুন সংযোগ ও সেবার অবস্থান যাচাইয়ের জন্য ওয়ান স্টপ সার্ভিস পোর্টাল।',
+    descriptionEn: 'One Stop Service portal for new connections and service tracking.',
+    ctaLabelBn: 'OSS নির্দেশিকা দেখুন',
+    ctaLabelEn: 'Open OSS Guide',
     href: '#oss',
     easySummaryBn: 'নতুন সংযোগের আবেদন, অনুমোদন ও অবস্থান যাচাই এখন এক ঠিকানায় ওয়ান স্টপ সার্ভিসের মাধ্যমে।',
     easySummaryEn: 'Submit new connection applications and track approvals through one unified portal.',
-    requirementsBn: ['NID নম্বর ও যাচাইকৃত মোবাইল নম্বর'],
+    requirementsBn: ['এনআইডি নম্বর ও যাচাইকৃত মোবাইল নম্বর'],
     requirementsEn: ['NID number and verified mobile phone number'],
     channelsBn: 'বিটিসিএল ওয়ান স্টপ সার্ভিস (OSS) পোর্টাল।',
     channelsEn: 'BTCL One Stop Service (OSS) portal.',
@@ -635,9 +719,13 @@ export const POPULAR_SERVICES: ServiceItem[] = [
     id: 'leased-line',
     group: 'popular',
     iconName: 'lan',
-    title: 'লিজড লাইন ও ভিপিএন',
-    description: 'Dedicated enterprise data connectivity, IP addresses, and NIX.',
-    ctaLabel: 'View Enterprise Info',
+    titleBn: 'লিজড লাইন ও ভিপিএন',
+    titleEn: 'Leased Lines & VPN',
+    descriptionBn:
+      'প্রতিষ্ঠানের জন্য ডেডিকেটেড ডেটা সংযোগ, আইপি ঠিকানা ও NIX সেবা।',
+    descriptionEn: 'Dedicated enterprise data connectivity, IP addresses, and NIX.',
+    ctaLabelBn: 'এন্টারপ্রাইজ তথ্য দেখুন',
+    ctaLabelEn: 'View Enterprise Info',
     href: '#leased-line',
     easySummaryBn: 'ব্যাংক, অফিস ও শিক্ষা প্রতিষ্ঠানের জন্য নিরবচ্ছিন্ন ডেডিকেটেড ইন্টারনেট ও ভিপিএন সেবা।',
     easySummaryEn: 'Dedicated high-uptime data circuits, IP allocation, and VPN for institutions.',
@@ -650,9 +738,13 @@ export const POPULAR_SERVICES: ServiceItem[] = [
     id: 'colocation',
     group: 'popular',
     iconName: 'dns',
-    title: 'কো-লোকেশন ও আইপিএলসি',
-    description: 'Backhaul, international private leased circuits, and MMSI ship allocation.',
-    ctaLabel: 'View Infrastructure Info',
+    titleBn: 'কো-লোকেশন ও আইপিএলসি',
+    titleEn: 'Co-location & IPLC',
+    descriptionBn:
+      'ব্যাকহল, আন্তর্জাতিক প্রাইভেট লিজড সার্কিট ও জাহাজের MMSI বরাদ্দ সেবা।',
+    descriptionEn: 'Backhaul, international private leased circuits, and MMSI ship allocation.',
+    ctaLabelBn: 'অবকাঠামো তথ্য দেখুন',
+    ctaLabelEn: 'View Infrastructure Info',
     href: '#colocation',
     easySummaryBn: 'ডেটা সেন্টার কো-লোকেশন, ব্যাকহল, আন্তর্জাতিক লিজড সার্কিট ও নৌযানের MMSI নম্বর সেবা।',
     easySummaryEn: 'Data center co-location, backhaul transmission, IPLC, and maritime MMSI allocation.',
@@ -665,9 +757,13 @@ export const POPULAR_SERVICES: ServiceItem[] = [
     id: 'charter',
     group: 'popular',
     iconName: 'fact_check',
-    title: "সেবা প্রদান প্রতিশ্রুতি (Citizen's Charter)",
-    description: 'Service delivery standards, timelines, and official rate & charge schedules.',
-    ctaLabel: 'View Standards',
+    titleBn: 'সেবা প্রদান প্রতিশ্রুতি (সিটিজেনস চার্টার)',
+    titleEn: "Citizen's Charter",
+    descriptionBn:
+      'সেবা প্রদানের মান, সময়সীমা এবং সরকারি হার ও চার্জের তালিকা।',
+    descriptionEn: 'Service delivery standards, timelines, and official rate & charge schedules.',
+    ctaLabelBn: 'মানদণ্ড দেখুন',
+    ctaLabelEn: 'View Standards',
     href: '#charter',
     easySummaryBn: 'কোন সেবা কত দিনে পাবেন এবং সরকারি নির্ধারিত ফি কত তা এখানে স্পষ্টভাবে উল্লেখ রয়েছে।',
     easySummaryEn: 'Published delivery timelines, citizen commitments, and official rate schedules.',
@@ -680,9 +776,13 @@ export const POPULAR_SERVICES: ServiceItem[] = [
     id: 'rti',
     group: 'popular',
     iconName: 'policy',
-    title: 'তথ্য অধিকার ও প্রকিউরমেন্ট',
-    description: 'Right to Information forms, tenders, and annual procurement plans.',
-    ctaLabel: 'View RTI Info',
+    titleBn: 'তথ্য অধিকার ও ক্রয়',
+    titleEn: 'Right to Information & Procurement',
+    descriptionBn:
+      'তথ্য অধিকার আবেদন ফরম, দরপত্র এবং বার্ষিক ক্রয় পরিকল্পনা দেখুন।',
+    descriptionEn: 'Right to Information forms, tenders, and annual procurement plans.',
+    ctaLabelBn: 'RTI তথ্য দেখুন',
+    ctaLabelEn: 'View RTI Info',
     href: '#rti',
     easySummaryBn: 'তথ্য অধিকার আইনে তথ্য প্রাপ্তির ফরম, দরপত্র বিজ্ঞপ্তি এবং বার্ষিক ক্রয় পরিকল্পনা।',
     easySummaryEn: 'Access RTI request forms, active tenders, and approved annual procurement plans.',
@@ -695,34 +795,34 @@ export const POPULAR_SERVICES: ServiceItem[] = [
 
 export const REGIONAL_OFFICES = [
   {
-    division: 'ঢাকা প্রধান কার্যালয় (Head Office)',
-    address: 'টেলিযোগাযোগ ভবন, ৩৭/ই, ইস্কাটন গার্ডেন, ঢাকা-১০০০',
-    phone: '০২-৪৮৩১১৫০০',
-    hours: 'রবি – বৃহঃ, সকাল ৯:০০ – বিকাল ৫:০০',
+    divisionBn: 'ঢাকা প্রধান কার্যালয়', divisionEn: 'Dhaka Head Office',
+    addressBn: 'টেলিযোগাযোগ ভবন, ৩৭/ই, ইস্কাটন গার্ডেন, ঢাকা-১০০০', addressEn: 'Telecommunication Bhaban, 37/E Eskaton Garden, Dhaka-1000',
+    phoneBn: '০২-৪৮৩১১৫০০', phoneEn: '02-48311500',
+    hoursBn: 'রবি – বৃহস্পতি, সকাল ৯:০০ – বিকাল ৫:০০', hoursEn: 'Sun–Thu, 9:00 AM–5:00 PM',
   },
   {
-    division: 'চট্টগ্রাম আঞ্চলিক কার্যালয় (Chattogram)',
-    address: 'টেলিযোগাযোগ ভবন, নন্দনকানন, চট্টগ্রাম-৪০০০',
-    phone: '০৩১-৬১১১১১',
-    hours: 'রবি – বৃহঃ, সকাল ৯:০০ – বিকাল ৫:০০',
+    divisionBn: 'চট্টগ্রাম আঞ্চলিক কার্যালয়', divisionEn: 'Chattogram Regional Office',
+    addressBn: 'টেলিযোগাযোগ ভবন, নন্দনকানন, চট্টগ্রাম-৪০০০', addressEn: 'Telecommunication Bhaban, Nandan Kanan, Chattogram-4000',
+    phoneBn: '০৩১-৬১১১১১', phoneEn: '031-611111',
+    hoursBn: 'রবি – বৃহস্পতি, সকাল ৯:০০ – বিকাল ৫:০০', hoursEn: 'Sun–Thu, 9:00 AM–5:00 PM',
   },
   {
-    division: 'রাজশাহী আঞ্চলিক কার্যালয় (Rajshahi)',
-    address: 'সাহেব বাজার টেলিফোন ভবন, রাজশাহী-৬১০০',
-    phone: '০৭২১-৭৭৪২২২',
-    hours: 'রবি – বৃহঃ, সকাল ৯:০০ – বিকাল ৫:০০',
+    divisionBn: 'রাজশাহী আঞ্চলিক কার্যালয়', divisionEn: 'Rajshahi Regional Office',
+    addressBn: 'সাহেব বাজার টেলিফোন ভবন, রাজশাহী-৬১০০', addressEn: 'Shaheb Bazar Telephone Bhaban, Rajshahi-6100',
+    phoneBn: '০৭২১-৭৭৪২২২', phoneEn: '0721-774222',
+    hoursBn: 'রবি – বৃহস্পতি, সকাল ৯:০০ – বিকাল ৫:০০', hoursEn: 'Sun–Thu, 9:00 AM–5:00 PM',
   },
   {
-    division: 'খুলনা আঞ্চলিক কার্যালয় (Khulna)',
-    address: 'টেলিফোন ভবন, কেডিএ এভিনিউ, খুলনা-৯১০০',
-    phone: '০৪১-৭২০৩৩৩',
-    hours: 'রবি – বৃহঃ, সকাল ৯:০০ – বিকাল ৫:০০',
+    divisionBn: 'খুলনা আঞ্চলিক কার্যালয়', divisionEn: 'Khulna Regional Office',
+    addressBn: 'টেলিফোন ভবন, কেডিএ এভিনিউ, খুলনা-৯১০০', addressEn: 'Telephone Bhaban, KDA Avenue, Khulna-9100',
+    phoneBn: '০৪১-৭২০৩৩৩', phoneEn: '041-720333',
+    hoursBn: 'রবি – বৃহস্পতি, সকাল ৯:০০ – বিকাল ৫:০০', hoursEn: 'Sun–Thu, 9:00 AM–5:00 PM',
   },
   {
-    division: 'সিলেট আঞ্চলিক কার্যালয় (Sylhet)',
-    address: 'তালতলা টেলিফোন এক্সচেঞ্জ, সিলেট-৩১০০',
-    phone: '০৮২১-৭১৬৫৫৫',
-    hours: 'রবি – বৃহঃ, সকাল ৯:০০ – বিকাল ৫:০০',
+    divisionBn: 'সিলেট আঞ্চলিক কার্যালয়', divisionEn: 'Sylhet Regional Office',
+    addressBn: 'তালতলা টেলিফোন এক্সচেঞ্জ, সিলেট-৩১০০', addressEn: 'Taltola Telephone Exchange, Sylhet-3100',
+    phoneBn: '০৮২১-৭১৬৫৫৫', phoneEn: '0821-716555',
+    hoursBn: 'রবি – বৃহস্পতি, সকাল ৯:০০ – বিকাল ৫:০০', hoursEn: 'Sun–Thu, 9:00 AM–5:00 PM',
   },
 ];
 
@@ -804,7 +904,7 @@ export const NOTICE_TOUR_STEPS: GuideStep[] = [
       en: 'Find specific official notices quickly by keyword, category, or publication date.',
     },
     easy: {
-      bn: 'নাম বা তারিখ লিখে Search বাটন চাপুন।',
+      bn: 'নাম বা তারিখ লিখে খুঁজুন বাটন চাপুন।',
       en: 'Type a title or date and press Search.',
     },
   },
@@ -824,11 +924,11 @@ export const NOTICE_TOUR_STEPS: GuideStep[] = [
     selector: '#notice-list-section',
     title: { bn: 'ধাপ ৪: নোটিশ দেখা ও পিডিএফ ডাউনলোড', en: 'Step 4: View & Download PDF' },
     body: {
-      bn: 'তালিকার ডানপাশে থাকা View বা PDF বাটনে ক্লিক করে মূল সরকারি নথি ডাউনলোড করুন।',
+      bn: 'তালিকার ডানপাশে থাকা দেখুন বা পিডিএফ বাটনে ক্লিক করে মূল সরকারি নথি ডাউনলোড করুন।',
       en: 'Click View or PDF on the right of any row to open or download the official document.',
     },
     easy: {
-      bn: 'ডানপাশের View বা PDF বাটনে ক্লিক করুন।',
+      bn: 'ডানপাশের দেখুন বা পিডিএফ বাটনে ক্লিক করুন।',
       en: 'Click View or PDF on the right.',
     },
   },
@@ -840,11 +940,11 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
       selector: '#hero-search-form',
       title: { bn: 'ধাপ ১: সার্চ বক্সে লিখুন', en: 'Step 1: Type in the Search Box' },
       body: {
-        bn: 'ব্রডব্যান্ড, বিল, ডোমেইন বা যেকোনো সেবার নাম লিখে Search বাটনে ক্লিক করুন।',
+        bn: 'ব্রডব্যান্ড, বিল, ডোমেইন বা যেকোনো সেবার নাম লিখে খুঁজুন বাটনে ক্লিক করুন।',
         en: 'Type a service name such as broadband, bill, or domain, then press Search.',
       },
       easy: {
-        bn: 'বক্সে সেবার নাম লিখুন এবং Search চাপুন।',
+        bn: 'বক্সে সেবার নাম লিখুন এবং খুঁজুন চাপুন।',
         en: 'Type what you need and press Search.',
       },
     },
@@ -869,11 +969,11 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
         en: 'Step 1: Locate Broadband Internet',
       },
       body: {
-        bn: 'দ্রুত নাগরিক সেবা অংশে "Broadband Internet (Jibon / GPON)" কার্ডটি দেখুন।',
+        bn: 'দ্রুত নাগরিক সেবা অংশে "ব্রডব্যান্ড ইন্টারনেট" কার্ডটি দেখুন।',
         en: 'Find the "Broadband Internet (Jibon / GPON)" card in Quick Access Services.',
       },
       easy: {
-        bn: '"Broadband Internet" কার্ডটি দেখুন।',
+        bn: '"ব্রডব্যান্ড ইন্টারনেট" কার্ডটি দেখুন।',
         en: 'Find the "Broadband Internet" card.',
       },
     },
@@ -881,7 +981,7 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
       selector: '#quick-services',
       title: { bn: 'ধাপ ২: প্যাকেজ ও কভারেজ জানুন', en: 'Step 2: Check Packages & Coverage' },
       body: {
-        bn: 'Explore Broadband লিংকে গিয়ে আপনার এলাকায় GPON ফাইবার সংযোগের সুবিধা ও প্যাকেজ তথ্য দেখুন।',
+        bn: 'ব্রডব্যান্ড দেখুন লিংকে গিয়ে আপনার এলাকায় জিপন (GPON) ফাইবার সংযোগের সুবিধা ও প্যাকেজ তথ্য দেখুন।',
         en: 'Open Explore Broadband to review available packages and check area coverage.',
       },
       easy: {
@@ -910,11 +1010,11 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
       selector: '#latest-notices',
       title: { bn: 'ধাপ ১: নোটিশ বোর্ডে যান', en: 'Step 1: Open the Notice Board' },
       body: {
-        bn: 'সর্বশেষ নোটিশগুলো এখানে দেখুন অথবা "View All Notices" বাটনে ক্লিক করে পূর্ণাঙ্গ নোটিশ বোর্ডে যান।',
+        bn: 'সর্বশেষ নোটিশগুলো এখানে দেখুন অথবা "সব দেখুন" বাটনে ক্লিক করে পূর্ণাঙ্গ নোটিশ বোর্ডে যান।',
         en: 'Browse recent notices here or click "View All Notices" to open the full Notice Board.',
       },
       easy: {
-        bn: 'সব নোটিশ দেখতে "View All Notices" বাটনে চাপুন।',
+        bn: 'সব নোটিশ দেখতে "সব দেখুন" বাটনে চাপুন।',
         en: 'Press "View All Notices" to see all notices.',
       },
     },
@@ -922,11 +1022,11 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
       selector: '#latest-notices',
       title: { bn: 'ধাপ ২: নোটিশ ও পিডিএফ ডাউনলোড', en: 'Step 2: View & Download Official PDF' },
       body: {
-        bn: 'যেকোনো নোটিশের পাশে থাকা "দেখুন / View" বা "Download PDF" বাটনে ক্লিক করে মূল সরকারি নথি সংগ্রহ করুন।',
+        bn: 'যেকোনো নোটিশের পাশে থাকা "দেখুন" বা "পিডিএফ ডাউনলোড" বাটনে ক্লিক করে মূল সরকারি নথি সংগ্রহ করুন।',
         en: 'Click "View" or "Download PDF" beside any notice to read or save the official document.',
       },
       easy: {
-        bn: 'নোটিশ পড়তে View বা Download PDF চাপুন।',
+        bn: 'নোটিশ পড়তে দেখুন বা পিডিএফ ডাউনলোড চাপুন।',
         en: 'Press View or Download PDF to read the notice.',
       },
     },
@@ -936,10 +1036,10 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
       selector: '#quick-services',
       title: { bn: 'ধাপ ১: বিল পরিশোধ সেবা খুঁজুন', en: 'Step 1: Locate Bill Payment' },
       body: {
-        bn: 'দ্রুত নাগরিক সেবা অংশে "Bill Payment" কার্ডে ক্লিক করে মাসিক বিল পরিশোধের নির্দেশনা দেখুন।',
+        bn: 'দ্রুত নাগরিক সেবা অংশে "বিল পরিশোধ" কার্ডে ক্লিক করে মাসিক বিল পরিশোধের নির্দেশনা দেখুন।',
         en: 'Locate the "Bill Payment" card under Quick Access Services.',
       },
-      easy: { bn: '"Bill Payment" কার্ডে যান।', en: 'Go to the "Bill Payment" card.' },
+      easy: { bn: '"বিল পরিশোধ" কার্ডে যান।', en: 'Go to the "Bill Payment" card.' },
     },
     {
       selector: '#quick-services',
@@ -952,7 +1052,7 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
         en: 'Follow official Online Billing or AkPay instructions for telephone and broadband bills. Contact 333 or Customer Support if you need help.',
       },
       easy: {
-        bn: 'Online Billing বা AkPay দিয়ে বিল দেওয়ার নিয়ম দেখুন। সাহায্যের জন্য ৩৩৩ নম্বরে কল করুন।',
+        bn: 'অনলাইন বিলিং বা একপে (AkPay) দিয়ে বিল দেওয়ার নিয়ম দেখুন। সাহায্যের জন্য ৩৩৩ নম্বরে কল করুন।',
         en: 'Follow Online Billing or AkPay instructions. Call 333 for help.',
       },
     },
@@ -974,7 +1074,7 @@ export const HOME_WALKTHROUGHS: Record<string, GuideStep[]> = {
       selector: '#citizen-assistance',
       title: { bn: 'ধাপ ২: অভিযোগ দাখিল ও ট্র্যাকিং', en: 'Step 2: Submit & Track Complaint' },
       body: {
-        bn: 'আপনার সংযোগ নম্বর ও সমস্যার বিবরণ দিয়ে "Submit Online Complaint" নির্দেশনা অনুসরণ করুন এবং প্রাপ্ত রেফারেন্স নম্বর দিয়ে অবস্থান জানুন।',
+        bn: 'আপনার সংযোগ নম্বর ও সমস্যার বিবরণ দিয়ে "অনলাইন অভিযোগ দাখিল করুন" নির্দেশনা অনুসরণ করুন এবং প্রাপ্ত রেফারেন্স নম্বর দিয়ে অবস্থান জানুন।',
         en: 'Have your connection number and issue details ready, follow "Submit Online Complaint", and use your reference number to track status.',
       },
       easy: {
@@ -991,7 +1091,7 @@ export const NOTICE_WALKTHROUGHS: Record<string, GuideStep[]> = {
       selector: '#notice-filter-section',
       title: { bn: 'ধাপ ১: কীওয়ার্ড লিখুন', en: 'Step 1: Enter a Keyword' },
       body: {
-        bn: 'নোটিশের শিরোনাম বা বিষয় যেমন "নিয়োগ" বা "ছুটি" লিখে Search চাপুন।',
+        bn: 'নোটিশের শিরোনাম বা বিষয় যেমন "নিয়োগ" বা "ছুটি" লিখে খুঁজুন চাপুন।',
         en: 'Type a keyword such as "Recruitment" or "Leave" in the search box.',
       },
       easy: { bn: 'বক্সে নোটিশের নাম লিখুন।', en: 'Type the notice topic in the box.' },
@@ -1012,11 +1112,11 @@ export const NOTICE_WALKTHROUGHS: Record<string, GuideStep[]> = {
         en: 'Step 3: Open Notice & Download Official PDF',
       },
       body: {
-        bn: 'সংশ্লিষ্ট নোটিশের সারিতে থাকা "View" বা "PDF" বাটনে ক্লিক করে মূল সরকারি নথি দেখুন ও ডাউনলোড করুন।',
+        bn: 'সংশ্লিষ্ট নোটিশের সারিতে থাকা "দেখুন" বা "পিডিএফ" বাটনে ক্লিক করে মূল সরকারি নথি দেখুন ও ডাউনলোড করুন।',
         en: 'Click "View" or "PDF" in the notice row to read and download the official document.',
       },
       easy: {
-        bn: 'View বা PDF বাটন চেপে নথি ডাউনলোড করুন।',
+        bn: 'দেখুন বা পিডিএফ বাটন চেপে নথি ডাউনলোড করুন।',
         en: 'Press View or PDF to download the file.',
       },
     },
@@ -1026,29 +1126,35 @@ export const NOTICE_WALKTHROUGHS: Record<string, GuideStep[]> = {
   complaint: HOME_WALKTHROUGHS.complaint,
 };
 
-export function triggerNoticeDocumentDownload(notice: NoticeItem) {
+export function triggerNoticeDocumentDownload(notice: NoticeItem, lang: 'bn' | 'en' = 'bn') {
   const filename = notice.pdfFileName || `BTCL-Notice-${notice.id}.txt`;
-  const lines = [
+  const category = noticeCategoryLabel(notice.category, lang);
+  const lines = lang === 'bn' ? [
     'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
     'ডাক ও টেলিযোগাযোগ বিভাগ, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার',
     '============================================================',
-    `স্মারক নম্বর / Reference: ${notice.referenceNo}`,
-    `প্রকাশের তারিখ / Date: ${notice.dateBn} (${notice.isoDate})`,
-    `ক্যাটাগরি / Category: ${notice.category}`,
-    `জারিকারী দপ্তর / Issued By: ${notice.issuedBy}`,
-    '',
-    'শিরোনাম / Title:',
-    notice.titleBn,
-    notice.titleEn,
-    '',
-    'সারসংক্ষেপ / Summary:',
-    notice.summaryBn,
-    notice.summaryEn,
-    '',
-    'সহজ নির্দেশনা / Easy Read Steps:',
+    `স্মারক নম্বর: ${notice.referenceNo}`,
+    `প্রকাশের তারিখ: ${notice.dateBn}`,
+    `ক্যাটাগরি: ${category}`,
+    `জারিকারী দপ্তর: ${notice.issuedBy}`,
+    '', 'শিরোনাম:', notice.titleBn,
+    '', 'সারসংক্ষেপ:', notice.summaryBn,
+    '', 'সহজ নির্দেশনা:',
     ...notice.easyStepsBn.map((s, i) => `${i + 1}. ${s}`),
-    '',
-    '© ২০২৬ বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
+    '', '© ২০২৬ বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
+  ] : [
+    'Bangladesh Telecommunications Company Limited (BTCL)',
+    'Posts and Telecommunications Division, Government of Bangladesh',
+    '============================================================',
+    `Reference: ${TO_ENGLISH_DIGITS(notice.referenceNo)}`,
+    `Published: ${notice.isoDate}`,
+    `Category: ${category}`,
+    `Issued by: ${notice.issuedByEn || 'BTCL Head Office'}`,
+    '', 'Title:', notice.titleEn,
+    '', 'Summary:', notice.summaryEn,
+    '', 'Easy Read Steps:',
+    ...notice.easyStepsEn.map((s, i) => `${i + 1}. ${s}`),
+    '', '© 2026 Bangladesh Telecommunications Company Limited (BTCL)',
   ];
   const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);

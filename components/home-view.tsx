@@ -31,6 +31,7 @@ import {
   X,
 } from 'lucide-react';
 import { usePortal } from '@/components/portal-context';
+import { noticeCategoryLabel } from '@/lib/portal-data';
 import {
   GUIDED_ACTIONS,
   NOTICES,
@@ -125,9 +126,11 @@ export function HomeView() {
     const allServices = [...QUICK_SERVICES, ...POPULAR_SERVICES];
     const matchedService = allServices.find(
       (s) =>
-        s.title.toLowerCase().includes(lower) ||
-        (s.subtitle && s.subtitle.toLowerCase().includes(lower)) ||
-        s.description.toLowerCase().includes(lower)
+        (lang === 'bn' ? s.titleBn : s.titleEn).toLowerCase().includes(lower) ||
+        (lang === 'bn'
+          ? (s.subtitleBn && s.subtitleBn.toLowerCase().includes(lower))
+          : (s.subtitleEn && s.subtitleEn.toLowerCase().includes(lower))) ||
+        (lang === 'bn' ? s.descriptionBn : s.descriptionEn).toLowerCase().includes(lower)
     );
     if (matchedService && !lower.includes('নোটিশ') && !lower.includes('notice')) {
       openModal({ type: 'service', service: matchedService });
@@ -166,13 +169,11 @@ export function HomeView() {
               data-design-text-token="headline-lg"
               className="font-headline text-headline-md lg:text-headline-lg text-on-surface lg:mt-1"
             >
-              <span className="hidden lg:inline">আপনি কী করতে চান? • What would you like to do?</span>
-              <span className="lg:hidden">আপনি কী করতে চান?</span>
+              {lang === 'bn' ? 'আপনি কী করতে চান?' : 'What would you like to do?'}
             </h2>
             <p className="lg:hidden font-label text-label-sm text-primary-dark font-medium mt-0.5">
-              What would you like to do?
+              {lang === 'bn' ? 'আপনি কী করতে চান?' : 'What would you like to do?'}
             </p>
-
 
             </div>
             <div>
@@ -181,7 +182,7 @@ export function HomeView() {
                 onClick={() => startWalkthrough('bill')}
                 className="inline-flex items-center gap-1 min-h-11 px-3 py-1.5 rounded bg-primary-light text-primary-dark border border-primary/30 hover:bg-primary hover:text-on-primary font-label text-label-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap"
               >
-                <span>আরও জানুন • Learn More</span>
+                <span>{lang === 'bn' ? 'আরও জানুন' : 'Learn More'}</span>
               </button>
             </div>
           </div>
@@ -200,10 +201,7 @@ export function HomeView() {
                 </span>
                 <div className="flex flex-col gap-0.5 lg:gap-1">
                   <span className="font-title text-label-lg lg:text-title-md text-on-surface leading-snug">
-                    {action.titleBn}
-                  </span>
-                  <span className="font-label text-label-sm text-on-surface-muted">
-                    {action.titleEn}
+                    {lang === 'bn' ? action.titleBn : action.titleEn}
                   </span>
                 </div>
               </motion.button>
@@ -221,11 +219,13 @@ export function HomeView() {
             >
               <span className="hidden lg:inline">
                 {lang === 'bn'
-                  ? 'Fast, Reliable Connectivity & Citizen Services Across Bangladesh'
+                  ? 'সারা দেশে দ্রুত, নির্ভরযোগ্য কানেক্টিভিটি ও নাগরিক সেবা'
                   : 'Fast, Reliable Connectivity & Citizen Services Across Bangladesh'}
               </span>
               <span className="lg:hidden">
-                Reliable National Connectivity for Every Citizen
+                {lang === 'bn'
+                  ? 'প্রতিটি নাগরিকের জন্য নির্ভরযোগ্য জাতীয় কানেক্টিভিটি'
+                  : 'Reliable National Connectivity for Every Citizen'}
               </span>
             </h1>
 
@@ -245,20 +245,35 @@ export function HomeView() {
               className="bg-primary-light border border-primary rounded-lg p-3 lg:p-gutter-md"
             >
               <h2 className="hidden lg:block font-title text-title-md text-primary-dark mb-2">
-                সহজ কথায় বিটিসিএল (In Simple Words)
+                {lang === 'bn' ? 'সহজ কথায় বিটিসিএল' : 'BTCL in Simple Words'}
               </h2>
-              <ul className="list-disc pl-4 lg:pl-5 flex flex-col gap-1 lg:gap-1.5 font-body text-label-md lg:text-body-md text-on-surface">
-                <li>
-                  এখানে আপনি বাসা বা অফিসের জন্য <strong>ব্রডব্যান্ড ইন্টারনেট</strong> নিতে পারবেন।
-                </li>
-                <li>
-                  ঘরে বসেই আপনার <strong>মাসিক টেলিফোন ও ইন্টারনেট বিল</strong> পরিশোধ করতে পারবেন।
-                </li>
-                <li>
-                  যেকোনো সমস্যায় <strong>অনলাইনে অভিযোগ</strong> জানাতে এবং{' '}
-                  <strong>সরকারি নোটিশ</strong> পড়তে পারবেন।
-                </li>
-              </ul>
+              {lang === 'bn' ? (
+                <ul className="list-disc pl-4 lg:pl-5 flex flex-col gap-1 lg:gap-1.5 font-body text-label-md lg:text-body-md text-on-surface">
+                  <li>
+                    এখানে আপনি বাসা বা অফিসের জন্য <strong>ব্রডব্যান্ড ইন্টারনেট</strong> নিতে পারবেন।
+                  </li>
+                  <li>
+                    ঘরে বসেই আপনার <strong>মাসিক টেলিফোন ও ইন্টারনেট বিল</strong> পরিশোধ করতে পারবেন।
+                  </li>
+                  <li>
+                    যেকোনো সমস্যায় <strong>অনলাইনে অভিযোগ</strong> জানাতে এবং{' '}
+                    <strong>সরকারি নোটিশ</strong> পড়তে পারবেন।
+                  </li>
+                </ul>
+              ) : (
+                <ul className="list-disc pl-4 lg:pl-5 flex flex-col gap-1 lg:gap-1.5 font-body text-label-md lg:text-body-md text-on-surface">
+                  <li>
+                    Get <strong>broadband internet</strong> for your home or office.
+                  </li>
+                  <li>
+                    Pay your <strong>monthly telephone and internet bill</strong> from home.
+                  </li>
+                  <li>
+                    <strong>Submit complaints online</strong> and read{' '}
+                    <strong>government notices</strong>.
+                  </li>
+                </ul>
+              )}
             </div>
 
             {/* Prominent Citizen Service Search */}
@@ -269,7 +284,7 @@ export function HomeView() {
               className="flex flex-col sm:flex-row items-stretch gap-gutter-sm max-w-2xl"
             >
               <label htmlFor="hero-service-search" className="sr-only">
-                Search BTCL services
+                {lang === 'bn' ? 'বিটিসিএল সেবা খুঁজুন' : 'Search BTCL services'}
               </label>
               <div className="relative flex-1 flex items-center">
                 <Search
@@ -281,7 +296,9 @@ export function HomeView() {
                   type="search"
                   value={heroQuery}
                   onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder="ব্রডব্যান্ড, বিল পরিশোধ, ডোমেইন বা সেবা খুঁজুন..."
+                  placeholder={lang === 'bn'
+                    ? 'ব্রডব্যান্ড, বিল পরিশোধ, ডোমেইন বা সেবা খুঁজুন...'
+                    : 'Search broadband, bill payment, domain, or services...'}
                   className="w-full min-h-11 lg:min-h-12 pl-11 pr-4 py-2.5 lg:py-3 rounded bg-background border border-border-strong text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-focus-ring focus:outline-none"
                 />
               </div>
@@ -289,7 +306,7 @@ export function HomeView() {
                 type="submit"
                 className="hidden sm:inline-flex items-center justify-center gap-gutter-sm min-h-12 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 transition-colors duration-150"
               >
-                <span data-design-text-token="label-lg">Search</span>
+                <span data-design-text-token="label-lg">{lang === 'bn' ? 'খুঁজুন' : 'Search'}</span>
               </button>
             </form>
 
@@ -299,7 +316,7 @@ export function HomeView() {
                 href="#quick-services"
                 className="inline-flex items-center justify-center gap-gutter-sm min-h-11 px-3 sm:px-6 py-2 lg:py-2.5 rounded bg-primary text-on-primary font-label text-label-md sm:text-label-lg text-center hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 transition-colors duration-150 whitespace-nowrap"
               >
-                <span data-design-text-token="label-lg">Explore Services</span>
+                <span data-design-text-token="label-lg">{lang === 'bn' ? 'সেবাসমূহ দেখুন' : 'Explore Services'}</span>
                 <ArrowRight className="w-4 h-4 hidden sm:inline shrink-0" aria-hidden="true" />
               </a>
               <a
@@ -307,7 +324,7 @@ export function HomeView() {
                 className="inline-flex items-center justify-center gap-gutter-sm min-h-11 px-3 sm:px-6 py-2 lg:py-2.5 rounded bg-surface border border-border-strong text-primary-dark font-label text-label-md sm:text-label-lg text-center hover:bg-primary-light hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 transition-colors duration-150 whitespace-nowrap"
               >
                 <Headset className="w-4 h-4 hidden sm:inline shrink-0" aria-hidden="true" />
-                <span data-design-text-token="label-lg">Customer Support</span>
+                <span data-design-text-token="label-lg">{lang === 'bn' ? 'গ্রাহক সহায়তা' : 'Customer Support'}</span>
               </a>
               <button
                 type="button"
@@ -315,7 +332,7 @@ export function HomeView() {
                 className="hidden sm:inline-flex items-center gap-1.5 min-h-11 px-3 py-2 rounded text-primary-dark hover:bg-primary-light font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>সার্চ করার নিয়ম দেখুন • Show me how to use search</span>
+                <span>{lang === 'bn' ? 'সার্চ করার নিয়ম দেখুন' : 'Show me how to use search'}</span>
               </button>
             </div>
 
@@ -327,7 +344,7 @@ export function HomeView() {
                 className="inline-flex items-center gap-1 min-h-11 px-2 py-1 text-primary-dark font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded"
               >
                 <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>সার্চের নিয়ম • Show me how</span>
+                <span>{lang === 'bn' ? 'সার্চের নিয়ম' : 'Show me how'}</span>
               </button>
               <button
                 type="button"
@@ -335,7 +352,7 @@ export function HomeView() {
                 className="inline-flex items-center gap-1 min-h-11 px-2.5 py-1 rounded bg-primary-light text-primary-dark font-label text-label-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>ট্যুর • Tour</span>
+                <span>{lang === 'bn' ? 'ট্যুর' : 'Tour'}</span>
               </button>
             </div>
           </div>
@@ -346,7 +363,9 @@ export function HomeView() {
               {!heroImageFailed ? (
                 <Image
                   src="/images/hero_broadband_connectivity.jpg"
-                  alt="Citizens in Bangladesh using BTCL high-speed broadband internet at home"
+                  alt={lang === 'bn'
+                    ? 'বাংলাদেশে বিটিসিএলের উচ্চগতির ব্রডব্যান্ড ইন্টারনেট ব্যবহারকারী নাগরিক'
+                    : 'Citizens in Bangladesh using BTCL high-speed broadband internet at home'}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -357,7 +376,9 @@ export function HomeView() {
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-primary-light text-primary-dark p-6 text-center">
                   <Wifi className="w-10 h-10" aria-hidden="true" />
-                  <span className="font-title text-title-md">BTCL Fiber Broadband</span>
+                  <span className="font-title text-title-md">
+                    {lang === 'bn' ? 'বিটিসিএল ফাইবার ব্রডব্যান্ড' : 'BTCL Fiber Broadband'}
+                  </span>
                 </div>
               )}
             </div>
@@ -369,7 +390,7 @@ export function HomeView() {
       {!homeAnnouncementDismissed && (
         <section
           id="btcl-feature-announcement"
-          aria-label="New feature announcement"
+          aria-label={lang === 'bn' ? 'নতুন বৈশিষ্ট্যের ঘোষণা' : 'New feature announcement'}
           className="px-page-margin-mobile lg:px-0 lg:bg-surface lg:border-b lg:border-border"
         >
           <div className="bg-surface border border-primary/40 lg:border-0 rounded-lg lg:rounded-none p-gutter-md lg:p-0 lg:px-gutter-lg lg:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-gutter-md min-w-0">
@@ -377,21 +398,43 @@ export function HomeView() {
               <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-gutter-sm min-w-0 lg:flex-1">
                 <span className="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-primary-light text-primary-dark border border-primary/20 font-label text-label-sm font-semibold whitespace-nowrap shrink-0">
                   <BadgeAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>নতুন • New</span>
+                  <span>{lang === 'bn' ? 'নতুন' : 'New'}</span>
                 </span>
                 <div ref={marqueeRef} className="overflow-hidden min-w-0 w-full">
                   <div className={`flex w-max ${marqueeInView ? 'animate-marquee' : ''} hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none`}>
                     <p className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap pr-8">
-                      <strong>বিটিসিএলে নতুন যুক্ত হয়েছে! • Something new at BTCL!</strong>{' '}
-                      <span className="text-on-surface-muted">
-                        অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে। • Online bill payment guidance is now available.
-                      </span>
+                      {lang === 'bn' ? (
+                        <>
+                          <strong>বিটিসিএলে নতুন যুক্ত হয়েছে!</strong>{' '}
+                          <span className="text-on-surface-muted">
+                            অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে।
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <strong>Something new at BTCL!</strong>{' '}
+                          <span className="text-on-surface-muted">
+                            Online bill payment guidance is now available.
+                          </span>
+                        </>
+                      )}
                     </p>
                     <p aria-hidden="true" className="font-body text-label-md lg:text-body-md text-on-surface whitespace-nowrap pr-8">
-                      <strong>বিটিসিএলে নতুন যুক্ত হয়েছে! • Something new at BTCL!</strong>{' '}
-                      <span className="text-on-surface-muted">
-                        অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে। • Online bill payment guidance is now available.
-                      </span>
+                      {lang === 'bn' ? (
+                        <>
+                          <strong>বিটিসিএলে নতুন যুক্ত হয়েছে!</strong>{' '}
+                          <span className="text-on-surface-muted">
+                            অনলাইন বিল পরিশোধের নির্দেশিকা এখন সহজেই পাওয়া যাচ্ছে।
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <strong>Something new at BTCL!</strong>{' '}
+                          <span className="text-on-surface-muted">
+                            Online bill payment guidance is now available.
+                          </span>
+                        </>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -437,14 +480,15 @@ export function HomeView() {
                 data-design-text-token="headline-lg"
                 className="font-headline text-headline-md lg:text-headline-lg text-on-surface"
               >
-                <span className="hidden lg:inline">দ্রুত নাগরিক সেবা • Quick Access Services</span>
-                <span className="lg:hidden">দ্রুত নাগরিক সেবা</span>
+                {lang === 'bn' ? 'দ্রুত নাগরিক সেবা' : 'Quick Access Services'}
               </h2>
               <p
                 data-design-text-token="body-md"
                 className="hidden lg:block font-body text-body-md text-on-surface-muted mt-1"
               >
-                Most requested BTCL citizen services for home and business connectivity.
+                {lang === 'bn'
+                  ? 'বাসা ও ব্যবসার কানেক্টিভিটির জন্য সর্বাধিক চাহিদাসম্পন্ন বিটিসিএল নাগরিক সেবা।'
+                  : 'Most requested BTCL citizen services for home and business connectivity.'}
               </p>
             </div>
             <button
@@ -453,7 +497,7 @@ export function HomeView() {
               className="hidden lg:inline-flex items-center gap-1.5 min-h-11 px-3 py-2 rounded border border-border-strong bg-surface text-primary-dark hover:bg-primary-light font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap shrink-0"
             >
               <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>ইন্টারনেট সেবা খোঁজার নিয়ম • Show me how</span>
+              <span>{lang === 'bn' ? 'ইন্টারনেট সেবা খোঁজার নিয়ম' : 'Show me how'}</span>
             </button>
           </div>
 
@@ -472,14 +516,14 @@ export function HomeView() {
                       data-design-text-token="title-md"
                       className="font-title text-label-lg lg:text-title-md text-on-surface"
                     >
-                      {service.title}
+                      {lang === 'bn' ? service.titleBn : service.titleEn}
                     </h3>
-                    {service.subtitle && (
+                    {(lang === 'bn' ? service.subtitleBn : service.subtitleEn) && (
                       <p
                         data-design-text-token="label-sm"
                         className="font-label text-label-sm text-on-surface-muted"
                       >
-                        {service.subtitle}
+                        {lang === 'bn' ? service.subtitleBn : service.subtitleEn}
                       </p>
                     )}
                   </header>
@@ -487,7 +531,7 @@ export function HomeView() {
                     data-design-text-token="body-md"
                     className="hidden lg:block font-body text-body-md text-on-surface-muted"
                   >
-                    {service.description}
+                    {lang === 'bn' ? service.descriptionBn : service.descriptionEn}
                   </p>
                 </div>
                 <footer>
@@ -496,7 +540,7 @@ export function HomeView() {
                     onClick={() => openModal({ type: 'service', service })}
                     className="inline-flex items-center gap-gutter-xs min-h-11 font-label text-label-sm lg:text-label-lg text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm text-left"
                   >
-                    <span>{service.ctaLabel}</span>
+                    {lang === 'bn' ? service.ctaLabelBn : service.ctaLabelEn}
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </button>
                 </footer>
@@ -515,16 +559,15 @@ export function HomeView() {
                 data-design-text-token="headline-lg"
                 className="font-headline text-headline-md lg:text-headline-lg text-on-surface"
               >
-                <span className="hidden lg:inline">
-                  জনপ্রিয় ও প্রাতিষ্ঠানিক সেবাসমূহ • Popular Services
-                </span>
-                <span className="lg:hidden">জনপ্রিয় সেবাসমূহ</span>
+                {lang === 'bn' ? 'জনপ্রিয় ও প্রাতিষ্ঠানিক সেবাসমূহ' : 'Popular Services'}
               </h2>
               <p
                 data-design-text-token="body-md"
                 className="hidden lg:block font-body text-body-md text-on-surface-muted mt-1"
               >
-                Essential digital infrastructure, domain, and enterprise telecommunications services.
+                {lang === 'bn'
+                  ? 'প্রয়োজনীয় ডিজিটাল অবকাঠামো, ডোমেইন ও প্রাতিষ্ঠানিক টেলিযোগাযোগ সেবা।'
+                  : 'Essential digital infrastructure, domain, and enterprise telecommunications services.'}
               </p>
             </div>
             <button
@@ -532,7 +575,7 @@ export function HomeView() {
               onClick={() => openModal({ type: 'service', service: POPULAR_SERVICES[1] })}
               className="hidden lg:inline-flex items-center gap-gutter-xs min-h-11 px-4 py-2 rounded border border-border-strong text-primary-dark font-label text-label-md hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150 whitespace-nowrap shrink-0"
             >
-              <span data-design-text-token="label-md">সকল সেবাসমূহ দেখুন</span>
+              <span data-design-text-token="label-md">{lang === 'bn' ? 'সকল সেবাসমূহ দেখুন' : 'View All Services'}</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
@@ -551,10 +594,10 @@ export function HomeView() {
                 </span>
                 <div className="flex flex-col gap-gutter-xs">
                   <h3 data-design-text-token="title-md" className="font-title text-title-md text-on-surface">
-                    {service.title}
+                    {lang === 'bn' ? service.titleBn : service.titleEn}
                   </h3>
                   <p data-design-text-token="body-md" className="font-body text-body-md text-on-surface-muted">
-                    {service.description}
+                    {lang === 'bn' ? service.descriptionBn : service.descriptionEn}
                   </p>
                 </div>
               </button>
@@ -575,7 +618,7 @@ export function HomeView() {
                     {renderServiceIcon(service.iconName, 'w-5 h-5')}
                   </span>
                   <span data-design-text-token="body-md" className="font-body text-body-md text-on-surface truncate">
-                    {service.title}
+                    {lang === 'bn' ? service.titleBn : service.titleEn}
                   </span>
                 </div>
                 <ChevronRight className="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true" />
@@ -594,14 +637,15 @@ export function HomeView() {
                 data-design-text-token="headline-lg"
                 className="font-headline text-headline-md lg:text-headline-lg text-on-surface"
               >
-                <span className="hidden lg:inline">সর্বশেষ নোটিশ • Latest Notices</span>
-                <span className="lg:hidden">সর্বশেষ নোটিশ</span>
+                {lang === 'bn' ? 'সর্বশেষ নোটিশ' : 'Latest Notices'}
               </h2>
               <p
                 data-design-text-token="body-md"
                 className="hidden lg:block font-body text-body-md text-on-surface-muted mt-1"
               >
-                Official announcements, office orders, and recruitment schedules from BTCL.
+                {lang === 'bn'
+                  ? 'বিটিসিএল-এর সরকারি ঘোষণা, অফিস আদেশ ও নিয়োগের সময়সূচি।'
+                  : 'Official announcements, office orders, and recruitment schedules from BTCL.'}
               </p>
             </div>
             <div className="flex items-center gap-gutter-sm shrink-0">
@@ -611,14 +655,13 @@ export function HomeView() {
                 className="hidden lg:inline-flex items-center gap-1.5 min-h-11 px-3 py-2 rounded border border-border-strong bg-surface text-primary-dark hover:bg-primary-light font-label text-label-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap"
               >
                 <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>নোটিশ খোঁজার নিয়ম • Show me how</span>
+                <span>{lang === 'bn' ? 'নোটিশ খোঁজার নিয়ম' : 'Show me how'}</span>
               </button>
               <Link
                 href="/notices"
                 className="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-2 lg:px-5 py-2 lg:py-2.5 lg:rounded lg:bg-surface lg:border lg:border-border-strong text-primary-dark font-label text-label-md lg:text-label-lg lg:hover:bg-primary-light lg:hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150 whitespace-nowrap"
               >
-                <span className="hidden lg:inline">View All Notices</span>
-                <span className="lg:hidden">সব দেখুন</span>
+                {lang === 'bn' ? 'সব দেখুন' : 'View All Notices'}
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
@@ -634,22 +677,22 @@ export function HomeView() {
                 <div className="flex flex-col gap-gutter-xs min-w-0">
                   <div className="flex items-center flex-wrap gap-2 font-label text-label-sm text-on-surface-muted tabular-nums">
                     <span className="text-on-primary-light font-medium">
-                      {notice.categoryLabelHome || notice.category}
+                      {noticeCategoryLabel(notice.category, lang)}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>{notice.dateBn}</span>
+                    <span>{lang === 'bn' ? notice.dateBn : notice.isoDate}</span>
                     {notice.hasPdf && (
                       <>
                         <span aria-hidden="true">·</span>
                         <span className="inline-flex items-center gap-1 text-on-surface font-medium">
                           <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          PDF
+                          {lang === 'bn' ? 'পিডিএফ' : 'PDF'}
                         </span>
                       </>
                     )}
                   </div>
                   <h3 data-design-text-token="title-md" className="font-title text-title-md text-on-surface">
-                    {notice.titleBn}
+                    {lang === 'bn' ? notice.titleBn : notice.titleEn}
                   </h3>
                 </div>
                 <div className="flex items-center gap-gutter-sm shrink-0">
@@ -657,13 +700,15 @@ export function HomeView() {
                     <button
                       type="button"
                       onClick={() => {
-                        triggerNoticeDocumentDownload(notice);
-                        showToast(`পিডিএফ ডাউনলোড শুরু হয়েছে • ${notice.pdfFileName}`);
+                        triggerNoticeDocumentDownload(notice, lang);
+                        showToast(lang === 'bn'
+                          ? `পিডিএফ ডাউনলোড শুরু হয়েছে • ${notice.pdfFileName}`
+                          : `PDF download started • ${notice.pdfFileName}`);
                       }}
                       className="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-4 py-2 rounded bg-primary-light text-on-primary-light border border-border font-label text-label-md hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors duration-150 whitespace-nowrap"
                     >
                       <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span data-design-text-token="label-md">Download PDF</span>
+                      <span data-design-text-token="label-md">{lang === 'bn' ? 'পিডিএফ ডাউনলোড' : 'Download PDF'}</span>
                     </button>
                   ) : (
                     <button
@@ -672,7 +717,7 @@ export function HomeView() {
                       className="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-4 py-2 rounded border border-border-strong bg-surface text-primary-dark font-label text-label-md hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap"
                     >
                       <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span data-design-text-token="label-md">দেখুন / View</span>
+                      <span data-design-text-token="label-md">{lang === 'bn' ? 'দেখুন' : 'View'}</span>
                     </button>
                   )}
                 </div>
@@ -691,13 +736,15 @@ export function HomeView() {
               >
                 <div className="flex items-center justify-between gap-2 font-label text-label-sm tabular-nums">
                   <span className="text-on-primary-light font-medium">
-                    {notice.category}
-                    {notice.hasPdf ? ' · PDF' : ''}
+                    {noticeCategoryLabel(notice.category, lang)}
+                    {notice.hasPdf ? (lang === 'bn' ? ' · পিডিএফ' : ' · PDF') : ''}
                   </span>
-                  <span className="text-on-surface-muted">{notice.dateBn}</span>
+                  <span className="text-on-surface-muted">
+                    {lang === 'bn' ? notice.dateBn : notice.isoDate}
+                  </span>
                 </div>
                 <h3 data-design-text-token="title-md" className="font-title text-title-md text-on-surface">
-                  {notice.titleBn}
+                  {lang === 'bn' ? notice.titleBn : notice.titleEn}
                 </h3>
               </button>
             ))}
@@ -721,13 +768,17 @@ export function HomeView() {
                 প্রতিষ্ঠান পরিচিতি • About BTCL
               </span> */}
               <h2 data-design-text-token="headline-md" className="font-headline text-headline-md text-on-surface">
-                বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড
+                {lang === 'bn'
+                  ? 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড'
+                  : 'Bangladesh Telecommunications Company Limited'}
               </h2>
               <p
                 data-design-text-token="body-md"
                 className="font-body text-body-md text-on-surface-muted text-pretty"
               >
-                ডাক ও টেলিযোগাযোগ বিভাগের অধীনস্থ রাষ্ট্রায়ত্ত টেলিযোগাযোগ সংস্থা হিসেবে বিটিসিএল দেশব্যাপী ফাইবার অপটিক নেটওয়ার্ক, ব্রডব্যান্ড ইন্টারনেট, ফিক্সড টেলিফোন এবং .bd ডোমেইন সেবা পরিচালনা করে আসছে।
+                {lang === 'bn'
+                  ? 'ডাক ও টেলিযোগাযোগ বিভাগের অধীনস্থ রাষ্ট্রায়ত্ত টেলিযোগাযোগ সংস্থা হিসেবে বিটিসিএল দেশব্যাপী ফাইবার অপটিক নেটওয়ার্ক, ব্রডব্যান্ড ইন্টারনেট, ফিক্সড টেলিফোন এবং .bd ডোমেইন সেবা পরিচালনা করে আসছে।'
+                  : 'As a state-owned telecommunications operator under the Ministry of Posts and Telecommunications, BTCL operates nationwide fiber-optic networks, broadband internet, fixed telephone, and .bd domain services.'}
               </p>
             </div>
             <div>
@@ -736,7 +787,9 @@ export function HomeView() {
                 onClick={() => openModal({ type: 'about' })}
                 className="inline-flex items-center gap-gutter-xs min-h-11 font-label text-label-lg text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm"
               >
-                <span data-design-text-token="label-lg">Learn More About BTCL</span>
+                <span data-design-text-token="label-lg">
+                  {lang === 'bn' ? 'বিটিসিএল সম্পর্কে আরও জানুন' : 'Learn More About BTCL'}
+                </span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
@@ -758,14 +811,17 @@ export function HomeView() {
                 data-design-text-token="headline-md"
                 className="font-headline text-title-md lg:text-headline-md text-on-surface"
               >
-                <span className="hidden lg:inline">সহায়তা, অভিযোগ ও জরুরি যোগাযোগ</span>
-                <span className="lg:hidden">নাগরিক সহায়তা ও জরুরি হেল্পলাইন</span>
+                {lang === 'bn'
+                  ? 'সহায়তা, অভিযোগ ও জরুরি যোগাযোগ'
+                  : 'Help, Complaints & Emergency Contacts'}
               </h2>
               <p
                 data-design-text-token="body-md"
                 className="hidden lg:block font-body text-body-md text-on-surface-muted text-pretty"
               >
-                যেকোনো সেবা সংক্রান্ত অভিযোগ বা পরামর্শের জন্য অনলাইন অভিযোগ নিষ্পত্তি ব্যবস্থা, আঞ্চলিক অফিস তালিকা অথবা জাতীয় তথ্য সেবা হেল্পলাইনে যোগাযোগ করুন।
+                {lang === 'bn'
+                  ? 'যেকোনো সেবা সংক্রান্ত অভিযোগ বা পরামর্শের জন্য অনলাইন অভিযোগ নিষ্পত্তি ব্যবস্থা, আঞ্চলিক অফিস তালিকা অথবা জাতীয় তথ্য সেবা হেল্পলাইনে যোগাযোগ করুন।'
+                  : 'Contact the online grievance system, regional office directory, or national information service helpline for any service complaint or suggestion.'}
               </p>
               <div className="grid grid-cols-3 gap-gutter-xs lg:gap-gutter-sm pt-gutter-xs">
                 <a
@@ -773,12 +829,10 @@ export function HomeView() {
                   className="bg-background lg:bg-surface border border-border rounded p-2 lg:p-gutter-sm flex flex-col items-center lg:items-start text-center lg:text-left hover:border-primary"
                 >
                   <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-muted">
-                    <span className="hidden lg:inline">সরকারি তথ্য ও সেবা</span>
-                    <span className="lg:hidden">তথ্য সেবা</span>
+                    {lang === 'bn' ? 'সরকারি তথ্য ও সেবা' : 'National Information & Service'}
                   </span>
                   <span data-design-text-token="title-md" className="font-title text-title-md text-status-urgent tabular-nums">
-                    <span className="hidden lg:inline">৩৩৩ (333)</span>
-                    <span className="lg:hidden">৩৩৩</span>
+                    {lang === 'bn' ? '৩৩৩' : '333'}
                   </span>
                 </a>
                 <a
@@ -786,11 +840,10 @@ export function HomeView() {
                   className="bg-background lg:bg-surface border border-border rounded p-2 lg:p-gutter-sm flex flex-col items-center lg:items-start text-center lg:text-left hover:border-primary"
                 >
                   <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-muted">
-                    জরুরি সেবা
+                    {lang === 'bn' ? 'জরুরি সেবা' : 'Emergency Service'}
                   </span>
                   <span data-design-text-token="title-md" className="font-title text-title-md text-status-urgent tabular-nums">
-                    <span className="hidden lg:inline">৯৯৯ (999)</span>
-                    <span className="lg:hidden">৯৯৯</span>
+                    {lang === 'bn' ? '৯৯৯' : '999'}
                   </span>
                 </a>
                 <a
@@ -798,11 +851,10 @@ export function HomeView() {
                   className="bg-background lg:bg-surface border border-border rounded p-2 lg:p-gutter-sm flex flex-col items-center lg:items-start text-center lg:text-left hover:border-primary"
                 >
                   <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-muted">
-                    ফায়ার সার্ভিস
+                    {lang === 'bn' ? 'ফায়ার সার্ভিস' : 'Fire Service'}
                   </span>
                   <span data-design-text-token="title-md" className="font-title text-title-md text-status-urgent tabular-nums">
-                    <span className="hidden lg:inline">১০২ (102)</span>
-                    <span className="lg:hidden">১০২</span>
+                    {lang === 'bn' ? '১০২' : '102'}
                   </span>
                 </a>
               </div>
@@ -813,15 +865,16 @@ export function HomeView() {
                 onClick={() => openModal({ type: 'complaint' })}
                 className="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
-                <span className="hidden lg:inline">Submit Online Complaint</span>
-                <span className="lg:hidden">অনলাইন অভিযোগ দাখিল করুন</span>
+                {lang === 'bn' ? 'অনলাইন অভিযোগ দাখিল করুন' : 'Submit Online Complaint'}
               </button>
               <button
                 type="button"
                 onClick={() => openModal({ type: 'offices' })}
                 className="hidden lg:inline-flex items-center gap-gutter-xs min-h-11 font-label text-label-md text-primary-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
-                <span data-design-text-token="label-md">Regional Office Directory</span>
+                <span data-design-text-token="label-md">
+                  {lang === 'bn' ? 'আঞ্চলিক কার্যালয় তালিকা' : 'Regional Office Directory'}
+                </span>
               </button>
             </div>
           </article>
@@ -829,29 +882,41 @@ export function HomeView() {
       </section>
       {/* Sticky right-edge emergency helpline rail (desktop only) */}
       <aside
-        aria-label="Emergency helplines"
+        aria-label={lang === 'bn' ? 'জরুরি হেল্পলাইন' : 'Emergency helplines'}
         className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 flex-col gap-1.5 no-print"
       >
         <a
           href="tel:333"
           className="rounded-l-lg border border-r-0 border-border bg-surface shadow-md min-h-11 pl-3 pr-2 py-1.5 flex flex-col justify-center hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
-          <span className="font-label text-label-sm text-on-surface-muted">সরকারি তথ্য ও সেবা</span>
-          <span className="font-title text-title-md text-status-urgent tabular-nums">৩৩৩ (333)</span>
+          <span className="font-label text-label-sm text-on-surface-muted">
+            {lang === 'bn' ? 'সরকারি তথ্য ও সেবা' : 'National Information & Service'}
+          </span>
+          <span className="font-title text-title-md text-status-urgent tabular-nums">
+            {lang === 'bn' ? '৩৩৩' : '333'}
+          </span>
         </a>
         <a
           href="tel:999"
           className="rounded-l-lg border border-r-0 border-border bg-surface shadow-md min-h-11 pl-3 pr-2 py-1.5 flex flex-col justify-center hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
-          <span className="font-label text-label-sm text-on-surface-muted">জরুরি সেবা</span>
-          <span className="font-title text-title-md text-status-urgent tabular-nums">৯৯৯ (999)</span>
+          <span className="font-label text-label-sm text-on-surface-muted">
+            {lang === 'bn' ? 'জরুরি সেবা' : 'Emergency Service'}
+          </span>
+          <span className="font-title text-title-md text-status-urgent tabular-nums">
+            {lang === 'bn' ? '৯৯৯' : '999'}
+          </span>
         </a>
         <a
           href="tel:102"
           className="rounded-l-lg border border-r-0 border-border bg-surface shadow-md min-h-11 pl-3 pr-2 py-1.5 flex flex-col justify-center hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
-          <span className="font-label text-label-sm text-on-surface-muted">ফায়ার সার্ভিস</span>
-          <span className="font-title text-title-md text-status-urgent tabular-nums">১০২ (102)</span>
+          <span className="font-label text-label-sm text-on-surface-muted">
+            {lang === 'bn' ? 'ফায়ার সার্ভিস' : 'Fire Service'}
+          </span>
+          <span className="font-title text-title-md text-status-urgent tabular-nums">
+            {lang === 'bn' ? '১০২' : '102'}
+          </span>
         </a>
       </aside>
     </main>

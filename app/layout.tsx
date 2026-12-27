@@ -30,20 +30,20 @@ const atkinson = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
-  title: 'হোম | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (BTCL)',
+  title: 'হোম | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
   description:
-    'সারা দেশে সাশ্রয়ী ব্রডব্যান্ড ইন্টারনেট, টেলিফোন, অনলাইন বিল পরিশোধ, সরকারি নোটিশ এবং নাগরিক সেবা — বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)।',
+    'সাশ্রয়ী ব্রডব্যান্ড ইন্টারনেট, টেলিফোন, অনলাইন বিল, সরকারি নোটিশ এবং নাগরিক সেবা — বিটিসিএল।',
   openGraph: {
-    title: 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (BTCL)',
+    title: 'হোম | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
     description:
-      'Official-style citizen portal and notice board of Bangladesh Telecommunications Company Limited.',
+      'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)-এর নাগরিক পোর্টাল ও নোটিশ বোর্ড।',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (BTCL)',
+    title: 'হোম | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
     description:
-      'Fast, reliable broadband connectivity, bill payment, notices, and citizen services across Bangladesh.',
+      'সাশ্রয়ী ব্রডব্যান্ড ইন্টারনেট, অনলাইন বিল পরিশোধ, সরকারি নোটিশ ও নাগরিক সেবা।',
   },
 };
 
@@ -54,13 +54,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${notoSerifBengali.variable} ${atkinson.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var l=localStorage.getItem('btcl_language');if(l==='bn'||l==='en'){document.documentElement.lang=l;}}catch(e){}})();",
+          }}
+        />
+      </head>
       <body className="bg-background text-on-background min-h-screen flex flex-col antialiased" suppressHydrationWarning>
         <PortalProvider>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] bg-primary text-on-primary px-4 py-2 rounded font-label text-label-md focus:ring-2 focus:ring-focus-ring"
           >
-            মূল বিষয়বস্তুতে যান / Skip to main content
+            <span className="block [html[lang='bn']_&]:hidden" suppressHydrationWarning>Skip to main content</span>
+            <span className="hidden [html[lang='bn']_&]:block">মূল বিষয়বস্তুতে যান</span>
           </a>
           <SiteHeader />
           <div className="flex-1 flex flex-col">{children}</div>

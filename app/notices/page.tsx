@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { NoticeBoardView } from '@/components/notice-board-view';
 
 export const metadata: Metadata = {
-  title: 'নোটিশ বোর্ড | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (BTCL)',
+  title: 'নোটিশ বোর্ড | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
   description:
     'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)-এর সকল সরকারি বিজ্ঞপ্তি, অফিস আদেশ, নিয়োগ সংক্রান্ত তথ্য ও পরিপত্র।',
 };

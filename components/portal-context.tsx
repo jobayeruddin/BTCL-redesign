@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   HOME_TOUR_STEPS,
@@ -13,6 +13,64 @@ import {
 } from '@/lib/portal-data';
 
 export type PortalLanguage = 'bn' | 'en';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+const DOCUMENT_META: Record<
+  PortalLanguage,
+  {
+    homeTitle: string;
+    noticesTitle: string;
+    description: string;
+    ogTitle: string;
+    ogDescription: string;
+    twitterTitle: string;
+    twitterDescription: string;
+  }
+> = {
+  bn: {
+    homeTitle: 'হোম | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
+    noticesTitle: 'নোটিশ বোর্ড | বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
+    description:
+      'সাশ্রয়ী ব্রডব্যান্ড ইন্টারনেট, টেলিফোন, অনলাইন বিল, সরকারি নোটিশ এবং নাগরিক সেবা — বিটিসিএল।',
+    ogTitle: 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
+    ogDescription:
+      'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)-এর নাগরিক পোর্টাল ও নোটিশ বোর্ড।',
+    twitterTitle: 'বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড (বিটিসিএল)',
+    twitterDescription:
+      'সাশ্রয়ী ব্রডব্যান্ড ইন্টারনেট, অনলাইন বিল পরিশোধ, সরকারি নোটিশ ও নাগরিক সেবা।',
+  },
+  en: {
+    homeTitle: 'Home | Bangladesh Telecommunications Company Limited (BTCL)',
+    noticesTitle: 'Notice Board | Bangladesh Telecommunications Company Limited (BTCL)',
+    description:
+      'Affordable broadband internet, telephone, online bill payment, official notices, and citizen services from BTCL.',
+    ogTitle: 'Bangladesh Telecommunications Company Limited (BTCL)',
+    ogDescription:
+      'Citizen portal and notice board of Bangladesh Telecommunications Company Limited (BTCL).',
+    twitterTitle: 'Bangladesh Telecommunications Company Limited (BTCL)',
+    twitterDescription:
+      'Affordable broadband internet, online bill payment, official notices, and citizen services.',
+  },
+};
+
+function applyDocumentLanguage(lang: PortalLanguage, pathname: string) {
+  if (typeof document === 'undefined') return;
+  const isNotices = pathname.startsWith('/notices');
+  const meta = DOCUMENT_META[lang];
+  document.documentElement.lang = lang;
+  document.title = isNotices ? meta.noticesTitle : meta.homeTitle;
+  const setMeta = (selector: string, content: string) => {
+    const el = document.querySelector<HTMLMetaElement>(selector);
+    if (el) el.setAttribute('content', content);
+  };
+  setMeta('meta[name="description"]', meta.description);
+  setMeta('meta[property="og:title"]', meta.ogTitle);
+  setMeta('meta[property="og:description"]', meta.ogDescription);
+  setMeta('meta[name="twitter:title"]', meta.twitterTitle);
+  setMeta('meta[name="twitter:description"]', meta.twitterDescription);
+}
 
 export type A11yClassKey =
   | 'a11y-high-contrast'
@@ -70,7 +128,6 @@ interface PortalContextValue {
   readAloudOpen: boolean;
   setReadAloudOpen: (open: boolean) => void;
   readAloudLang: 'bn-BD' | 'en-US';
-  setReadAloudLang: (lang: 'bn-BD' | 'en-US') => void;
   readAloudSpeed: number;
   setReadAloudSpeed: (speed: number) => void;
   readAloudProgress: number;
@@ -84,8 +141,6 @@ interface PortalContextValue {
   setHelpOpen: (open: boolean) => void;
   welcomeOpen: boolean;
   setWelcomeOpen: (open: boolean) => void;
-  guideLang: PortalLanguage;
-  setGuideLang: (lang: PortalLanguage) => void;
   tourActive: boolean;
   tourSteps: GuideStep[];
   tourIndex: number;
@@ -111,7 +166,7 @@ const PortalContext = createContext<PortalContextValue | null>(null);
 export function PortalProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [lang, setLangState] = useState<PortalLanguage>('bn');
-  const [guideLang, setGuideLang] = useState<PortalLanguage>('bn');
+  const readAloudLang = lang === 'bn' ? 'bn-BD' : 'en-US';
 
   // Accessibility states
   const [a11yPanelOpen, setA11yPanelOpen] = useState(false);
@@ -122,11 +177,10 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
 
   // Read Aloud states
   const [readAloudOpen, setReadAloudOpen] = useState(false);
-  const [readAloudLang, setReadAloudLang] = useState<'bn-BD' | 'en-US'>('bn-BD');
   const [readAloudSpeed, setReadAloudSpeed] = useState(1);
   const [readAloudProgress, setReadAloudProgress] = useState(0);
   const [readAloudStatus, setReadAloudStatus] = useState(
-    'পড়ার জন্য প্রস্তুত / Ready to read main content or selected text'
+    'পড়ার জন্য প্রস্তুত'
   );
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -149,28 +203,47 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Load persisted dismissal flags asynchronously after hydration
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      try {
-        if (localStorage.getItem('btcl_home_feature_dismissed') === '1') {
-          setHomeAnnouncementDismissed(true);
-        }
-        if (localStorage.getItem('btcl_notice_feature_dismissed') === '1') {
-          setNoticeAnnouncementDismissed(true);
-        }
-      } catch {
-        // ignore storage errors
+  // Load persisted language and dismissal flags before first paint
+  useIsomorphicLayoutEffect(() => {
+    try {
+      if (localStorage.getItem('btcl_home_feature_dismissed') === '1') {
+        setHomeAnnouncementDismissed(true);
       }
-    });
-    return () => cancelAnimationFrame(id);
+      if (localStorage.getItem('btcl_notice_feature_dismissed') === '1') {
+        setNoticeAnnouncementDismissed(true);
+      }
+      const savedLang = localStorage.getItem('btcl_language');
+      if (savedLang === 'bn' || savedLang === 'en') {
+        setLangState(savedLang);
+        setReadAloudStatus(
+          savedLang === 'bn'
+            ? 'পড়ার জন্য প্রস্তুত'
+            : 'Ready to read main content or selected text'
+        );
+        applyDocumentLanguage(savedLang, pathname);
+      }
+    } catch {
+      // ignore storage errors
+    }
   }, []);
+
+  // Keep document language and metadata in sync with the active language and route
+  useIsomorphicLayoutEffect(() => {
+    applyDocumentLanguage(lang, pathname);
+  }, [lang, pathname]);
 
   const setLang = useCallback((next: PortalLanguage) => {
     setLangState(next);
-    setGuideLang(next);
-    document.documentElement.lang = next;
-  }, []);
+    setReadAloudStatus(next === 'bn'
+      ? 'পড়ার জন্য প্রস্তুত'
+      : 'Ready to read main content or selected text');
+    applyDocumentLanguage(next, pathname);
+    try {
+      localStorage.setItem('btcl_language', next);
+    } catch {
+      // ignore storage errors
+    }
+  }, [pathname]);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -227,8 +300,10 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     }
     clearReadAloudTimer();
     setReadAloudProgress(0);
-    setReadAloudStatus('পড়ার জন্য প্রস্তুত / Ready to read main content or selected text');
-  }, [clearReadAloudTimer]);
+    setReadAloudStatus(lang === 'bn'
+      ? 'পড়ার জন্য প্রস্তুত'
+      : 'Ready to read main content or selected text');
+  }, [clearReadAloudTimer, lang]);
 
   const readAloudPlay = useCallback(() => {
     const selected =
@@ -246,11 +321,11 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       utter.onend = () => {
         clearReadAloudTimer();
         setReadAloudProgress(100);
-        setReadAloudStatus('পড়া সম্পন্ন হয়েছে / Completed');
+        setReadAloudStatus(lang === 'bn' ? 'পড়া সম্পন্ন হয়েছে' : 'Completed');
       };
       utter.onerror = () => {
         clearReadAloudTimer();
-        setReadAloudStatus('পড়া বন্ধ হয়েছে / Playback unavailable');
+        setReadAloudStatus(lang === 'bn' ? 'পড়া বন্ধ হয়েছে' : 'Playback unavailable');
       };
       window.speechSynthesis.speak(utter);
     }
@@ -258,31 +333,31 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     clearReadAloudTimer();
     setReadAloudProgress(10);
     setReadAloudStatus(
-      selected
-        ? 'নির্বাচিত অংশ পড়া হচ্ছে / Reading selection...'
-        : 'মূল বিষয়বস্তু পড়া হচ্ছে / Reading main content...'
+      lang === 'bn'
+        ? (selected ? 'নির্বাচিত অংশ পড়া হচ্ছে' : 'মূল বিষয়বস্তু পড়া হচ্ছে')
+        : (selected ? 'Reading selection...' : 'Reading main content...')
     );
     let p = 10;
     timerRef.current = setInterval(() => {
       p = Math.min(95, p + 5);
       setReadAloudProgress(p);
     }, 600);
-  }, [clearReadAloudTimer, readAloudLang, readAloudSpeed]);
+  }, [clearReadAloudTimer, lang, readAloudLang, readAloudSpeed]);
 
   const readAloudPause = useCallback(() => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.pause();
     }
     clearReadAloudTimer();
-    setReadAloudStatus('বিরতি / Paused');
-  }, [clearReadAloudTimer]);
+    setReadAloudStatus(lang === 'bn' ? 'বিরতি' : 'Paused');
+  }, [clearReadAloudTimer, lang]);
 
   const readAloudResume = useCallback(() => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.resume();
     }
-    setReadAloudStatus('পুনরায় পড়া হচ্ছে / Resumed');
-  }, []);
+    setReadAloudStatus(lang === 'bn' ? 'পুনরায় পড়া হচ্ছে' : 'Resumed');
+  }, [lang]);
 
   const resetAllA11y = useCallback(() => {
     const root = document.documentElement;
@@ -310,8 +385,8 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     setEasyRead(false);
     setReadingGuide(false);
     readAloudStop();
-    showToast('সকল অ্যাক্সেসিবিলিটি সেটিংস রিসেট করা হয়েছে • All settings reset');
-  }, [readAloudStop, showToast]);
+    showToast(lang === 'bn' ? 'সকল অ্যাক্সেসিবিলিটি সেটিংস রিসেট করা হয়েছে' : 'All accessibility settings reset');
+  }, [lang, readAloudStop, showToast]);
 
   // Guided Tour Highlight management
   const clearHighlight = useCallback(() => {
@@ -456,7 +531,6 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         readAloudOpen,
         setReadAloudOpen,
         readAloudLang,
-        setReadAloudLang,
         readAloudSpeed,
         setReadAloudSpeed,
         readAloudProgress,
@@ -469,8 +543,6 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         setHelpOpen,
         welcomeOpen,
         setWelcomeOpen,
-        guideLang,
-        setGuideLang,
         tourActive,
         tourSteps,
         tourIndex,
